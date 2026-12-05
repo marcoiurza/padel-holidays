@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
+import { albumPhotos, albumPlaced } from "../data/album";
 import { metaFor } from "../data/site";
 
 const meta = metaFor("/credits");
@@ -12,14 +13,44 @@ const meta = metaFor("/credits");
     <p class="tag"><i></i>Watamu is real · Spain is not yet</p>
     <h1>Photo credits.</h1>
     <p class="lede">
-      Watamu pictures are guest photos from approved reviews on the live site, plus Oscar Marhuenda's official portrait. Costa Blanca has no trip photos yet. The one stand-in still on the pages is marked, and listed here so it can be swapped.
+      Nineteen photos from Marco's Watamu album, December 2025. Guests agreed on 5 December 2026 that their faces can be shown. Review photos stay on the reviews page. Costa Blanca still has one marked stand-in.
     </p>
   </header>
   <section style="padding-top:0">
-    <h2>On the pages now</h2>
+    <h2>Watamu album, December 2025</h2>
     <div class="table-wrap">
       <table>
-        <caption class="sr">Photographs in use, where they came from, and where they appear</caption>
+        <caption class="sr">Album photographs, credits, and where they appear</caption>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Credit</th>
+            <th>Where it is used</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            albumPhotos.map((photo) => (
+              <tr>
+                <td>
+                  {photo.number}. {photo.id}.webp
+                </td>
+                <td>{photo.credit}</td>
+                <td>{albumPlaced[photo.id]}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      The night rally, photo 7, is two players on court. Nobody in that frame is named as Oscar. The only photo labelled Oscar is the official portrait.
+    </p>
+
+    <h2 style="margin-top:48px">Also on the site</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr">Other photographs still published</caption>
         <thead>
           <tr>
             <th>File</th>
@@ -29,49 +60,24 @@ const meta = metaFor("/credits");
         </thead>
         <tbody>
           <tr>
-            <td>real/group-lunch.webp</td>
-            <td>John Cumming review, January 2026. Guests at lunch by the ocean. Resized WebP of the live-site file.</td>
-            <td>Home hero. Groups page.</td>
-          </tr>
-          <tr>
-            <td>real/group-table.webp</td>
-            <td>John Cumming review, January 2026. Same lunch, another frame. Nobody in it is labelled as Oscar.</td>
-            <td>Home, groups, and the Full Match card.</td>
-          </tr>
-          <tr>
-            <td>real/night-court.webp</td>
-            <td>John Cumming review, January 2026. Night padel on a blue court.</td>
-            <td>Home and the Watamu page.</td>
-          </tr>
-          <tr>
-            <td>real/sunset.webp</td>
-            <td>John Cumming review, January 2026. Sunset on the trip, not a stock palm shot.</td>
-            <td>Golden Point card and page. It is a Watamu trip photo, not Costa Blanca.</td>
-          </tr>
-          <tr>
-            <td>real/watamu-bay.webp</td>
-            <td>Chris Elliott review, December 2025. The bay from a terrace.</td>
-            <td>Watamu hero, home destination card, destinations index.</td>
-          </tr>
-          <tr>
-            <td>real/courts-day.webp</td>
-            <td>Chris Elliott review, December 2025. The courts in daylight.</td>
-            <td>Watamu page.</td>
-          </tr>
-          <tr>
             <td>real/oscar-marhuenda.webp</td>
-            <td>Official portrait. Same image as the live-site file Oscar Marhuenda.jpg. Bearded man, navy polo, arms crossed.</td>
+            <td>Official portrait. Same image as the live-site file Oscar Marhuenda.jpg.</td>
             <td>About, home, and the Watamu host panel. The only photo labelled Oscar.</td>
           </tr>
           <tr>
             <td>real/reviews/*.webp</td>
-            <td>The 24 photos attached to the approved reviews: John 5, Ksenia 4, Chris 5, Ben 5, Alex 5. Anastasia and Stefano sent none.</td>
-            <td>Reviews page, beside the review they belong to.</td>
+            <td>The 24 photos attached to the approved reviews: John 5, Ksenia 4, Chris 5, Ben 5, Alex 5.</td>
+            <td>Reviews page, beside the review they belong to. Not used as the page heroes.</td>
+          </tr>
+          <tr>
+            <td>og.jpg</td>
+            <td>Crop of watamu-padel-golden-hour. Photo: a guest · Watamu, December 2025.</td>
+            <td>Social share image.</td>
           </tr>
           <tr>
             <td>court-1439.webp and court-800.webp</td>
             <td>OCHAPPS · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=178004984">Wikimedia Commons</a>. Not our club.</td>
-            <td>Yes, still. Quick Set card only, because Costa Blanca has no real photo. Marked stand-in.</td>
+            <td>Quick Set card only. Costa Blanca has no real photo yet. Marked stand-in.</td>
           </tr>
         </tbody>
       </table>
@@ -94,7 +100,7 @@ const meta = metaFor("/credits");
           </tr>
           <tr>
             <td>Oscar coaching, on court</td>
-            <td>Portrait only. Do not crop a group photo and call someone Oscar.</td>
+            <td>Portrait only. Photo 7 and the group lineups are not captioned as Oscar.</td>
           </tr>
           <tr>
             <td>Local coaches</td>
@@ -120,11 +126,11 @@ const meta = metaFor("/credits");
       </table>
     </div>
     <div class="measure stack" style="margin-top:28px">
-      <p>
-        Guest photos were already public on padel-holidays.com, attached to approved reviews. These copies are resized, compressed WebP files. They stay next to the review they came from.
+        <p>
+        Album files are WebP, long edge 2400 and a 1200 variant, EXIF stripped. Credits are the ones in the album manifest. Where the album listed the contributor as X X, the credit is “Photo: a guest”.
       </p>
       <p>
-        Aerial “things to do” frames and stock-looking Tsavo files from the live bucket are not used. The safari pictures on the reviews page are the ones guests attached.
+        Review photos stay next to the review they came from. Aerial stock and third-party Tsavo files from the old live bucket are not used. The safari pictures on the Watamu page are from this album.
       </p>
       <p>
         Fonts: Bricolage Grotesque (Mathieu Triay and contributors) and Inter (Rasmus Andersson), both SIL Open Font License 1.1. Licence texts are in <code>/fonts</code>. The logo wordmark is outlines, not live type.

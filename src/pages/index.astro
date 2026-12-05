@@ -1,7 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Reviews from "../components/Reviews.astro";
+import { album } from "../data/album";
 import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, oscarPortrait, photos, watamuFromPrice } from "../data/site";
+
+const hero = album("watamu-padel-golden-hour");
+const lounge = album("watamu-dusk-bay-lounge");
 
 const meta = metaFor("/");
 const cards = [
@@ -16,26 +20,26 @@ const cards = [
   description={meta.description}
   path="/"
   ticker={false}
-  preloadImage={photos.group.src}
-  preloadSrcset={photos.group.srcset}
+  preloadImage={hero.src1200}
+  preloadSrcset={hero.srcset}
 >
   <header class="hero">
     <img
       class="hero-bg"
-      src={photos.group.src}
-      srcset={photos.group.srcset}
+      src={hero.src1200}
+      srcset={hero.srcset}
       sizes="100vw"
-      width={photos.group.width}
-      height={photos.group.height}
-      alt={photos.group.alt}
+      width={hero.width}
+      height={hero.height}
+      alt={hero.alt}
       fetchpriority="high"
       decoding="async"
-      style={`object-position:${photos.group.position}`}
+      style="object-position:center 45%"
     />
     <p class="hero-meta">
       <b>2</b>
       destinations live<br />more coming soon
-      <span class="hero-credit">{photos.group.credit}</span>
+      <span class="hero-credit">{hero.credit}</span>
     </p>
     <div class="hero-inner">
       <p class="tag"><i></i>Padel Holidays · padel-holidays.com</p>
@@ -235,29 +239,29 @@ const cards = [
       <div class="pair">
         <figure>
           <img
-            src={photos.dinner.src}
-            srcset={photos.dinner.srcset}
+            src={photos.group.src}
+            srcset={photos.group.srcset}
             sizes="(min-width: 980px) 22vw, 100vw"
-            width={photos.dinner.width}
-            height={photos.dinner.height}
-            alt={photos.dinner.alt}
+            width={photos.group.width}
+            height={photos.group.height}
+            alt={photos.group.alt}
             loading="lazy"
-            style="height:420px"
+            style="height:420px;object-fit:cover;object-position:center 40%"
           />
-          <figcaption>{photos.dinner.credit}</figcaption>
+          <figcaption>{photos.group.credit}</figcaption>
         </figure>
         <figure>
           <img
-            src={photos.padel.src}
-            srcset={photos.padel.srcset}
+            src={lounge.src1200}
+            srcset={lounge.srcset}
             sizes="(min-width: 980px) 22vw, 100vw"
-            width={photos.padel.width}
-            height={photos.padel.height}
-            alt={photos.padel.alt}
+            width={lounge.width}
+            height={lounge.height}
+            alt={lounge.alt}
             loading="lazy"
-            style={`height:340px;object-position:${photos.padel.position}`}
+            style="height:340px;object-fit:cover;object-position:center 50%"
           />
-          <figcaption>{photos.padel.credit}</figcaption>
+          <figcaption>{lounge.credit}</figcaption>
         </figure>
       </div>
     </div>

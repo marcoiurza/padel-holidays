@@ -1,4 +1,5 @@
 /** Published from-prices, 5 Dec 2026. Per person, minimum 8, flights excluded. */
+import { album } from "./album";
 import { reviewAverage, reviewCount, reviews } from "./reviews";
 
 export const siteUrl = "https://padel-holidays.com";
@@ -64,16 +65,21 @@ export interface Photo {
   standIn?: boolean;
 }
 
+function fromAlbum(id: string, position = "center"): Photo {
+  const photo = album(id);
+  return {
+    src: photo.src1200,
+    srcset: photo.srcset,
+    width: photo.width,
+    height: photo.height,
+    alt: photo.alt,
+    credit: photo.credit,
+    position
+  };
+}
+
 export const photos: Record<PhotoKey, Photo> = {
-  group: {
-    src: "/images/real/group-lunch.webp",
-    srcset: "/images/real/group-lunch.webp 800w",
-    width: 800,
-    height: 544,
-    alt: "Guests at a long lunch on a Watamu trip, ocean behind them, under a thatched roof. From John Cumming's review, January 2026.",
-    credit: "Guest photo · John Cumming, Watamu trip, January 2026",
-    position: "center 40%"
-  },
+  group: fromAlbum("watamu-group-court-night", "center 40%"),
   court: {
     src: "/images/court-1439.webp",
     srcset: "/images/court-800.webp 800w, /images/court-1439.webp 1439w",
@@ -84,42 +90,10 @@ export const photos: Record<PhotoKey, Photo> = {
     position: "center 62%",
     standIn: true
   },
-  dinner: {
-    src: "/images/real/group-table.webp",
-    srcset: "/images/real/group-table.webp 800w",
-    width: 800,
-    height: 1066,
-    alt: "Guests around a lunch table on a Watamu trip, ocean behind them. From John Cumming's review, January 2026. Nobody in this photo is labelled as Oscar.",
-    credit: "Guest photo · John Cumming, Watamu trip, January 2026",
-    position: "center 30%"
-  },
-  sunset: {
-    src: "/images/real/sunset.webp",
-    srcset: "/images/real/sunset.webp 800w",
-    width: 800,
-    height: 602,
-    alt: "Sunset over open country on a Watamu trip, one tree in the foreground. From John Cumming's review, January 2026.",
-    credit: "Guest photo · John Cumming, Watamu trip, January 2026",
-    position: "center 45%"
-  },
-  watamu: {
-    src: "/images/real/watamu-bay.webp",
-    srcset: "/images/real/watamu-bay.webp 800w",
-    width: 800,
-    height: 600,
-    alt: "A white-sand bay and green water on a Watamu trip, seen from a terrace. From Chris Elliott's review, December 2025.",
-    credit: "Guest photo · Chris Elliott, Watamu trip, December 2025",
-    position: "center 60%"
-  },
-  padel: {
-    src: "/images/real/night-court.webp",
-    srcset: "/images/real/night-court.webp 800w",
-    width: 800,
-    height: 602,
-    alt: "Four people playing padel at night on a blue court, on a Watamu trip. From John Cumming's review, January 2026.",
-    credit: "Guest photo · John Cumming, Watamu trip, January 2026",
-    position: "center 50%"
-  }
+  dinner: fromAlbum("watamu-dinner-long-table", "center 35%"),
+  sunset: fromAlbum("watamu-safari-sunset-trees", "center 55%"),
+  watamu: fromAlbum("watamu-beach-palms", "center 60%"),
+  padel: fromAlbum("watamu-on-court-night-rally", "center 45%")
 };
 
 export const oscarPortrait = {
@@ -329,7 +303,7 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/credits",
     title: "Photo credits · Padel Holidays",
     description:
-      "Guest photos from Watamu trips, Oscar Marhuenda's portrait, and the Costa Blanca stand-in still waiting to be swapped."
+      "Credits for the Watamu December 2025 album, guest review photos, Oscar's portrait, and the Costa Blanca stand-in."
   },
   {
     path: "/legal/terms",
@@ -376,7 +350,7 @@ export function travelAgencyJsonLd() {
     url: siteUrl,
     slogan,
     description: promise,
-    image: `${siteUrl}/og.png`,
+    image: `${siteUrl}/og.jpg`,
     logo: `${siteUrl}/icon-512.png`,
     areaServed: ["Kenya", "Spain"],
     email: "hello@padel-holidays.com",

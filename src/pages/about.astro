@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
+import AlbumShot from "../components/AlbumShot.astro";
 import { metaFor, oscarPortrait } from "../data/site";
 
 const meta = metaFor("/about");
@@ -78,6 +79,10 @@ const meta = metaFor("/about");
         <p class="muted" style="margin-top:8px">Named on the quote for that week. Costa Blanca and Watamu are not the same person every time. No photo until we have one that is actually of them.</p>
       </article>
     </div>
+    <div class="album-grid solo" style="margin-top:28px">
+      <AlbumShot id="watamu-group-court-dusk" sizes="(min-width: 980px) 42vw, 100vw" />
+    </div>
+    <p class="note">The group on court in Watamu, December 2025. Guests agreed to being shown. This is not a photo of Oscar. His portrait is the one above.</p>
   </section>
 
   <section class="band-chalk">

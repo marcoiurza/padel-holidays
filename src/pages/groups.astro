@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
 import Photo from "../components/Photo.astro";
+import AlbumShot from "../components/AlbumShot.astro";
 import { metaFor } from "../data/site";
 
 const meta = metaFor("/groups");
@@ -77,6 +78,9 @@ const meta = metaFor("/groups");
     <div class="pair">
       <Photo name="group" sizes="(min-width: 980px) 48vw, 100vw" />
       <Photo name="dinner" sizes="(min-width: 980px) 40vw, 100vw" />
+    </div>
+    <div class="album-grid solo" style="margin-top:16px">
+      <AlbumShot id="watamu-trip-shirts-bar" sizes="(min-width: 980px) 70vw, 100vw" />
     </div>
     <p style="margin-top:28px">
       <a class="btn btn-lime" href="/enquire?occasion=celebration">Plan a celebration <span class="arr" aria-hidden="true">→</span></a>

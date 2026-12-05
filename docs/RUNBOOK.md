@@ -200,6 +200,6 @@ Resend is the sender when `RESEND_API_KEY` is set. Verify `hello@padel-holidays.
 - [ ] `PUBLIC_PREVIEW=false` only on the build that should be indexed.
 - [ ] DNS for `padel-holidays.com` is a separate, explicit change. This repo does not do it.
 - [ ] WhatsApp Business number replaces the placeholder, then the bot is connected.
-- [ ] Costa Blanca photos still a stand-in (Quick Set court). Watamu guest photos and Oscar's portrait are in. See `/credits`.
+- [ ] Costa Blanca photos still a stand-in (Quick Set court). Watamu album (December 2025, 19 photos) and Oscar's portrait are in. See `/credits`.
 - [ ] No financial-protection sentence has been added.
 - [ ] Kenya and Spain entry lines re-read on official advice before a pre-trip email is trusted.

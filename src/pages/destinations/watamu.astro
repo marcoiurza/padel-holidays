@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
 import Reviews from "../../components/Reviews.astro";
+import AlbumShot from "../../components/AlbumShot.astro";
 import { metaFor, minGroup, oscarPortrait, photos, watamuFromPrice } from "../../data/site";
 
 const meta = metaFor("/destinations/watamu");
@@ -24,7 +25,7 @@ const meta = metaFor("/destinations/watamu");
     <p class="tag"><i></i>Live · Kenya</p>
     <h1>Watamu.</h1>
     <p class="lede">
-      Indian Ocean, padel in the day, the group in one place. This is the Golden Point week. The photo is from a guest on a Watamu trip, not a stock beach.
+      Indian Ocean, padel in the day, the group in one place. This is the Golden Point week. The beach photo is from the December 2025 trip.
     </p>
     <p class="pic-credit">{photos.watamu.credit}</p>
   </header>
@@ -59,6 +60,20 @@ const meta = metaFor("/destinations/watamu");
     </div>
   </section>
 
+  <section>
+    <div class="sh">
+      <h2>The stay.</h2>
+      <p>The villa the December 2025 group used. The pool, the pavilion, the beach outside.</p>
+    </div>
+    <div class="album-grid">
+      <AlbumShot id="watamu-villa-pool-pavilion" sizes="(min-width: 980px) 50vw, 100vw" />
+      <AlbumShot id="watamu-villa-pool-empty" sizes="(min-width: 980px) 50vw, 100vw" />
+    </div>
+    <div class="album-grid solo" style="margin-top:16px">
+      <AlbumShot id="watamu-beach-palms-portrait" sizes="(min-width: 980px) 40vw, 100vw" />
+    </div>
+  </section>
+
   <section class="band-ink">
     <div class="sh">
       <h2>What a week is trying to be.</h2>
@@ -79,6 +94,42 @@ const meta = metaFor("/destinations/watamu");
       </article>
     </div>
     <p class="note">Format: <a href="/trips/golden-point">Golden Point</a>. A shorter Watamu stay is not on sale on this page.</p>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>On court.</h2>
+      <p>The blue courts, in the day and under the lights. Players are guests. The only photo labelled Oscar is his official portrait.</p>
+    </div>
+    <div class="album-grid three">
+      <AlbumShot id="watamu-on-court-night-rally" sizes="(min-width: 980px) 33vw, 100vw" />
+      <AlbumShot id="watamu-padel-house-sign" sizes="(min-width: 980px) 33vw, 100vw" />
+      <AlbumShot id="watamu-padel-rackets" sizes="(min-width: 980px) 33vw, 100vw" />
+    </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>Off court.</h2>
+      <p>The bay, a dhow, the coast from the water. A boat trip is an excursion, priced on the quote, not assumed in the from-price.</p>
+    </div>
+    <div class="album-grid three">
+      <AlbumShot id="watamu-dhow-pepo-ndogo" sizes="(min-width: 980px) 33vw, 100vw" />
+      <AlbumShot id="watamu-coast-from-water" sizes="(min-width: 980px) 33vw, 100vw" />
+      <AlbumShot id="watamu-sunset-terrace" sizes="(min-width: 980px) 33vw, 100vw" />
+    </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>Safari.</h2>
+      <p>A day inland on the December 2025 trip. Which day, and what is paid, is in the quote. It is not included in the from-price unless the quote says so.</p>
+    </div>
+    <div class="album-grid three">
+      <AlbumShot id="watamu-safari-elephants-herd" sizes="(min-width: 980px) 33vw, 100vw" />
+      <AlbumShot id="watamu-safari-elephant-and-calf" sizes="(min-width: 980px) 33vw, 100vw" />
+      <AlbumShot id="watamu-safari-sunset-trees" sizes="(min-width: 980px) 33vw, 100vw" />
+    </div>
   </section>
 
   <section>
@@ -114,32 +165,4 @@ const meta = metaFor("/destinations/watamu");
     <Reviews />
   </section>
 
-  <section>
-    <div class="split">
-      <figure class="wide-photo">
-        <img
-          src={photos.padel.src}
-          srcset={photos.padel.srcset}
-          sizes="(min-width: 980px) 48vw, 100vw"
-          width={photos.padel.width}
-          height={photos.padel.height}
-          alt={photos.padel.alt}
-          loading="lazy"
-          style="height:420px"
-        />
-        <figcaption>{photos.padel.credit}</figcaption>
-      </figure>
-      <figure class="wide-photo">
-        <img
-          src="/images/real/courts-day.webp"
-          width="800"
-          height="600"
-          alt="Blue padel courts in daylight, with a wooden walkway and flowering bushes. From Chris Elliott's Watamu review, December 2025."
-          loading="lazy"
-          style="height:420px;object-fit:cover;object-position:center"
-        />
-        <figcaption>Guest photo · Chris Elliott, Watamu trip, December 2025</figcaption>
-      </figure>
-    </div>
-  </section>
 </Base>
