@@ -1,0 +1,25 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Crumbs from "../../../components/Crumbs.astro";
+import WhereToStay from "../../../components/WhereToStay.astro";
+import { metaFor } from "../../../data/site";
+
+const meta = metaFor("/destinations/watamu/where-to-stay");
+---
+
+<Base title={meta.title} description={meta.description} path="/destinations/watamu/where-to-stay">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ href: "/destinations/watamu", label: "Watamu" }, { label: "Where to stay" }]} />
+    <p class="tag"><i></i>Book direct</p>
+    <h1>Where to stay in Watamu.</h1>
+    <p class="lede">
+      The programme is the padel. The bed is a separate booking with the venue. We do not take payment for it, and we do not earn a commission on these links.
+    </p>
+  </header>
+  <section style="padding-top:0">
+    <div class="measure stack">
+      <WhereToStay place="watamu" title="Padel Holidays" />
+      <p><a href="/destinations/watamu">Back to Watamu</a></p>
+    </div>
+  </section>
+</Base>

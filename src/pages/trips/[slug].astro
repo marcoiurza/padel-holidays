@@ -1,0 +1,146 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import OfferSplit from "../../components/OfferSplit.astro";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, minGroup, photos, priceNote, watamuFromPrice, type Format } from "../../data/site";
+
+export function getStaticPaths() {
+  return formats.map((format) => ({
+    params: { slug: format.slug },
+    props: { format }
+  }));
+}
+
+interface Props {
+  format: Format;
+}
+
+const { format } = Astro.props;
+const meta = metaFor(`/trips/${format.slug}`);
+const photo = format.photo ? photos[format.photo] : null;
+---
+
+<Base
+  title={meta.title}
+  description={meta.description}
+  path={`/trips/${format.slug}`}
+  preloadImage={format.tone === "photo" && photo ? photo.src : undefined}
+  preloadSrcset={format.tone === "photo" && photo ? photo.srcset : undefined}
+>
+  <header class:list={["page-hero", `tone-${format.tone}`]}>
+    {
+      photo && format.tone === "photo" && (
+        <img
+          class="page-hero-bg"
+          src={photo.src}
+          srcset={photo.srcset}
+          sizes="100vw"
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          fetchpriority="high"
+          style={`object-position:${photo.position}`}
+        />
+      )
+    }
+    <Crumbs items={[{ href: "/trips", label: "Trips" }, { label: format.name }]} />
+    <p class="tag"><i></i>{format.days}</p>
+    <h1>{format.name}</h1>
+    <p class="lede">{format.lede}</p>
+    {photo && <p class="pic-credit" style="margin-top:16px">{photo.credit}</p>}
+  </header>
+
+  <section>
+    <div class="split">
+      <div class="stack measure">
+        <p class="tag"><i></i>What's in the working plan</p>
+        <h2>One list. Then a real quote.</h2>
+        <p>{format.fits}</p>
+        <p>Nothing below is a confirmed inclusion until it is in your written price. Treat this page as the shape.</p>
+      </div>
+      <div>
+        <ul class="rows">
+          {format.included.map((item) => <li>In the plan <span>{item}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-chalk" style="padding-top:48px">
+    <div class="two">
+      <article>
+        <h2>Not in it.</h2>
+        <ul class="rows">
+          {format.excluded.map((item) => <li>Out <span>{item}</span></li>)}
+        </ul>
+      </article>
+      <article>
+        <h2>A shape of the days.</h2>
+        <div class="day">
+          {format.shape.map((row) => (
+            <div>
+              <b>{row.t}</b>
+              <span>{row.d}</span>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>{format.slug === "golden-point" ? "No price on this page." : "From-prices."}</h2>
+      <p>Private groups only. Minimum {minGroup}. {priceNote}. The owner approves the quote before any card payment.</p>
+    </div>
+    {format.slug === "full-match" && (
+      <div class="two">
+        <article class="panel">
+          <p class="tag"><i></i>Watamu</p>
+          <h3 style="font-size:40px;margin:10px 0">{watamuFromPrice}</h3>
+          <p class="muted">6 days of padel. The format is 6–7 days. {priceNote}. Not a final invoice.</p>
+        </article>
+        <article class="panel">
+          <p class="tag"><i></i>Costa Blanca</p>
+          <h3 style="font-size:40px;margin:10px 0">{costaBlancaFullMatchPrice}</h3>
+          <p class="muted">6 days of padel. The format is 6–7 days. {priceNote}.</p>
+        </article>
+      </div>
+    )}
+    {format.slug === "quick-set" && (
+      <article class="panel">
+        <p class="tag"><i></i>Costa Blanca and later Europe</p>
+        <h3 style="font-size:40px;margin:10px 0">{costaBlancaQuickSetPrice}</h3>
+        <p class="muted">4 days of padel on the Costa Blanca. The format is 3–4 days. Not offered in Watamu. {priceNote}.</p>
+      </article>
+    )}
+    {format.slug === "golden-point" && (
+      <article class="panel">
+        <h3 style="font-size:40px;margin:10px 0">Quote only.</h3>
+        <p class="muted">Private premium. Ask, and the quote carries the number. Nothing on this page is a price.</p>
+      </article>
+    )}
+    <div style="margin-top:28px"><OfferSplit showPrice={format.slug !== "golden-point"} /></div>
+    <p class="note sand-note" style="margin-top:18px"><a href={`/enquire?format=${format.slug}`}>Ask for {format.name}</a>.</p>
+  </section>
+
+  {
+    photo && format.tone !== "photo" && (
+      <section style="padding-top:0">
+        <figure class="wide-photo">
+          <img
+            src={photo.src}
+            srcset={photo.srcset}
+            sizes="100vw"
+            width={photo.width}
+            height={photo.height}
+            alt={photo.alt}
+            loading="lazy"
+            style={`object-position:${photo.position}`}
+          />
+          <figcaption class="sand-note" style="margin-top:8px">{photo.credit}. Not our trip.</figcaption>
+        </figure>
+      </section>
+    )
+  }
+</Base>

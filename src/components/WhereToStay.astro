@@ -1,0 +1,31 @@
+---
+import { programmeNotice, venues, type VenueListing } from "../data/offer";
+
+interface Props {
+  place: "watamu" | "costa-blanca";
+  title: string;
+}
+const { place, title } = Astro.props;
+const list: VenueListing[] = venues[place];
+---
+
+<p>
+  Guests book and pay for their own stay. These notes are general. A link, when we have a verified one, opens the venue's own website. We do not take a booking, a payment, or a commission.
+</p>
+<ul class="rows">
+  {
+    list.map((venue) => (
+      <li>
+        {venue.name}
+        <span>
+          {venue.url ? (
+            <a href={venue.url} rel="noopener noreferrer">{venue.url}</a>
+          ) : (
+            venue.note
+          )}
+        </span>
+      </li>
+    ))
+  }
+</ul>
+<p class="note">Nothing in this list is a booking with {title}. {programmeNotice}</p>

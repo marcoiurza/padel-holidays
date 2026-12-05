@@ -1,0 +1,65 @@
+---
+import { cardText, reviewAverage, reviewCount, reviews } from "../data/reviews";
+
+interface Props {
+  mode?: "cards" | "full";
+}
+const { mode = "cards" } = Astro.props;
+---
+
+<div class="review-grid">
+  {
+    reviews.map((review) => {
+      const card = cardText(review.content);
+      return (
+        <article class="review-card" id={mode === "full" ? review.slug : undefined}>
+          <p class="stars" aria-label={`${review.rating} out of 5`}>
+            <span aria-hidden="true">★★★★★</span>
+            <span class="sr">{review.rating} out of 5</span>
+          </p>
+          {review.title && <h3>{review.title}</h3>}
+          {mode === "full" ? (
+            <blockquote style="white-space:pre-line">{review.content}</blockquote>
+          ) : card.trimmed ? (
+            <blockquote>
+              {card.text.slice(0, -1)}
+              <a href={`/reviews#${review.slug}`}>…</a>
+            </blockquote>
+          ) : (
+            <blockquote>{card.text}</blockquote>
+          )}
+          <p class="who">
+            {review.name}
+            <span>
+              {review.place} · {review.dateLabel}
+            </span>
+          </p>
+          {mode === "full" && review.photos.length > 0 && (
+            <div class="review-photos">
+              {review.photos.map((photo) => (
+                <img
+                  src={photo.src}
+                  width={photo.width}
+                  height={photo.height}
+                  alt={photo.alt}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+          )}
+          {mode === "cards" && (
+            <p class="more">
+              <a href={`/reviews#${review.slug}`}>
+                {review.name} on the reviews page
+                {review.photos.length > 0 ? `, ${review.photos.length} photos` : ""}
+              </a>
+            </p>
+          )}
+        </article>
+      );
+    })
+  }
+</div>
+<p class="note">
+  {reviewCount} approved reviews, average {reviewAverage.toFixed(1)} out of 5. All of them are Watamu, Kenya trips. There are no other approved reviews, and this site does not add any.
+</p>

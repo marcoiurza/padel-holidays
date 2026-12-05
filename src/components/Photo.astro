@@ -1,0 +1,29 @@
+---
+import { photos, type PhotoKey } from "../data/site";
+
+interface Props {
+  name: PhotoKey;
+  priority?: boolean;
+  sizes?: string;
+  class?: string;
+  caption?: boolean;
+}
+const { name, priority = false, sizes = "100vw", caption = true } = Astro.props;
+const photo = photos[name];
+---
+
+<figure class:list={["shot", Astro.props.class]}>
+  <img
+    src={photo.src}
+    srcset={photo.srcset}
+    sizes={sizes}
+    width={photo.width}
+    height={photo.height}
+    alt={photo.alt}
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={priority ? "high" : "auto"}
+    style={photo.position ? `object-position:${photo.position}` : undefined}
+  />
+  {caption && <figcaption>{photo.standIn ? `${photo.credit}. Not our trip.` : photo.credit}</figcaption>}
+</figure>

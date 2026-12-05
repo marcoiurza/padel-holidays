@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import OfferSplit from "../../components/OfferSplit.astro";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, minGroup, photos, priceNote, watamuFromPrice } from "../../data/site";
+
+const meta = metaFor("/trips");
+const pictures = [photos.court, photos.dinner, photos.sunset];
+---
+
+<Base title={meta.title} description={meta.description} path="/trips">
+  <header class="page-hero tone-ink">
+    <Crumbs items={[{ label: "Trips" }]} />
+    <p class="tag"><i></i>Three formats</p>
+    <h1>Pick a format. We'll pick the rest.</h1>
+    <p class="lede">
+      Quick Set, Full Match, Golden Point. Working names, not cleared. The tier changes the stay, not the padel. Same courts. Same host.
+    </p>
+  </header>
+
+  <section class="band-ink" style="padding-top:0">
+    <div class="cards">
+      {
+        formats.map((format, index) => (
+          <article class="card">
+            <img
+              src={pictures[index].src}
+              srcset={pictures[index].srcset}
+              sizes="(min-width: 980px) 33vw, 100vw"
+              width={pictures[index].width}
+              height={pictures[index].height}
+              alt={pictures[index].alt}
+              loading="lazy"
+              style={`object-position:${pictures[index].position}`}
+            />
+            <div class="shade" aria-hidden="true"></div>
+            <span class="pill">{format.name}</span>
+            <span class="len">{format.days}</span>
+            <h2><a href={`/trips/${format.slug}`}>{format.name}</a></h2>
+            <p class="blurb">{format.card}</p>
+            <div class="card-foot">
+              {format.slug === "golden-point" && <span>Quote only</span>}
+              {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
+              {format.slug === "full-match" && <span>CB {costaBlancaFullMatchPrice} · Watamu {watamuFromPrice}</span>}
+              <span aria-hidden="true">→</span>
+            </div>
+            <p class="pic-credit">{pictures[index].credit}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="note">Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 days of padel. Costa Blanca Full Match {costaBlancaFullMatchPrice} for 6 days. Watamu Full Match {watamuFromPrice} for 6 days. {priceNote}. Watamu has no Quick Set. Golden Point has no price here. Private groups, minimum {minGroup}.</p>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>What the programme covers.</h2>
+      <p>The same list on every format. Add-ons are extra, and only on the quote.</p>
+    </div>
+    <OfferSplit />
+    <p style="margin-top:28px"><a class="btn btn-ink" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a></p>
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+---
+import { costaBlancaFullMatch, costaBlancaQuickSet, included, notIncludedBookDirect, priceQualifier, programmeNotice, watamuFullMatch } from "../data/offer";
+
+interface Props {
+  showPrice?: boolean;
+}
+const { showPrice = true } = Astro.props;
+---
+
+<div class="two">
+  <article class="panel">
+    <h2>Included</h2>
+    <ul class="rows">
+      {included.map((item) => <li>In the programme <span>{item}</span></li>)}
+    </ul>
+  </article>
+  <article class="panel">
+    <h2>Not included (book direct)</h2>
+    <ul class="rows">
+      {notIncludedBookDirect.map((item) => <li>Book direct <span>{item}</span></li>)}
+    </ul>
+  </article>
+</div>
+{
+  showPrice && (
+    <p class="note">
+      Costa Blanca Quick Set {costaBlancaQuickSet.fromLabel} for {costaBlancaQuickSet.pricedDays}. Costa Blanca Full Match {costaBlancaFullMatch.fromLabel} for {costaBlancaFullMatch.pricedDays}. Watamu Full Match {watamuFullMatch.fromLabel} for {watamuFullMatch.pricedDays}. {priceQualifier}. Watamu has no Quick Set. Golden Point is quote only.
+    </p>
+  )
+}
+<p class="note sand-note">{programmeNotice}</p>

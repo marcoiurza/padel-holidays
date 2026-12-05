@@ -1,0 +1,141 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { albumPhotos, albumPlaced } from "../data/album";
+import { metaFor } from "../data/site";
+
+const meta = metaFor("/credits");
+---
+
+<Base title={meta.title} description={meta.description} path="/credits">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Credits" }]} />
+    <p class="tag"><i></i>Watamu is real · Spain is not yet</p>
+    <h1>Photo credits.</h1>
+    <p class="lede">
+      Nineteen photos from Marco's Watamu album, December 2025. Guests agreed on 5 December 2026 that their faces can be shown. Review photos stay on the reviews page. Costa Blanca still has one marked stand-in.
+    </p>
+  </header>
+  <section style="padding-top:0">
+    <h2>Watamu album, December 2025</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr">Album photographs, credits, and where they appear</caption>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Credit</th>
+            <th>Where it is used</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            albumPhotos.map((photo) => (
+              <tr>
+                <td>
+                  {photo.number}. {photo.id}.webp
+                </td>
+                <td>{photo.credit}</td>
+                <td>{albumPlaced[photo.id]}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      The night rally, photo 7, is two players on court. Nobody in that frame is named as Oscar. The only photo labelled Oscar is the official portrait.
+    </p>
+
+    <h2 style="margin-top:48px">Also on the site</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr">Other photographs still published</caption>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Source</th>
+            <th>Where it is used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>real/oscar-marhuenda.webp</td>
+            <td>Official portrait. Same image as the live-site file Oscar Marhuenda.jpg.</td>
+            <td>About, home, and the Watamu host panel. The only photo labelled Oscar.</td>
+          </tr>
+          <tr>
+            <td>real/reviews/*.webp</td>
+            <td>The 24 photos attached to the approved reviews: John 5, Ksenia 4, Chris 5, Ben 5, Alex 5.</td>
+            <td>Reviews page, beside the review they belong to. Not used as the page heroes.</td>
+          </tr>
+          <tr>
+            <td>og.jpg</td>
+            <td>Crop of watamu-padel-golden-hour. Photo: a guest · Watamu, December 2025.</td>
+            <td>Social share image.</td>
+          </tr>
+          <tr>
+            <td>court-1439.webp and court-800.webp</td>
+            <td>OCHAPPS · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=178004984">Wikimedia Commons</a>. Not our club.</td>
+            <td>Quick Set card only. Costa Blanca has no real photo yet. Marked stand-in.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:48px">To swap</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr">Photos still missing, and stand-ins that must come off before launch</caption>
+        <thead>
+          <tr>
+            <th>Gap</th>
+            <th>What is on the site until then</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Costa Blanca / Spain stay, courts, and group</td>
+            <td>No real photo anywhere in the live site or the files we were given. Quick Set still uses the OCHAPPS court. Remove it when a real Costa Blanca photo exists.</td>
+          </tr>
+          <tr>
+            <td>Oscar coaching, on court</td>
+            <td>Portrait only. Photo 7 and the group lineups are not captioned as Oscar.</td>
+          </tr>
+          <tr>
+            <td>Local coaches</td>
+            <td>No photo and no name on the about page. Names go on the quote first.</td>
+          </tr>
+          <tr>
+            <td>watamu.jpg (Alsandro, CC BY-SA 3.0)</td>
+            <td>Removed from the pages. It was a beach stand-in, not our hotel.</td>
+          </tr>
+          <tr>
+            <td>toast.jpg (PattayaPatrol, CC BY-SA 4.0)</td>
+            <td>Removed. The lunch photos are now from John's review.</td>
+          </tr>
+          <tr>
+            <td>6ZYX4YY4IR.jpg and HWWGZ3RNXT.jpg (StockSnap, CC0)</td>
+            <td>Removed. Home hero and Golden Point use guest photos.</td>
+          </tr>
+          <tr>
+            <td>GGQVLCTSWI.jpg, rackets.jpg, and other kit files with no credit line</td>
+            <td>Still not published. Third-party marks, or no credit.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="measure stack" style="margin-top:28px">
+        <p>
+        Album files are WebP, long edge 2400 and a 1200 variant, EXIF stripped. Credits are the ones in the album manifest. Where the album listed the contributor as X X, the credit is “Photo: a guest”.
+      </p>
+      <p>
+        Review photos stay next to the review they came from. Aerial stock and third-party Tsavo files from the old live bucket are not used. The safari pictures on the Watamu page are from this album.
+      </p>
+      <p>
+        Fonts: Bricolage Grotesque (Mathieu Triay and contributors) and Inter (Rasmus Andersson), both SIL Open Font License 1.1. Licence texts are in <code>/fonts</code>. The logo wordmark is outlines, not live type.
+      </p>
+      <p>Logo: the hyphen is a net, with a lime ball. Do not retype it, recolour it, or swap the net for an emoji.</p>
+    </div>
+  </section>
+</Base>

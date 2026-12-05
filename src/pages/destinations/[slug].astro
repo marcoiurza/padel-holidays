@@ -1,0 +1,59 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import OfferSplit from "../../components/OfferSplit.astro";
+import { destinations, programmeNotice, type Destination } from "../../data/offer";
+import { placeCopy, publicPriceLine } from "../../data/places";
+import { metaFor } from "../../data/site";
+
+export function getStaticPaths() {
+  return destinations
+    .filter((place) => place.status !== "hidden" && place.slug !== "watamu" && place.slug !== "costa-blanca")
+    .map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+interface Props {
+  place: Destination;
+}
+
+const { place } = Astro.props;
+const copy = placeCopy[place.slug];
+const meta = metaFor(`/destinations/${place.slug}`);
+const badge =
+  place.status === "on-request" ? "Bookable on request" : place.status === "coming-soon" ? "Coming soon" : "Live";
+const cta =
+  place.status === "coming-soon"
+    ? { href: `/enquire?destination=${place.slug}&interest=1`, label: "Tell me when it's ready" }
+    : { href: `/enquire?destination=${place.slug}`, label: "Ask for a quote" };
+---
+
+<Base title={meta.title} description={meta.description} path={`/destinations/${place.slug}`}>
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: place.name }]} />
+    <p class="tag"><i></i>{badge}</p>
+    <h1>{copy.headline}</h1>
+    <p class="lede">{copy.intro}</p>
+    <p>{programmeNotice}</p>
+  </header>
+  <section style="padding-top:0">
+    <div class="split">
+      <div class="measure stack">
+        <p>Private groups of 8 or more. Coaching by Oscar plus a local coach, court time, hosting, social events and a welcome dinner.</p>
+        <p>{publicPriceLine(place)}</p>
+        <p>Best months: {place.bestMonths}</p>
+        <ul class="rows">
+          {copy.highlights.map((line) => <li>{line}</li>)}
+        </ul>
+        <p>
+          <a class="btn btn-lime" href={cta.href}>{cta.label} <span class="arr" aria-hidden="true">→</span></a>
+        </p>
+        <p><a href={`/destinations/${place.slug}/where-to-stay`}>Where to stay in {place.name}</a></p>
+      </div>
+      <article class="panel">
+        <p class="tag"><i></i>{badge}</p>
+        <h2>Not included, book direct.</h2>
+        <OfferSplit showPrice={false} />
+      </article>
+    </div>
+  </section>
+</Base>

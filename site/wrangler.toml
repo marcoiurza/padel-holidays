@@ -1,0 +1,14 @@
+# Serves the Astro build. Does not attach a domain and does not change DNS.
+# From the repo root, after `npm run build`:
+#   npx wrangler deploy --config site/wrangler.toml
+name = "padel-holidays-site"
+main = "src/index.ts"
+compatibility_date = "2026-03-10"
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+# Quote URLs and the Spain alias never exist as files. Everything else is an asset.
+run_worker_first = ["/q/*", "/destinations/spain", "/destinations/spain/"]

@@ -1,0 +1,99 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import AlbumShot from "../components/AlbumShot.astro";
+import { metaFor, oscarPortrait } from "../data/site";
+
+const meta = metaFor("/about");
+---
+
+<Base title={meta.title} description={meta.description} path="/about">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "About" }]} />
+    <p class="tag"><i></i>The company, not a founder story</p>
+    <h1>So one person never has to run it.</h1>
+    <p class="lede">
+      Padel programmes for groups of friends, families and teams. We run the padel. You book the stay.
+    </p>
+  </header>
+
+  <section style="padding-top:0">
+    <div class="tiers">
+      <article class="tier">
+        <h2>Sorted</h2>
+        <p class="muted">We take the padel admin. Courts, coaching, the welcome dinner, the list of who owes the programme. You book the stay.</p>
+      </article>
+      <article class="tier">
+        <h2>Everyone in</h2>
+        <p class="muted">Beginners and non-players are guests. A trip that only works for the best four in the group is a bad trip.</p>
+      </article>
+      <article class="tier">
+        <h2>Straight</h2>
+        <p class="muted">Plain words. Watamu photos are from guests on those trips. Costa Blanca photos are still to come. From-prices are published. The quote is the number you pay.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-ink">
+    <div class="sh">
+      <h2>How a trip gets run.</h2>
+      <p>The point is that it does not depend on one person answering WhatsApp from the airport.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier" style="background:#16263d">
+        <h3>An assistant</h3>
+        <p>Takes enquiries, including at odd hours. Says it is an assistant. Does not invent prices or availability.</p>
+      </article>
+      <article class="tier" style="background:#16263d">
+        <h3>A person</h3>
+        <p>Checks every price before it reaches you. Handles refunds, complaints, and anything medical or legal.</p>
+      </article>
+      <article class="tier" style="background:#16263d">
+        <h3>A host</h3>
+        <p>Is there all week. Named. Oscar's portrait is below. Not a call centre, and not the owner of the company.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>The host.</h2>
+      <p>Oscar Marhuenda is named. Local coaches are named on the quote for that week, when we have their names and a photo we are allowed to use.</p>
+    </div>
+    <div class="hosts">
+      <article class="host">
+        <img
+          src={oscarPortrait.src}
+          width={oscarPortrait.width}
+          height={oscarPortrait.height}
+          alt={oscarPortrait.alt}
+          style="width:100%;max-width:320px;height:auto;border-radius:18px;margin-bottom:16px"
+        />
+        <h3>Oscar Marhuenda</h3>
+        <p class="muted" style="margin-top:8px">Host and coach. Based near Cox, Vega Baja, Spain, and on the Watamu trips he is leading. This is the official portrait from the live site. Nobody else on the site is labelled as Oscar.</p>
+        <p class="pic-credit">{oscarPortrait.credit}</p>
+      </article>
+      <article class="host">
+        <div class="avatar" role="img" aria-label="No photo yet for local coaches" style="margin-bottom:16px">Photo<br />to come</div>
+        <h3>Local coaches</h3>
+        <p class="muted" style="margin-top:8px">Named on the quote for that week. Costa Blanca and Watamu are not the same person every time. No photo until we have one that is actually of them.</p>
+      </article>
+    </div>
+    <div class="album-grid solo" style="margin-top:28px">
+      <AlbumShot id="watamu-group-court-dusk" sizes="(min-width: 980px) 42vw, 100vw" />
+    </div>
+    <p class="note">The group on court in Watamu, December 2025. Guests agreed to being shown. This is not a photo of Oscar. His portrait is the one above.</p>
+  </section>
+
+  <section class="band-chalk">
+    <div class="measure stack">
+        <h2>Who sells the trip.</h2>
+      <p>
+        Iurza Consulting Limited. Registered office: <span class="ph">[Registered office address to confirm]</span>. Email hello@padel-holidays.com. WhatsApp: <span class="ph">[dedicated Business number to come]</span>.
+      </p>
+      <p>
+        Until those are filled in, nothing on this site is an offer you can accept, and nothing here asks you to pay.
+      </p>
+    </div>
+  </section>
+</Base>

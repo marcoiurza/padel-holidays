@@ -1,0 +1,90 @@
+---
+import { nav } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) => path === href || (href !== "/" && path.startsWith(href));
+---
+
+<header class="site-header">
+  <a class="logo" href="/" aria-label="Padel Holidays, home">
+    <img src="/logos/ph-primary-reverse.svg" alt="" width="178" height="32" />
+  </a>
+  <nav class="desk-nav" aria-label="Primary">
+    {
+      nav.map((item) => (
+        <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <a class="btn btn-lime desk-cta" href="/enquire">Get a group quote</a>
+  <button
+    class="nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="nav-panel"
+    data-nav-toggle
+  >
+    <span class="nav-toggle-bars" aria-hidden="true"></span>
+    <span class="sr">Open menu</span>
+  </button>
+</header>
+<div class="nav-panel" id="nav-panel" data-nav-panel hidden>
+  <div class="nav-panel-top">
+    <a class="logo" href="/">
+      <img src="/logos/ph-primary-reverse.svg" alt="Padel Holidays" width="156" height="28" />
+    </a>
+    <button class="nav-toggle" type="button" data-nav-close>
+      <span class="sr">Close menu</span>
+      <span aria-hidden="true">Close</span>
+    </button>
+  </div>
+  <nav aria-label="Mobile">
+    {
+      nav.map((item) => (
+        <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+    <a href="/teams">Teams</a>
+    <a href="/about">About</a>
+  </nav>
+  <a class="btn btn-lime" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a>
+  <p class="fine">Preview, not live. padel-holidays.com</p>
+</div>
+
+<script>
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const panel = document.querySelector("[data-nav-panel]");
+  const closeBtn = document.querySelector("[data-nav-close]");
+  if (toggle instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("nav-open", open);
+      const label = toggle.querySelector(".sr");
+      if (label) label.textContent = open ? "Close menu" : "Open menu";
+      if (open) {
+        const first = panel.querySelector("a");
+        if (first instanceof HTMLElement) first.focus();
+      }
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    closeBtn?.addEventListener("click", () => {
+      setOpen(false);
+      toggle.focus();
+    });
+    panel.addEventListener("click", (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

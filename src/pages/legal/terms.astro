@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { companyNumber, programmeNotice } from "../../data/offer";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, metaFor, priceNote, sellerAddress, watamuFromPrice } from "../../data/site";
+const meta = metaFor("/legal/terms");
+---
+
+<Base title={meta.title} description={meta.description} path="/legal/terms">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Terms" }]} />
+    <p class="tag"><i></i>Legal</p>
+    <h1>Terms of use.</h1>
+  </header>
+  <section class="prose" style="padding-top:0">
+    <div class="draft-flag measure">
+      <strong>DRAFT. Not in force. A lawyer has not signed this. Do not rely on it.</strong>
+      <p>Last touched 5 December 2026. This is not legal advice.</p>
+    </div>
+    <div class="measure stack">
+      <h2>1. What this website is</h2>
+      <p>This is a preview of padel-holidays.com. It describes group padel programmes. {programmeNotice} Sending the enquiry form does not book a programme or form a contract.</p>
+      <p>Nothing on this site is a contract under the Package Travel and Linked Travel Arrangements Regulations 2018.</p>
+      <h2>2. No offer</h2>
+      <p>Published from-prices, {priceNote}, groups of 8 or more: Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 days of padel, Costa Blanca Full Match {costaBlancaFullMatchPrice} for 6 days, Watamu Full Match {watamuFromPrice} for 6 days. Quick Set is 3–4 days and is not offered in Watamu. Full Match is 6–7 days. Golden Point has no published price. A payable figure exists only on a quote the owner has approved, and it covers the programme only.</p>
+      <h2>3. Payment</h2>
+      <p>Card payments run through Stripe after you accept an approved quote. They charge the programme only. The enquiry form does not take money. Seller: Iurza Consulting Limited, company number {companyNumber}. Registered office: {sellerAddress}.</p>
+      <h2>4. Information may be unfinished</h2>
+      <p>Oscar Marhuenda's portrait is the official one. Watamu photos are from guest reviews. Costa Blanca still uses one credited stand-in. Kenya and Spain entry rules are marked verify.</p>
+      <h2>5. Your enquiry</h2>
+      <p>On this preview the form does not send or store what you type, unless a build has been given a form endpoint. If it has, we use those details to reply about a trip. See the draft privacy notice.</p>
+      <h2>6. Liability</h2>
+      <p>To be written by a lawyer, for the company that will own the site. Until then, do not treat this draft as allocating risk between anyone.</p>
+      <h2>7. Law</h2>
+      <p>The governing law is <span class="ph">[to confirm]</span>. The company number is {companyNumber}.</p>
+    </div>
+  </section>
+</Base>

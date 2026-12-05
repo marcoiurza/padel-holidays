@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { metaFor } from "../data/site";
+
+const meta = metaFor("/faq");
+
+const items = [
+  {
+    q: "What is a Padel Holidays trip?",
+    a: "A private group padel programme. We run the padel. You book the stay. Live places: Watamu in Kenya, and the Costa Blanca. Mallorca, Marbella and Valencia are bookable on request. The Algarve, Lake Como and Tenerife are coming soon."
+  },
+  {
+    q: "Who is it for?",
+    a: "The friend who always ends up organising. Friend groups, birthdays, stags and hens, families, and teams. Beginners are expected."
+  },
+  {
+    q: "How much does it cost?",
+    a: "Costa Blanca Quick Set is from €650 per person for 4 days of padel. The format is 3–4 days, and it is not offered in Watamu. Costa Blanca Full Match is from €950 for 6 days. Watamu Full Match is from €1,350 for 6 days. Full Match is 6–7 days. All of those are per person, accommodation not included, for groups of 8 or more. Golden Point is quote only. The approved quote is the number you can pay, and it covers the programme only."
+  },
+  {
+    q: "What is included?",
+    a: "Coaching, court time, hosting, and a welcome dinner or social. Not included, book direct: accommodation, flights, airport transfers, breakfast and car hire. Party setup, a photographer, a mini tournament, and padel-side experiences are add-ons priced on the quote."
+  },
+  {
+    q: "Are flights included?",
+    a: "No. You book flights, the stay, airport transfers, breakfast and car hire yourselves."
+  },
+  {
+    q: "Where do we stay?",
+    a: "You book the venue. See Where to stay for Watamu and the Costa Blanca. Those pages are general guidance, with no booking through us and no commission. Before 6 April 2027 a programme booking needs a venue booking reference, or your written confirmation that you will book direct."
+  },
+  {
+    q: "What if the venue cancels?",
+    a: "The stay is a contract between you and the venue. Padel Holidays can re-date the programme or refund unused programme fees as the booking conditions set out. We do not refund the venue."
+  },
+  {
+    q: "How do I book?",
+    a: "Enquire. The assistant drafts a quote. The owner approves it. You get a page with an Accept button. Accept opens a card payment for the deposit, or the full amount if you are already inside 60 days of departure."
+  },
+  {
+    q: "How big a group?",
+    a: "Private groups only. Minimum 8. There are no fixed public departures."
+  },
+  {
+    q: "Who is the host?",
+    a: "Oscar Marhuenda, based near Cox in the Vega Baja, Spain, plus local coaches. His official portrait is on the about page. Group photos are not labelled as him."
+  },
+  {
+    q: "What's the cancellation rule?",
+    a: "The owner has set this, and a lawyer has not finished the conditions: the deposit is non-refundable, and within 60 days of departure the trip price is charged in full. Read the draft booking conditions. They are marked draft."
+  },
+  {
+    q: "Is my money protected?",
+    a: "We sell padel programmes only (coaching, court time, hosting and a welcome dinner). Accommodation, flights, transfers and breakfast are not included: you book them direct with the providers you choose. This site does not describe a bond, a trust, ATOL or insolvency cover."
+  },
+  {
+    q: "What do I need to enter Kenya or Spain?",
+    a: "VERIFY. Kenya: read the current GOV.UK entry page before anyone is told a rule. Spain: check the official advice for the passports in the group. This site does not state either rule as fact."
+  },
+  {
+    q: "When do I pay?",
+    a: "30% of the programme to confirm, after you accept an approved quote. The balance is due 60 days before departure. Card, via Stripe, for the programme only. If you accept inside 60 days, the programme price is charged in full."
+  }
+];
+---
+
+<Base title={meta.title} description={meta.description} path="/faq">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "FAQ" }]} />
+    <p class="tag"><i></i>Straight answers</p>
+    <h1>Questions the organiser actually asks.</h1>
+    <p class="lede">If a number on this site looks finished, it isn't. Placeholders wear a dashed box. This preview takes no payment.</p>
+  </header>
+  <section class="faq" style="padding-top:0">
+    {
+      items.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))
+    }
+  </section>
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { companyNumber, programmeNotice } from "../../data/offer";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, helloEmail, metaFor, minGroup, priceNote, seller, sellerAddress, watamuFromPrice } from "../../data/site";
+const meta = metaFor("/legal/booking-conditions");
+---
+
+<Base title={meta.title} description={meta.description} path="/legal/booking-conditions">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Booking conditions" }]} />
+    <p class="tag"><i></i>Legal</p>
+    <h1>Booking conditions.</h1>
+  </header>
+  <section class="prose" style="padding-top:0">
+    <div class="draft-flag measure">
+      <strong>DRAFT. Pending lawyer review. Not a finished contract.</strong>
+      <p>
+        The commercial rules below are what the owner confirmed on 5 December 2026. A lawyer still has to turn them into conditions you can rely on. This page is not legal advice.
+      </p>
+    </div>
+    <div class="measure stack">
+      <h2>Who you contract with</h2>
+      <p>{seller}, company number {companyNumber}. Registered office: {sellerAddress}. Contact {helloEmail}.</p>
+      <h2>What this booking is and is not</h2>
+      <p>{programmeNotice}</p>
+      <p>The contract is for padel services only: coaching, court time, hosting, a welcome dinner or social, and any padel-side experience written on the quote. It does not include accommodation, flights, airport transfers, breakfast or car hire. Those are separate arrangements you make yourself. The venue is responsible for the stay. If the venue cancels, that is between you and the venue. We can re-date the programme or refund unused programme fees once a lawyer has written that clause. No programme-travel rights and no insolvency cover apply to this booking, because it is not one. These conditions do not describe a bond, a trust, ATOL, or insolvency cover.</p>
+      <h2>What you are booking</h2>
+      <p>A private group programme. Minimum {minGroup} people. No fixed public departures. Quick Set is 3–4 days of padel. Full Match is 6–7 days. Golden Point is quote only. The quote names the place, the format, the dates and the programme services.</p>
+      <p>Published from-prices, {priceNote}, groups of 8 or more: Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 days of padel, Costa Blanca Full Match {costaBlancaFullMatchPrice} for 6 days, Watamu Full Match {watamuFromPrice} for 6 days. They are not your final price. Golden Point has no published price. The figure on an approved quote is the one that can be paid, and it is the programme only. A 30% deposit confirms it. The balance is 70% and is due 60 days before departure.</p>
+      <h2>Payment</h2>
+      <ul class="legal-list">
+        <li>30% deposit to confirm the programme, by card, through Stripe, and only after you accept a quote the owner has approved.</li>
+        <li>Stripe charges the programme only. We do not collect money for the stay.</li>
+        <li>The balance is due 60 days before departure.</li>
+        <li>If you accept inside that 60-day window, the programme price is charged in full.</li>
+        <li>Before 6 April 2027, accepting needs a venue booking reference or your written confirmation that you will book the stay direct. An admin can override that check.</li>
+        <li>The assistant can draft a quote. It cannot send a payment link. The owner approves first.</li>
+      </ul>
+      <h2>Cancellation</h2>
+      <ul class="legal-list">
+        <li>The deposit is non-refundable.</li>
+        <li>Within 60 days of departure, 100% of the programme price is charged.</li>
+      </ul>
+      <p>A lawyer needs to write what happens if we cancel, or if the group changes size. Those clauses are not here yet. Do not treat this draft as covering them.</p>
+      <h2>Included</h2>
+      <p>Coaching, court time, hosting, and a welcome dinner or social. Add-ons (party setup and decorations, photographer, mini tournament with prizes, padel-side experiences) are priced on the quote only.</p>
+      <h2>Not included (book direct)</h2>
+      <p>Accommodation, flights, airport transfers, breakfast and car hire.</p>
+    </div>
+  </section>
+</Base>

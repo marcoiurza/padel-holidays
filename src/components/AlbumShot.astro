@@ -1,0 +1,27 @@
+---
+import { album } from "../data/album";
+
+interface Props {
+  id: string;
+  sizes?: string;
+  priority?: boolean;
+  caption?: boolean;
+}
+const { id, sizes = "(min-width: 980px) 50vw, 100vw", priority = false, caption = true } = Astro.props;
+const photo = album(id);
+---
+
+<figure class:list={["shot", "album-shot"]}>
+  <img
+    src={photo.src1200}
+    srcset={photo.srcset}
+    sizes={sizes}
+    width={photo.width}
+    height={photo.height}
+    alt={photo.alt}
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={priority ? "high" : "auto"}
+  />
+  {caption && <figcaption>{photo.credit}</figcaption>}
+</figure>

@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { metaFor } from "../../data/site";
+const meta = metaFor("/legal/privacy");
+---
+
+<Base title={meta.title} description={meta.description} path="/legal/privacy">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Privacy" }]} />
+    <p class="tag"><i></i>Legal</p>
+    <h1>Privacy notice.</h1>
+  </header>
+  <section class="prose" style="padding-top:0">
+    <div class="draft-flag measure">
+      <strong>DRAFT. Not in force. A lawyer has not signed this. Do not rely on it.</strong>
+      <p>The controller is <span class="ph">[owning company to confirm]</span>. Contact email <span class="ph">[email]@padel-holidays.com</span>. Last touched 5 December 2026.</p>
+    </div>
+    <div class="measure stack">
+      <h2>What this preview does</h2>
+      <p>When the booking Worker is connected, an enquiry stores your name, email, WhatsApp number, destination, format, dates, group size, occasion, add-ons, budget and notes in Cloudflare D1. Chat transcripts are stored there too. Email is sent with Resend when that key is set, otherwise the message is queued. Card payments are handled by Stripe. Turnstile, when enabled, checks the form. The controller is Iurza Consulting Limited. Registered office: <span class="ph">[Registered office address to confirm]</span>.</p>
+      <h2>What a future form would collect</h2>
+      <p>Name, email, group size, dates, destination, occasion, format if you chose one, and your message. Purpose: to reply about a group trip and, if you go ahead later, to arrange it. Legal basis to be confirmed with a lawyer. Likely contract steps and legitimate interest in answering you. Marketing mail is not part of this form.</p>
+      <h2>How long</h2>
+      <p><span class="ph">[Retention period to confirm]</span>. Enquiries that never become a trip should not sit in an inbox forever. The number of months is a decision, not a guess this draft will invent.</p>
+      <h2>Who else sees it</h2>
+      <p>A future host or supplier would see what they need to run the trip, not the whole inbox. The tool that sends mail is <span class="ph">[to confirm]</span>. No list is sold.</p>
+      <h2>Your requests</h2>
+      <p>Access, correction, deletion, objection and complaint routes will be written properly when the company and the mailbox exist. A complaint can go to the ICO or the relevant authority once we know which country's law applies. That is <span class="ph">[to confirm]</span>.</p>
+      <h2>A future buyer</h2>
+      <p>If the business is sold, customer details would move with it only under a privacy notice that says so, and only for people who were told. This draft flags the intention. It is not that notice.</p>
+    </div>
+  </section>
+</Base>

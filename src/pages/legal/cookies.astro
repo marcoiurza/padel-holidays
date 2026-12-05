@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { metaFor } from "../../data/site";
+const meta = metaFor("/legal/cookies");
+---
+
+<Base title={meta.title} description={meta.description} path="/legal/cookies">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Cookies" }]} />
+    <p class="tag"><i></i>Legal</p>
+    <h1>Cookies.</h1>
+  </header>
+  <section class="prose" style="padding-top:0">
+    <div class="draft-flag measure">
+      <strong>DRAFT. Not in force. A lawyer has not signed this.</strong>
+      <p>This preview sets no tracking cookies and loads no third-party scripts.</p>
+    </div>
+    <div class="measure stack">
+      <h2>What runs now</h2>
+      <p>The pages are static HTML, CSS, fonts we host ourselves, and a short script for the menu and the enquiry form. The form does not write a cookie. There is no analytics tag and no advertising tag.</p>
+      <h2>If that changes</h2>
+      <p>A launch site that adds measurement would need a proper notice and, where the law requires it, a choice before non-essential cookies. That work is not done. Do not paste an old cookie banner onto this design and call it finished.</p>
+      <h2>Hosting logs</h2>
+      <p>Cloudflare or another host may keep standard request logs (IP address, browser, page). Retention is the host's setting and <span class="ph">[to confirm]</span> for our account. Those logs are not a marketing list.</p>
+    </div>
+  </section>
+</Base>

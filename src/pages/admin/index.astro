@@ -1,0 +1,143 @@
+---
+import Base from "../../layouts/Base.astro";
+import { apiBase } from "../../data/site";
+---
+
+<Base
+  title="Studio · Padel Holidays"
+  description="Private list of enquiries, quotes and bookings."
+  path="/admin"
+  noindex={true}
+  sticky={false}
+  ticker={false}
+>
+  <section>
+    <p class="tag"><i></i>Studio</p>
+    <h1 class="disp" style="font-size:clamp(48px,7vw,92px);margin:8px 0 12px">Enquiries, quotes, bookings.</h1>
+    <p class="lede">Bearer token. The same token the bot uses. Nothing here is public.</p>
+    <div id="admin" data-api={apiBase} class="stack" style="margin-top:22px">
+      <label>Admin token
+        <input id="admin-token" type="password" autocomplete="current-password" />
+      </label>
+      <p><button class="btn btn-lime" type="button" id="admin-load">Load</button></p>
+      <p id="admin-error" role="alert" hidden></p>
+      <div id="admin-summary"></div>
+      <div id="admin-enquiries"></div>
+      <form id="quote-builder" class="panel stack" hidden>
+        <h2>Draft a quote</h2>
+        <input name="enquiryId" type="hidden" />
+        <label>Departure date<input name="departureDate" type="date" required /></label>
+        <label>Days of padel<input name="nights" type="number" value="6" min="3" max="14" required /></label>
+        <label>Programme per person, cents<input name="perPersonCents" type="number" min="1" required placeholder="65000 Costa Blanca Quick Set, 95000 Full Match, 135000 Watamu" /></label>
+        <label>Add-on label<input name="addOnLabel" placeholder="Optional" /></label>
+        <label>Add-on cents<input name="addOnCents" type="number" min="0" value="0" /></label>
+        <button class="btn btn-ink" type="submit">Save draft</button>
+      </form>
+      <div id="admin-quotes"></div>
+      <div id="admin-bookings"></div>
+    </div>
+  </section>
+</Base>
+<script>
+  const root = document.querySelector("#admin");
+  if (root instanceof HTMLElement) {
+    const api = root.dataset.api || "";
+    const tokenInput = document.querySelector("#admin-token");
+    const error = document.querySelector("#admin-error");
+    const stored = sessionStorage.getItem("ph-admin") || "";
+    if (tokenInput instanceof HTMLInputElement) tokenInput.value = stored;
+    const headers = () => ({
+      authorization: `Bearer ${tokenInput instanceof HTMLInputElement ? tokenInput.value : ""}`,
+      "content-type": "application/json"
+    });
+    const showError = (message: string) => {
+      if (error instanceof HTMLElement) {
+        error.hidden = !message;
+        error.textContent = message;
+      }
+    };
+    async function load() {
+      showError("");
+      if (tokenInput instanceof HTMLInputElement) sessionStorage.setItem("ph-admin", tokenInput.value);
+      const [summary, enquiries, quotes, bookings] = await Promise.all([
+        fetch(`${api}/api/admin/summary`, { headers: headers() }),
+        fetch(`${api}/api/admin/enquiries`, { headers: headers() }),
+        fetch(`${api}/api/admin/quotes`, { headers: headers() }),
+        fetch(`${api}/api/admin/bookings`, { headers: headers() })
+      ]);
+      if (summary.status === 401) {
+        showError("That token was refused.");
+        return;
+      }
+      const s = await summary.json();
+      const e = await enquiries.json();
+      const q = await quotes.json();
+      const b = await bookings.json();
+      const summaryEl = document.querySelector("#admin-summary");
+      if (summaryEl) summaryEl.innerHTML = `<p><b>${s.enquiries}</b> enquiries · <b>${s.quotes}</b> quotes · <b>${s.bookings}</b> bookings · <b>${s.depositsPaid}</b> deposits paid</p>`;
+      const list = document.querySelector("#admin-enquiries");
+      if (list) {
+        list.innerHTML = `<h2>Enquiries</h2><div class="table-wrap"><table><thead><tr><th>Ref</th><th>Who</th><th>Trip</th><th>Group</th><th></th></tr></thead><tbody>
+          ${(e.enquiries || []).map((row: Record<string, string>) => `<tr><td>${row.reference}</td><td>${row.name}<br>${row.email}</td><td>${row.destination}<br>${row.format}</td><td>${row.group_size}<br>${row.status}</td><td><button type="button" data-quote="${row.id}">Quote</button></td></tr>`).join("")}
+        </tbody></table></div>`;
+        list.querySelectorAll<HTMLButtonElement>("[data-quote]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const form = document.querySelector("#quote-builder");
+            const input = form?.querySelector<HTMLInputElement>("[name=enquiryId]");
+            if (input) input.value = button.dataset.quote || "";
+            if (form instanceof HTMLElement) form.hidden = false;
+            form?.scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+      const quotesEl = document.querySelector("#admin-quotes");
+      if (quotesEl) {
+        quotesEl.innerHTML = `<h2>Quotes</h2><div class="table-wrap"><table><thead><tr><th>Ref</th><th>Status</th><th>Total cents</th><th></th></tr></thead><tbody>
+          ${(q.quotes || []).map((row: Record<string, string>) => `<tr><td>${row.reference}</td><td>${row.status}</td><td>${row.total_cents}</td><td>${row.status === "draft" ? `<button type="button" data-approve="${row.id}">Approve</button>` : `<a href="/q/${row.token}">Open</a>`}</td></tr>`).join("")}
+        </tbody></table></div>`;
+        quotesEl.querySelectorAll<HTMLButtonElement>("[data-approve]").forEach((button) => {
+          button.addEventListener("click", async () => {
+            const res = await fetch(`${api}/api/admin/quotes/${button.dataset.approve}/approve`, { method: "POST", headers: headers() });
+            if (!res.ok) showError("Could not approve.");
+            else load();
+          });
+        });
+      }
+      const bookingsEl = document.querySelector("#admin-bookings");
+      if (bookingsEl) {
+        bookingsEl.innerHTML = `<h2>Bookings</h2><div class="table-wrap"><table><thead><tr><th>Ref</th><th>Departure</th><th>Deposit</th><th>Balance</th><th>Status</th></tr></thead><tbody>
+          ${(b.bookings || []).map((row: Record<string, string>) => `<tr><td>${row.reference}</td><td>${row.departure_date}</td><td>${row.deposit_status}</td><td>${row.balance_status}</td><td>${row.status}</td></tr>`).join("")}
+        </tbody></table></div>`;
+      }
+    }
+    document.querySelector("#admin-load")?.addEventListener("click", () => { load().catch(() => showError("The booking service did not answer.")); });
+    document.querySelector("#quote-builder")?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!(form instanceof HTMLFormElement)) return;
+      const data = new FormData(form);
+      const per = Number(data.get("perPersonCents"));
+      const group = 8;
+      const addOnCents = Number(data.get("addOnCents") || 0);
+      const res = await fetch(`${api}/api/admin/quotes`, {
+        method: "POST",
+        headers: headers(),
+        body: JSON.stringify({
+          enquiryId: String(data.get("enquiryId")),
+          departureDate: String(data.get("departureDate")),
+          nights: Number(data.get("nights")),
+          groupSize: group,
+          perPersonCents: per,
+          lineItems: [{ label: "Trip", quantity: group, unitCents: per }],
+          addOns: addOnCents > 0 ? [{ label: String(data.get("addOnLabel") || "Add-on"), cents: addOnCents }] : []
+        })
+      });
+      if (!res.ok) showError("Draft was refused. Check the date and the enquiry.");
+      else {
+        form.hidden = true;
+        load();
+      }
+    });
+    if (stored) load().catch(() => undefined);
+  }
+</script>
