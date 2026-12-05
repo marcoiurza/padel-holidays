@@ -168,8 +168,8 @@ Admin, header `Authorization: Bearer <ADMIN_API_TOKEN>`:
   "departureDate": "2027-06-12",
   "nights": 7,
   "groupSize": 8,
-  "perPersonCents": 200000,
-  "lineItems": [{ "label": "Full Match Watamu", "quantity": 8, "unitCents": 200000 }],
+  "perPersonCents": 255000,
+  "lineItems": [{ "label": "Full Match Watamu", "quantity": 8, "unitCents": 255000 }],
   "addOns": [{ "label": "Boat trip", "cents": 40000 }]
 }
 ```
@@ -191,7 +191,7 @@ Resend is the sender when `RESEND_API_KEY` is set. Verify `hello@padel-holidays.
 
 - [ ] Lawyer has replaced the draft booking conditions, terms and privacy notice.
 - [ ] Registered office is filled in. The placeholder is gone.
-- [ ] Costa Blanca from-prices for 8 people are in, or the placeholders stay.
+- [x] From-prices are published: Costa Blanca Quick Set EUR 1,450 (4 nights), Costa Blanca Full Match EUR 1,950, Watamu Full Match EUR 2,550. Golden Point stays quote only.
 - [ ] `ENVIRONMENT=production`, Turnstile site key and secret set.
 - [ ] Email Routing receives `hello@padel-holidays.com`.
 - [ ] Resend (or the chosen sender) delivers from that domain. Send a test enquiry.

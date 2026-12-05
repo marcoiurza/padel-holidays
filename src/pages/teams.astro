@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
-import { metaFor, pricePlaceholder } from "../data/site";
+import { metaFor } from "../data/site";
 
 const meta = metaFor("/teams");
 ---
@@ -30,7 +30,7 @@ const meta = metaFor("/teams");
         <ul class="rows">
           <li>Format <span>Full Match or Quick Set</span></li>
           <li>Place <span>Watamu or Costa Blanca</span></li>
-          <li>Price <span class="ph">{pricePlaceholder}</span></li>
+          <li>Price <span>From EUR 1,450, 1,950 or 2,550 pp</span></li>
           <li>Who it's for <span>Mixed. Non-players included.</span></li>
           <li>Invoice <span class="ph">[company name]</span></li>
           <li>If people drop out <span class="ph">[rule, in the quote]</span></li>

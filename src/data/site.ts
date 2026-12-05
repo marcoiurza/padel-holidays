@@ -1,4 +1,4 @@
-/** Confirmed offer, 5 Dec 2026. Spain from-prices are still placeholders. */
+/** Published from-prices, 5 Dec 2026. Per person, minimum 8, flights excluded. */
 
 export const siteUrl = "https://padel-holidays.com";
 export const siteName = "Padel Holidays";
@@ -18,8 +18,9 @@ export const sellerAddress = "[Registered office address to confirm]";
 export const helloEmail = "hello@padel-holidays.com";
 export const whatsappPlaceholder = "[WhatsApp Business number to come]";
 export const minGroup = 8;
-export const watamuFromPrice = "From EUR 2,000 pp";
-export const spainPricePlaceholder = "From EUR X,XXX pp";
+export const watamuFromPrice = "From EUR 2,550 pp";
+export const costaBlancaQuickSetPrice = "From EUR 1,450 pp";
+export const costaBlancaFullMatchPrice = "From EUR 1,950 pp";
 
 export const inclusions = [
   "Accommodation",
@@ -110,8 +111,6 @@ export const photos: Record<PhotoKey, Photo> = {
   }
 };
 
-export const pricePlaceholder = spainPricePlaceholder;
-
 export interface Format {
   slug: string;
   name: string;
@@ -130,8 +129,8 @@ export const formats: Format[] = [
   {
     slug: "quick-set",
     name: "Quick Set",
-    nights: "3–4 nights",
-    card: "A long weekend of padel, sun and a long lunch.",
+    nights: "4 nights",
+    card: "Four nights of padel, sun and a long lunch.",
     lede: "You arrive, you play, you eat together once, you go home before anyone has to become the travel agent.",
     photo: "court",
     tone: "sand",
@@ -140,8 +139,7 @@ export const formats: Format[] = [
     excluded: [
       "Flights",
       "Watamu. Quick Set does not run in Kenya",
-      "Chef dinners, decorations, a photographer, a tournament, excursions. Those are add-ons, priced on the quote",
-      "A published Spain price. That number is being recalculated for 8 people"
+      "Chef dinners, decorations, a photographer, a tournament, excursions. Those are add-ons, priced on the quote"
     ],
     shape: [
       { t: "Day 1", d: "Land, drop bags, hit once if the light is still good. Dinner is your own unless the quote says otherwise." },
@@ -154,15 +152,14 @@ export const formats: Format[] = [
     name: "Full Match",
     nights: "7 nights",
     card: "A week. Coaching every day, court time, and a welcome dinner.",
-    lede: "Seven nights. Watamu is from EUR 2,000 per person. Costa Blanca is the same shape, and the number is still being recalculated.",
+    lede: "Seven nights. Watamu is from EUR 2,550 per person. Costa Blanca is from EUR 1,950 per person.",
     photo: "dinner",
     tone: "ink",
     fits: "Watamu, or Costa Blanca. One place per quote.",
     included: inclusions,
     excluded: [
       "Flights",
-      "Add-ons, priced only when they are written on the quote",
-      "A Costa Blanca from-price. Not published yet"
+      "Add-ons, priced only when they are written on the quote"
     ],
     shape: [
       { t: "Morning", d: "Courts booked. Coffee already there. Play before the day gets away from you." },
@@ -217,7 +214,7 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/",
     title: "Padel Holidays · The group trip, sorted.",
     description:
-      "Private group padel trips to Watamu and the Costa Blanca. Minimum 8. Watamu Full Match from EUR 2,000 pp, flights not included."
+      "Private group padel trips to Watamu and the Costa Blanca. Minimum 8. Watamu Full Match from EUR 2,550 pp, flights not included."
   },
   {
     path: "/how-it-works",
@@ -229,19 +226,19 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/trips",
     title: "Trip formats · Padel Holidays",
     description:
-      "Quick Set, Full Match and Golden Point. Private groups of 8 or more. Watamu Full Match from EUR 2,000 pp. Golden Point is quote only."
+      "Quick Set from EUR 1,450 pp, Full Match from EUR 1,950 pp on the Costa Blanca and EUR 2,550 pp in Watamu. Golden Point is quote only."
   },
   {
     path: "/trips/quick-set",
-    title: "Quick Set · 3–4 nights · Padel Holidays",
+    title: "Quick Set · 4 nights · Padel Holidays",
     description:
-      "3–4 nights on the Costa Blanca or a later European spot. Not Kenya. Spain price still to be published. Flights not included."
+      "4 nights on the Costa Blanca, from EUR 1,450 pp. Not offered in Kenya. Flights not included. Minimum 8."
   },
   {
     path: "/trips/full-match",
     title: "Full Match · 7 nights · Padel Holidays",
     description:
-      "Seven nights. Watamu from EUR 2,000 pp. Costa Blanca price not published yet. Flights not included. Private groups of 8 or more."
+      "Seven nights. Watamu from EUR 2,550 pp. Costa Blanca from EUR 1,950 pp. Flights not included. Private groups of 8 or more."
   },
   {
     path: "/trips/golden-point",
@@ -259,13 +256,13 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/destinations/watamu",
     title: "Watamu, Kenya · Padel Holidays",
     description:
-      "A group padel week on the Kenya coast. Indian Ocean, courts, a host. Safari day and entry rules are marked as still to confirm."
+      "7-night Full Match from EUR 2,550 pp. Flights not included. Quick Set is not offered. Golden Point is quote only. Entry rules marked verify."
   },
   {
     path: "/destinations/costa-blanca",
     title: "Costa Blanca, Spain · Padel Holidays",
     description:
-      "Orihuela Costa and Torrevieja. Fly into Alicante. Oscar is based near Cox. The from-price for 8 people is still being recalculated."
+      "Orihuela Costa and Torrevieja. Fly into Alicante. Quick Set from EUR 1,450 pp for 4 nights. Full Match from EUR 1,950 pp. Flights not included."
   },
   {
     path: "/destinations/coming-soon",
@@ -358,6 +355,29 @@ export function travelAgencyJsonLd() {
     logo: `${siteUrl}/icon-512.png`,
     areaServed: ["Kenya", "Spain"],
     email: "hello@padel-holidays.com",
-    sameAs: [instagram]
+    sameAs: [instagram],
+    makesOffer: [
+      {
+        "@type": "Offer",
+        name: "Costa Blanca Quick Set",
+        price: "1450",
+        priceCurrency: "EUR",
+        description: "4 nights, from price per person, minimum 8, flights not included. Not offered in Kenya."
+      },
+      {
+        "@type": "Offer",
+        name: "Costa Blanca Full Match",
+        price: "1950",
+        priceCurrency: "EUR",
+        description: "7 nights, from price per person, minimum 8, flights not included."
+      },
+      {
+        "@type": "Offer",
+        name: "Watamu Full Match",
+        price: "2550",
+        priceCurrency: "EUR",
+        description: "7 nights, from price per person, minimum 8, flights not included."
+      }
+    ]
   }).replace(/</g, "\\u003c");
 }

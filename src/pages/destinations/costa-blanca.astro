@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { metaFor, minGroup, pricePlaceholder } from "../../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, metaFor, minGroup } from "../../data/site";
 
 const meta = metaFor("/destinations/costa-blanca");
 ---
@@ -21,10 +21,7 @@ const meta = metaFor("/destinations/costa-blanca");
       <div class="measure stack">
         <h2>The Spain trip, named.</h2>
         <p>
-          Quick Set is the long weekend. Full Match is seven nights. Both are private groups, minimum {minGroup}. Golden Point can be quoted here too, with no price on the website.
-        </p>
-        <p>
-          The from-price for a group of 8 is being recalculated. Until that number arrives, the site shows a placeholder and the quote carries the real one.
+          Quick Set is 4 nights, {costaBlancaQuickSetPrice}. Full Match is 7 nights, {costaBlancaFullMatchPrice}. Both are private groups, minimum {minGroup}. Golden Point can be quoted here too, with no price on the website.
         </p>
         <p>
           Spain entry rules depend on the passports in the group. VERIFY them on official advice before anyone books a flight. This page does not state them.
@@ -34,8 +31,8 @@ const meta = metaFor("/destinations/costa-blanca");
         <li>Towns <span>Orihuela Costa, Torrevieja</span></li>
         <li>Airport <span>Alicante (ALC)</span></li>
         <li>Host <span>Oscar Marhuenda, near Cox</span></li>
-        <li>Quick Set <span class="ph">{pricePlaceholder}</span></li>
-        <li>Full Match <span class="ph">{pricePlaceholder}</span></li>
+        <li>Quick Set, 4 nights <span>{costaBlancaQuickSetPrice}</span></li>
+        <li>Full Match, 7 nights <span>{costaBlancaFullMatchPrice}</span></li>
         <li>Golden Point <span>Quote only</span></li>
         <li>Flights <span>Not included</span></li>
         <li>Transfers <span>Included in the from-price</span></li>

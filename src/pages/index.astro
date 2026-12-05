@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { formats, metaFor, photos, pricePlaceholder, watamuFromPrice } from "../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, photos, watamuFromPrice } from "../data/site";
 
 const meta = metaFor("/");
 const cards = [
@@ -119,9 +119,9 @@ const cards = [
             <h3><a href={`/trips/${format.slug}`}>{format.name}</a></h3>
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
-              {format.slug === "full-match" && <span>Watamu {watamuFromPrice}</span>}
+              {format.slug === "full-match" && <span>CB EUR 1,950 · Watamu EUR 2,550</span>}
               {format.slug === "golden-point" && <span>Quote only</span>}
-              {format.slug === "quick-set" && <span class="ph">{pricePlaceholder}</span>}
+              {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{format.photo.credit}</p>
@@ -130,7 +130,7 @@ const cards = [
       }
     </div>
     <p class="note">
-      Watamu Full Match is a real from-price. Costa Blanca prices are still placeholders. Golden Point is quote only. Flights not included. Private groups, minimum 8.
+      Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 nights. Full Match {costaBlancaFullMatchPrice} on the Costa Blanca, {watamuFromPrice} in Watamu. Golden Point is quote only. Flights not included. Private groups, minimum 8.
     </p>
   </section>
 
@@ -164,7 +164,7 @@ const cards = [
           <span class="live"><i></i>Live</span>
           <h3>
             <a href="/destinations/costa-blanca">Costa Blanca</a>
-            <small>Orihuela Costa and Torrevieja. Fly into Alicante. <span class="ph">Price for 8 still to come</span></small>
+            <small>Orihuela Costa and Torrevieja. Quick Set EUR 1,450. Full Match EUR 1,950.</small>
           </h3>
         </article>
         <article class="soon">

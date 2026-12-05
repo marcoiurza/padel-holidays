@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { formats, metaFor, minGroup, photos, pricePlaceholder, watamuFromPrice, type Format } from "../../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, minGroup, photos, watamuFromPrice, type Format } from "../../data/site";
 
 export function getStaticPaths() {
   return formats.map((format) => ({
@@ -101,16 +101,16 @@ const photo = format.photo ? photos[format.photo] : null;
         </article>
         <article class="panel">
           <p class="tag"><i></i>Costa Blanca</p>
-          <h3 style="font-size:40px;margin:10px 0"><span class="ph">{pricePlaceholder}</span></h3>
-          <p class="muted">Being recalculated for a group of 8. This is not a price.</p>
+          <h3 style="font-size:40px;margin:10px 0">{costaBlancaFullMatchPrice}</h3>
+          <p class="muted">7 nights. Published from-price for a group of at least 8. Flights not included.</p>
         </article>
       </div>
     )}
     {format.slug === "quick-set" && (
       <article class="panel">
         <p class="tag"><i></i>Costa Blanca and later Europe</p>
-        <h3 style="font-size:40px;margin:10px 0"><span class="ph">{pricePlaceholder}</span></h3>
-        <p class="muted">Placeholder until the 8-person numbers arrive. Not offered in Watamu.</p>
+        <h3 style="font-size:40px;margin:10px 0">{costaBlancaQuickSetPrice}</h3>
+        <p class="muted">4 nights on the Costa Blanca. Not offered in Watamu. Flights not included.</p>
       </article>
     )}
     {format.slug === "golden-point" && (

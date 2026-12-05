@@ -1,4 +1,11 @@
-import { ADD_ON_LABEL, DESTINATION_LABEL, FORMAT_LABEL, WATAMU_FULL_MATCH_FROM_CENTS } from "./catalog";
+import {
+  ADD_ON_LABEL,
+  COSTA_BLANCA_FULL_MATCH_FROM_CENTS,
+  COSTA_BLANCA_QUICK_SET_FROM_CENTS,
+  DESTINATION_LABEL,
+  FORMAT_LABEL,
+  WATAMU_FULL_MATCH_FROM_CENTS
+} from "./catalog";
 import { euros } from "./util";
 
 export const KNOWLEDGE = `
@@ -6,15 +13,15 @@ Padel Holidays sells private group padel trips. Minimum 8 people. No fixed publi
 Seller: Iurza Consulting Limited. Email hello@padel-holidays.com. WhatsApp number is not published yet.
 Live places: Watamu, Kenya. Costa Blanca, Spain (Orihuela Costa and Torrevieja, fly into Alicante).
 Coming later, not on sale as dated trips: Mallorca, other European spots, possibly Italy.
-Formats: Quick Set is 3–4 nights for Costa Blanca and future European spots, not Kenya.
-Full Match is 7 nights. Watamu Full Match is published from EUR 2,000 per person, flights not included.
-Costa Blanca prices are being recalculated for 8 people and are not published yet.
+Formats: Quick Set is 4 nights on the Costa Blanca and future European spots, not Kenya, from EUR 1,450 per person.
+Full Match is 7 nights. Costa Blanca Full Match is from EUR 1,950 per person. Watamu Full Match is from EUR 2,550 per person. Flights are not included.
+Mallorca and Italy have no published price.
 Golden Point is a private premium trip. No price is published. Quote only.
 Included in a from-price: accommodation, daily coaching, court time, breakfast, airport transfers, a welcome dinner or social.
 Not included: flights. Add-ons priced only on a quote: private chef dinner, party setup and decorations, photographer, mini tournament with prizes, excursions such as safari or boat trips in Kenya.
 Payment, once a quote is accepted: 30% deposit to confirm. Balance due 60 days before departure. If the departure is already inside 60 days, the full amount is charged. Deposit is non-refundable. Within 60 days of departure the trip price is charged in full. Card via Stripe. The owner approves every quote before any payment link exists.
 Host: Oscar Marhuenda, based near Cox in the Vega Baja, Spain, plus local coaches.
-The assistant must not invent a final price, a Spain from-price, a Golden Point price, or any financial protection, ATOL, or insolvency cover.
+The assistant must not invent a final price, a Golden Point price, a Mallorca or Italy price, or any financial protection, ATOL, or insolvency cover. The only published from-prices are EUR 1,450, EUR 1,950 and EUR 2,550.
 Kenya and Spain entry rules must be marked as needing a fresh check. Do not state them as fact.
 `.trim();
 
@@ -29,17 +36,20 @@ export function localAnswer(message: string) {
   if (/golden point|premium/.test(q)) {
     return "Golden Point is the private premium trip. There is no price on the site. It is quote only, after the owner approves it.";
   }
-  if (/costa blanca|spain|orihuela|torrevieja|alicante|mallorca|italy/.test(q) && /price|cost|how much|€|eur/.test(q)) {
-    return "Costa Blanca prices are being recalculated for a group of 8. They are not published yet. Mallorca and Italy are later, and also have no price. Watamu Full Match is the only published from-price: EUR 2,000 per person, flights not included.";
+  if (/mallorca|italy/.test(q) && /price|cost|how much|€|eur/.test(q)) {
+    return "Mallorca and Italy have no published price. They are not on sale yet.";
   }
-  if (/price|cost|how much|€|eur|2000|2,000/.test(q)) {
-    return `Watamu Full Match, 7 nights, is from ${euros(WATAMU_FULL_MATCH_FROM_CENTS)} per person. Flights are not included. That is a from-price, not your quote. Costa Blanca prices are not published yet. Golden Point has no published price.`;
+  if (/costa blanca|spain|orihuela|torrevieja|alicante/.test(q) && /price|cost|how much|€|eur/.test(q)) {
+    return `Costa Blanca Quick Set, 4 nights, is from ${euros(COSTA_BLANCA_QUICK_SET_FROM_CENTS)} per person. Costa Blanca Full Match, 7 nights, is from ${euros(COSTA_BLANCA_FULL_MATCH_FROM_CENTS)} per person. Flights are not included. That is a from-price, not your quote. Golden Point is quote only. Quick Set is not offered in Kenya.`;
+  }
+  if (/price|cost|how much|€|eur|2550|2,550|1450|1,450|1950|1,950/.test(q)) {
+    return `Watamu Full Match, 7 nights, is from ${euros(WATAMU_FULL_MATCH_FROM_CENTS)} per person. Costa Blanca Full Match is from ${euros(COSTA_BLANCA_FULL_MATCH_FROM_CENTS)}. Costa Blanca Quick Set, 4 nights, is from ${euros(COSTA_BLANCA_QUICK_SET_FROM_CENTS)}. Flights are not included. Those are from-prices, not your quote. Golden Point has no published price.`;
   }
   if (/quick set/.test(q)) {
-    return "Quick Set is 3–4 nights, for Costa Blanca and later European spots. It is not a Kenya trip. The Spain from-price is not published yet.";
+    return `Quick Set is 4 nights on the Costa Blanca, from ${euros(COSTA_BLANCA_QUICK_SET_FROM_CENTS)} per person. It is not offered in Kenya. Flights are not included.`;
   }
   if (/full match|watamu|kenya/.test(q)) {
-    return `Full Match is 7 nights. In Watamu it is from ${euros(WATAMU_FULL_MATCH_FROM_CENTS)} per person, flights not included. Included: accommodation, daily coaching, court time, breakfast, airport transfers, and a welcome dinner or social.`;
+    return `Full Match is 7 nights. Watamu is from ${euros(WATAMU_FULL_MATCH_FROM_CENTS)} per person. Costa Blanca is from ${euros(COSTA_BLANCA_FULL_MATCH_FROM_CENTS)} per person. Flights are not included. Included: accommodation, daily coaching, court time, breakfast, airport transfers, and a welcome dinner or social.`;
   }
   if (/includ|transfer|breakfast|coach/.test(q)) {
     return "A from-price includes accommodation, daily coaching, court time, breakfast, airport transfers, and a welcome dinner or social. Flights are separate. Chef dinners, decorations, a photographer, a mini tournament, and excursions are add-ons priced on the quote.";
@@ -67,8 +77,13 @@ export function guardReply(text: string) {
   if (/golden point/i.test(out) && /(?:eur|€)\s*[\d,]+/i.test(out)) {
     out = "Golden Point is quote only. There is no published price.";
   }
-  if (/(costa blanca|spain|mallorca|italy)/i.test(out) && /(?:eur|€)\s*[\d,]+/i.test(out) && !/2[,.]?000/.test(out)) {
-    out = "Costa Blanca, Mallorca and Italy do not have a published price yet. Watamu Full Match is from EUR 2,000 per person, flights not included.";
+  if (/(mallorca|italy)/i.test(out) && /(?:eur|€)\s*[\d,]+/i.test(out)) {
+    out = "Mallorca and Italy have no published price.";
+  }
+  const amounts = out.match(/(?:eur|€)\s*[\d,.]+/gi) ?? [];
+  const allowed = /^(?:eur|€)\s*(?:1[,.]?450|1[,.]?950|2[,.]?550)\b/i;
+  if (amounts.some((amount) => !allowed.test(amount.trim()))) {
+    out = "The published from-prices are Costa Blanca Quick Set EUR 1,450 pp for 4 nights, Costa Blanca Full Match EUR 1,950 pp, and Watamu Full Match EUR 2,550 pp. Flights are not included. Golden Point is quote only.";
   }
   return out;
 }

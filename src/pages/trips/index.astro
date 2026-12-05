@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { formats, inclusions, metaFor, minGroup, photos, pricePlaceholder, watamuFromPrice } from "../../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, inclusions, metaFor, minGroup, photos, watamuFromPrice } from "../../data/site";
 
 const meta = metaFor("/trips");
 const pictures = [photos.court, photos.dinner, photos.sunset];
@@ -38,9 +38,9 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
             <h2><a href={`/trips/${format.slug}`}>{format.name}</a></h2>
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
-              {format.slug === "full-match" && <span>Watamu {watamuFromPrice}</span>}
+              {format.slug === "full-match" && <span>CB EUR 1,950 · Watamu EUR 2,550</span>}
               {format.slug === "golden-point" && <span>Quote only</span>}
-              {format.slug === "quick-set" && <span class="ph">{pricePlaceholder}</span>}
+              {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{pictures[index].credit}</p>
@@ -48,7 +48,7 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
         ))
       }
     </div>
-    <p class="note">One from-price, not three tiers. Watamu Full Match is {watamuFromPrice}. Costa Blanca is <span class="ph">{pricePlaceholder}</span> until the recalculation for 8 people lands. Golden Point has no price here. Flights are never included. Private groups, minimum {minGroup}.</p>
+    <p class="note">Costa Blanca Quick Set is {costaBlancaQuickSetPrice} for 4 nights. Full Match is {costaBlancaFullMatchPrice} on the Costa Blanca and {watamuFromPrice} in Watamu. Golden Point has no price here. Flights are never included. Private groups, minimum {minGroup}.</p>
   </section>
 
   <section>

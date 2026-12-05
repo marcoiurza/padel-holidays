@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
 import Photo from "../components/Photo.astro";
-import { metaFor, pricePlaceholder } from "../data/site";
+import { metaFor } from "../data/site";
 
 const meta = metaFor("/groups");
 ---
@@ -40,7 +40,7 @@ const meta = metaFor("/groups");
         <ul class="rows">
           <li>Place <span>Watamu or Costa Blanca</span></li>
           <li>Dates <span class="ph">[dates]</span></li>
-          <li>Price <span class="ph">{pricePlaceholder}</span></li>
+          <li>Price <span>From EUR 1,450, 1,950 or 2,550 pp</span></li>
           <li>In <span>Stay, courts, host. Flights no.</span></li>
           <li>If numbers fall short <span class="ph">[the date we'd tell you]</span></li>
         </ul>

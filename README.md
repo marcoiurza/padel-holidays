@@ -4,7 +4,7 @@ Private group padel trips. **The group trip, sorted.**
 
 Live places: Watamu, Kenya, and Costa Blanca (Orihuela Costa / Torrevieja, fly into Alicante). Later: Mallorca, other European spots, possibly Italy. Seller: Iurza Consulting Limited. Host: Oscar Marhuenda, near Cox in the Vega Baja, plus local coaches.
 
-Watamu Full Match is from EUR 2,000 per person, flights not included. Costa Blanca prices are placeholders until the 8-person numbers arrive. Golden Point is quote only. Minimum group 8. Private groups only.
+From-prices, per person, minimum 8, flights not included: Costa Blanca Quick Set EUR 1,450 for 4 nights, Costa Blanca Full Match EUR 1,950 for 7 nights, Watamu Full Match EUR 2,550 for 7 nights. Golden Point is quote only. Quick Set is not offered in Kenya.
 
 **Do not merge this branch, and do not point padel-holidays.com at it, until you say so.**
 

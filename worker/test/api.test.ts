@@ -100,15 +100,15 @@ describe("quotes and stripe", () => {
         departureDate: "2027-09-01",
         nights: 7,
         groupSize: 8,
-        perPersonCents: 200000,
-        lineItems: [{ label: "Full Match Watamu", quantity: 8, unitCents: 200000 }],
+        perPersonCents: 255000,
+        lineItems: [{ label: "Full Match Watamu", quantity: 8, unitCents: 255000 }],
         addOns: [{ label: "Boat trip", cents: 40000 }]
       },
       admin
     );
     expect(quoteRes.status).toBe(201);
     const quote = await quoteRes.json<{ id: string; token: string; totalCents: number }>();
-    expect(quote.totalCents).toBe(8 * 200000 + 40000);
+    expect(quote.totalCents).toBe(8 * 255000 + 40000);
     expect((await SELF.fetch(`https://api.test/api/quotes/${quote.token}`)).status).toBe(404);
 
     const approved = await post(`/api/admin/quotes/${quote.id}/approve`, {}, admin);
@@ -170,7 +170,7 @@ describe("cron", () => {
         departureDate: "2027-06-01",
         nights: 7,
         groupSize: 8,
-        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 200000 }]
+        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 255000 }]
       },
       admin
     );
@@ -198,16 +198,19 @@ describe("cron", () => {
 });
 
 describe("chat", () => {
-  it("states the Watamu from-price and refuses a Spain price and financial protection", async () => {
+  it("states the published from-prices and refuses a Golden Point price and financial protection", async () => {
     const price = await post("/api/chat", { message: "How much is Watamu?" });
     const priceBody = await price.json<{ reply: string; sessionId: string }>();
-    expect(priceBody.reply).toMatch(/2,000/);
+    expect(priceBody.reply).toMatch(/2,550/);
     expect(priceBody.reply).toMatch(/[Ff]lights/);
     const spain = await post("/api/chat", { sessionId: priceBody.sessionId, message: "What is the Costa Blanca price in EUR?" });
-    expect((await spain.json<{ reply: string }>()).reply).not.toMatch(/€\s*\d/);
+    const spainReply = (await spain.json<{ reply: string }>()).reply;
+    expect(spainReply).toMatch(/1,450/);
+    expect(spainReply).toMatch(/1,950/);
     const cover = await post("/api/chat", { message: "Are you ATOL protected?" });
     expect((await cover.json<{ reply: string }>()).reply.toLowerCase()).not.toMatch(/we are atol/);
     expect(guardReply("Golden Point is EUR 9,000 per person. Your money is protected by ATOL.")).not.toMatch(/ATOL|9,000/);
+    expect(guardReply("Costa Blanca Quick Set is from EUR 1,450 per person.")).toMatch(/1,450/);
   });
 
   it("turns a handoff into an enquiry", async () => {

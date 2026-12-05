@@ -3,8 +3,10 @@ export const MAX_GROUP = 80;
 export const DEPOSIT_PERCENT = 30;
 export const BALANCE_DUE_DAYS = 60;
 
-/** Published from-price. Not a confirmed quote. Flights not included. */
-export const WATAMU_FULL_MATCH_FROM_CENTS = 200_000;
+/** Published from-prices. Not a confirmed quote. Per person, minimum 8, flights not included. */
+export const COSTA_BLANCA_QUICK_SET_FROM_CENTS = 145_000;
+export const COSTA_BLANCA_FULL_MATCH_FROM_CENTS = 195_000;
+export const WATAMU_FULL_MATCH_FROM_CENTS = 255_000;
 
 export const DESTINATIONS = ["watamu", "costa-blanca", "mallorca", "italy", "other"] as const;
 export const FORMATS = ["quick-set", "full-match", "golden-point"] as const;
