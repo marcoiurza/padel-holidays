@@ -1,7 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import Crumbs from "../../../components/Crumbs.astro";
-import { destinations, type Destination } from "../../../data/offer";
+import { destinations, programmeNotice, type Destination } from "../../../data/offer";
 import { placeCopy } from "../../../data/places";
 import { metaFor } from "../../../data/site";
 
@@ -39,7 +39,7 @@ const meta = metaFor(`/destinations/${place.slug}/where-to-stay`);
       <p>
         Official tourism board: <a href={copy.tourismUrl} rel="noopener noreferrer">{copy.tourismLabel}</a>
       </p>
-      <p>This is a padel programme only. It is not a package holiday. Your accommodation is booked and paid separately with the venue.</p>
+      <p>{programmeNotice}</p>
       <p><a href={`/destinations/${place.slug}`}>Back to {place.name}</a></p>
     </div>
   </section>

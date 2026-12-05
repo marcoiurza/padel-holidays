@@ -2,8 +2,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
-const notice =
-  "This is a padel programme only. It is not a package holiday. Your accommodation is booked and paid separately with the venue.";
+const termsPath = join(root, "src", "pages", "legal", "terms.astro");
+const legalCitation = "the Package Travel and Linked Travel Arrangements Regulations 2018";
 
 const banned = [
   new RegExp("\\b" + ["pack", "age"].join("") + "s?\\b", "i"),
@@ -56,7 +56,12 @@ function scan(starts, patterns, label) {
   for (const start of starts) {
     const list = statSync(start).isDirectory() ? files(start) : [start];
     for (const path of list) {
-      const text = readFileSync(path, "utf8").split(notice).join("");
+      let text = readFileSync(path, "utf8");
+      if (path === termsPath) {
+        const uses = text.split(legalCitation).length - 1;
+        if (uses > 1) hits.push(`${path}: formal regulations name used ${uses} times`);
+        text = text.split(legalCitation).join("");
+      }
       for (const pattern of patterns) {
         const match = text.match(pattern);
         if (match) hits.push(`${path}: ${label} ${match[0]}`);

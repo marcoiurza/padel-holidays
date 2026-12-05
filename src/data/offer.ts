@@ -41,7 +41,7 @@ export const watamuFullMatch = {
 export const quoteDefaultDays = 6;
 
 export const programmeNotice =
-  "This is a padel programme only. It is not a package holiday. Your accommodation is booked and paid separately with the venue.";
+  "We sell padel programmes only (coaching, court time, hosting and a welcome dinner). Accommodation, flights, transfers and breakfast are not included: you book them direct with the providers you choose.";
 
 export const seller = "Iurza Consulting Limited";
 export const companyNumber = "14219143";

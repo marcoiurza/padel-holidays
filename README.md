@@ -32,6 +32,6 @@ Quotes (`/q/<token>`) and `/admin` are noindex even after that.
 
 Included: coaching, court time, hosting, a welcome dinner or social. Not included, book direct: accommodation, flights, airport transfers, breakfast, car hire.
 
-This is a padel programme only. It is not a package holiday. Your accommodation is booked and paid separately with the venue.
+We sell padel programmes only (coaching, court time, hosting and a welcome dinner). Accommodation, flights, transfers and breakfast are not included: you book them direct with the providers you choose.
 
 Payment after an approved quote is accepted: 30% deposit on the programme, balance 60 days before departure, card via Stripe. Deposit non-refundable. Within 60 days of departure the programme price is charged in full. Booking conditions are a draft pending a lawyer. Financial protection is not claimed.
