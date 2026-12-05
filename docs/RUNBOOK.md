@@ -47,7 +47,7 @@ Do this on a Cloudflare account that is not yet the live zone, or as a workers.d
 3. `npx wrangler d1 migrations apply padel-holidays --remote` (only when you mean to create the remote database).
 4. Set secrets (next section). Keep `ENVIRONMENT=production` in wrangler vars.
 5. `npm run build` at the repo root writes `dist/`. Set `PUBLIC_API_BASE` to the API Worker URL and `PUBLIC_TURNSTILE_SITE_KEY` before that build.
-6. Site Worker: `npx wrangler deploy --config site/wrangler.toml`. The name is `padel-holidays-site`. It serves `dist` and rewrites `/q/<token>` to `/q/_/index.html`, because Workers static assets ignore `public/_redirects`. It does not change DNS.
+6. Site Worker: `npx wrangler deploy --config site/wrangler.toml`. The name is `padel-holidays-site`. It serves `dist` and rewrites `/q/<token>` to the `/q/_/` shell, because Workers static assets ignore `public/_redirects`. The shell path itself is not rewritten, so auto-trailing-slash does not redirect the guest away from their token. It does not change DNS.
 7. API Worker: `npx wrangler deploy` from `worker/` when you intend to. That does not change DNS by itself.
 
 `public/_redirects` is for hosts that honour it. Vercel uses `vercel.json` for the same rewrite. The site Worker is what applies it on Cloudflare.
