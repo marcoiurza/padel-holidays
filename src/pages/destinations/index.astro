@@ -1,19 +1,33 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
+import { programmeNotice } from "../../data/offer";
 import { metaFor, photos } from "../../data/site";
 
 const meta = metaFor("/destinations");
+const onRequest = [
+  { href: "/destinations/mallorca", name: "Mallorca", line: "Palma. Bookable on request. Price on request." },
+  { href: "/destinations/marbella", name: "Marbella and Málaga", line: "Bookable on request. Price on request." },
+  { href: "/destinations/valencia", name: "Valencia", line: "Bookable on request. Price on request." }
+];
+const later = [
+  { href: "/destinations/algarve", name: "The Algarve", line: "Coming soon." },
+  { href: "/destinations/lake-como", name: "Lake Como", line: "Coming soon. The first Italian place." },
+  { href: "/destinations/tenerife", name: "Tenerife", line: "Coming soon. Winter sun." }
+];
 ---
 
 <Base title={meta.title} description={meta.description} path="/destinations">
   <header class="page-hero tone-sand">
     <Crumbs items={[{ label: "Destinations" }]} />
-    <p class="tag"><i></i>A short list on purpose</p>
-    <h1>Few places. Chosen properly.</h1>
+    <p class="tag"><i></i>Places</p>
+    <h1>Where the group goes next.</h1>
     <p class="lede">
-      Watamu is live. Costa Blanca is live: Orihuela Costa and Torrevieja, via Alicante. Mallorca and Italy are later.
+      Watamu and the Costa Blanca are live. Mallorca, Marbella and Valencia are open on request. The Algarve, Lake Como and Tenerife are on their way.
     </p>
+    <p>Padel Holidays: the group trip, sorted.</p>
+    <p>We run the padel. You pick where to stay.</p>
+    <p>{programmeNotice}</p>
   </header>
   <section style="padding-top:0">
     <div class="dest">
@@ -32,7 +46,7 @@ const meta = metaFor("/destinations");
         <span class="live"><i></i>Live</span>
         <div>
           <h2><a href="/destinations/watamu">Watamu</a></h2>
-          <p class="sub">Kenya. The Indian Ocean, padel, the group in one place. Golden Point is the week built for it.</p>
+          <p class="sub">Kenya. Full Match from €1,350 for 6 days of padel. You book the stay. No Quick Set.</p>
           <p class="pic-credit">{photos.watamu.credit}</p>
         </div>
       </article>
@@ -41,17 +55,40 @@ const meta = metaFor("/destinations");
           <span class="live"><i></i>Live</span>
           <h2>
             <a href="/destinations/costa-blanca">Costa Blanca</a>
-            <small>Orihuela Costa and Torrevieja. Fly into Alicante. You book the stay.</small>
+            <small>Quick Set from €650. Full Match from €950. You book the stay.</small>
           </h2>
         </article>
-        <article class="soon">
-          <p class="tag"><i></i>Not yet</p>
-          <div>
-            <h2><a class="stretch" href="/destinations/coming-soon">More places, later.</a></h2>
-            <p>No long list. If you want one, you're on the wrong kind of site.</p>
-          </div>
-        </article>
       </div>
+    </div>
+    <div class="sh" style="margin-top:48px">
+      <h2>Bookable on request.</h2>
+      <p>Tell us the dates and the group. We quote the padel. No number on the page yet.</p>
+    </div>
+    <div class="tiers">
+      {
+        onRequest.map((place) => (
+          <article class="tier">
+            <p class="tag"><i></i>Bookable on request</p>
+            <h3><a href={place.href}>{place.name}</a></h3>
+            <p>{place.line}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="sh" style="margin-top:48px">
+      <h2>Coming soon.</h2>
+      <p>Register your interest. We are not quoting these yet.</p>
+    </div>
+    <div class="tiers">
+      {
+        later.map((place) => (
+          <article class="tier">
+            <p class="tag"><i></i>Coming soon</p>
+            <h3><a href={place.href}>{place.name}</a></h3>
+            <p>{place.line}</p>
+          </article>
+        ))
+      }
     </div>
   </section>
 </Base>

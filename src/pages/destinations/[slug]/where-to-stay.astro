@@ -1,0 +1,46 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Crumbs from "../../../components/Crumbs.astro";
+import { destinations, type Destination } from "../../../data/offer";
+import { placeCopy } from "../../../data/places";
+import { metaFor } from "../../../data/site";
+
+export function getStaticPaths() {
+  return destinations
+    .filter((place) => place.status !== "hidden" && place.slug !== "watamu" && place.slug !== "costa-blanca")
+    .map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+interface Props {
+  place: Destination;
+}
+
+const { place } = Astro.props;
+const copy = placeCopy[place.slug];
+const meta = metaFor(`/destinations/${place.slug}/where-to-stay`);
+---
+
+<Base title={meta.title} description={meta.description} path={`/destinations/${place.slug}/where-to-stay`}>
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ href: `/destinations/${place.slug}`, label: place.name }, { label: "Where to stay" }]} />
+    <p class="tag"><i></i>Book direct</p>
+    <h1>Where to stay in {place.name}.</h1>
+    <p class="lede">Here is how the areas feel. The choice, and the booking, are yours.</p>
+  </header>
+  <section style="padding-top:0">
+    <div class="measure stack">
+      <p>You book your own stay. We don't sell, book or take payment for accommodation, and we earn no commission from any venue. Book your stay first, then tell us your booking reference on the quote.</p>
+      <p>Flights and airport transfers are yours to arrange too.</p>
+      <p>Pick the area that suits your group, then check the journey to the courts on a map before you book.</p>
+      <p>{copy.areasIntro}</p>
+      <ul class="rows">
+        {copy.areas.map((area) => <li>{area.name} <span>{area.line}</span></li>)}
+      </ul>
+      <p>
+        Official tourism board: <a href={copy.tourismUrl} rel="noopener noreferrer">{copy.tourismLabel}</a>
+      </p>
+      <p>This is a padel programme only. It is not a package holiday. Your accommodation is booked and paid separately with the venue.</p>
+      <p><a href={`/destinations/${place.slug}`}>Back to {place.name}</a></p>
+    </div>
+  </section>
+</Base>

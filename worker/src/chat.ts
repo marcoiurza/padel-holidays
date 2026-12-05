@@ -1,6 +1,6 @@
-import { ADD_ON_LABEL, DESTINATION_LABEL, FORMAT_LABEL } from "./catalog";
+import { ADD_ON_LABEL, FORMAT_LABEL } from "./catalog";
 import { hasBannedSalesWording } from "./copy-guard";
-import { costaBlancaFullMatch, costaBlancaQuickSet, priceQualifier, programmeNotice, proposition, watamuFullMatch } from "../../src/data/offer";
+import { costaBlancaFullMatch, costaBlancaQuickSet, destinations, priceQualifier, programmeNotice, proposition, watamuFullMatch } from "../../src/data/offer";
 
 const priceLine = `Costa Blanca Quick Set is ${costaBlancaQuickSet.fromLabel} for ${costaBlancaQuickSet.pricedDays}. The format is ${costaBlancaQuickSet.formatDays}, and Watamu has no Quick Set. Costa Blanca Full Match is ${costaBlancaFullMatch.fromLabel} for ${costaBlancaFullMatch.pricedDays}. Watamu Full Match is ${watamuFullMatch.fromLabel} for ${watamuFullMatch.pricedDays}. Full Match is ${watamuFullMatch.formatDays}. ${priceQualifier}. Groups of 8 or more. Golden Point is quote only.`;
 
@@ -26,6 +26,17 @@ Never claim financial protection, ATOL or insolvency cover. ${programmeNotice}
 Kenya and Spain entry rules must be checked on official advice. Do not state them as fact.
 `.trim();
 
+function mentionedPlace(q: string) {
+  return destinations.find((place) => {
+    const slug = place.slug.replace(/-/g, " ");
+    if (q.includes(slug) || q.includes(place.name.toLowerCase())) return true;
+    if (place.slug === "marbella" && (q.includes("malaga") || q.includes("málaga"))) return true;
+    if (place.slug === "lake-como" && (q.includes("como") || q.includes("italy"))) return true;
+    if (place.slug === "algarve" && q.includes("portugal")) return true;
+    return false;
+  });
+}
+
 export function localAnswer(message: string) {
   const q = message.toLowerCase();
   if (/atol|insolvenc|money protect|financial protection|protected/.test(q)) {
@@ -42,6 +53,13 @@ export function localAnswer(message: string) {
   }
   if (/entry|visa|eta|passport rule/.test(q)) {
     return "Entry rules for Kenya and Spain have to be checked on the official advice before anyone travels. I will not guess them.";
+  }
+  const place = mentionedPlace(q);
+  if (place && place.status === "coming-soon") {
+    return `${place.name} is coming soon. Tell us your email, group size and dates and we will register your interest. We will not quote it yet. Price on request. ${programmeNotice}`;
+  }
+  if (place && place.status === "on-request") {
+    return `${place.name} is bookable on request. Price on request. Tell us your dates and group size and we quote the padel. We do not publish a number for it yet. ${programmeNotice}`;
   }
   if (/golden point|premium/.test(q)) {
     return `Golden Point is quote only. There is no published from-price. ${programmeNotice}`;
@@ -77,7 +95,7 @@ export function localAnswer(message: string) {
     return "Trips are private groups only. The minimum is 8 people. There are no fixed public departures to fill.";
   }
   if (/where|destination|mallorca|italy/.test(q)) {
-    return `Live: ${DESTINATION_LABEL.watamu}, and ${DESTINATION_LABEL["costa-blanca"]} (Orihuela Costa and Torrevieja, fly into Alicante). Later: Mallorca and possibly Italy. The stay is booked direct. See Where to stay.`;
+    return "Live: Watamu and the Costa Blanca. Bookable on request: Mallorca, Marbella and Málaga, and Valencia. Coming soon: the Algarve, Lake Como and Tenerife. The stay is booked direct. See Where to stay.";
   }
   return `I can talk through ${Object.values(FORMAT_LABEL).join(", ")}. ${priceLine} If you want a quote, leave your name, email and WhatsApp. Add-ons we can note: ${Object.values(ADD_ON_LABEL).join(", ")}. ${programmeNotice}`;
 }

@@ -1,42 +1,38 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
+import { programmeNotice } from "../../data/offer";
 import { metaFor } from "../../data/site";
 
 const meta = metaFor("/destinations/coming-soon");
+const places = [
+  { href: "/destinations/algarve", enquire: "/enquire?destination=algarve&interest=1", name: "The Algarve" },
+  { href: "/destinations/lake-como", enquire: "/enquire?destination=lake-como&interest=1", name: "Lake Como" },
+  { href: "/destinations/tenerife", enquire: "/enquire?destination=tenerife&interest=1", name: "Tenerife" }
+];
 ---
 
 <Base title={meta.title} description={meta.description} path="/destinations/coming-soon">
   <header class="page-hero tone-lime">
-    <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: "Later" }]} />
-    <p class="tag"><i></i>Not on sale yet</p>
-    <h1>Mallorca later. Italy, maybe.</h1>
+    <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: "Coming soon" }]} />
+    <p class="tag"><i></i>Coming soon</p>
+    <h1>Tell me when it's ready.</h1>
     <p class="lede">
-      After Watamu and the Costa Blanca. Other European spots can follow Mallorca. Italy is possible. No dates and no prices until a place is actually live.
+      The Algarve, Lake Como and Tenerife are on the way. Leave your email, group size and dates. That registers interest. It is not a quote.
     </p>
+    <p>{programmeNotice}</p>
   </header>
   <section>
-    <div class="split">
-      <div class="measure stack">
-        <h2>You can still say where.</h2>
-        <p>The enquiry form has Mallorca and Italy so we hear the demand. Choosing them does not reserve anything.</p>
-      </div>
-      <article class="panel">
-        <p class="tag"><i></i>Already live</p>
-        <ul class="rows">
-          <li><a href="/destinations/watamu">Watamu, Kenya</a> <span>Full Match, 6–7 days of padel</span></li>
-          <li><a href="/destinations/costa-blanca">Costa Blanca</a> <span>Quick Set and Full Match. Stay booked direct.</span></li>
-        </ul>
-        <p class="tag" style="margin-top:22px"><i></i>Later</p>
-        <ul class="rows">
-          <li>Mallorca <span>No date, no price</span></li>
-          <li>Other European spots <span>After Mallorca</span></li>
-          <li>Italy <span>Possible. Not promised</span></li>
-        </ul>
-        <p style="margin-top:22px">
-          <a class="btn btn-ink" href="/enquire?destination=mallorca">Tell us Mallorca <span class="arr" aria-hidden="true">→</span></a>
-        </p>
-      </article>
-    </div>
+    <ul class="rows">
+      {
+        places.map((place) => (
+          <li>
+            <a href={place.href}>{place.name}</a>
+            <span><a href={place.enquire}>Tell me when it's ready</a></span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">Price on request. We do not quote these places yet.</p>
   </section>
 </Base>

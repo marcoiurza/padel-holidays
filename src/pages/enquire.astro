@@ -12,7 +12,7 @@ const meta = metaFor("/enquire");
     <Crumbs items={[{ label: "Enquire" }]} />
     <p class="tag"><i></i>Private groups · minimum {minGroup}</p>
     <h1>Tell us about the group.</h1>
-    <p class="lede">Five short steps. No payment here. A person approves the quote before any card link exists.</p>
+    <p class="lede">Five short steps. No payment here. A person approves the quote before any card link exists. Coming soon places register interest only. We will not quote them yet.</p>
   </header>
   <section style="padding-top:0">
     <form id="enquiry" novalidate data-api={apiBase} data-turnstile={turnstileSiteKey}>
@@ -24,8 +24,13 @@ const meta = metaFor("/enquire");
             <option value="">Choose</option>
             <option value="watamu">Watamu, Kenya</option>
             <option value="costa-blanca">Costa Blanca, Spain</option>
-            <option value="mallorca">Mallorca (later, not on sale)</option>
-            <option value="italy">Italy (possible, not on sale)</option>
+            <option value="mallorca">Mallorca (bookable on request)</option>
+            <option value="marbella">Marbella and Málaga (bookable on request)</option>
+            <option value="valencia">Valencia (bookable on request)</option>
+            <option value="algarve">The Algarve (coming soon, interest only)</option>
+            <option value="lake-como">Lake Como (coming soon, interest only)</option>
+            <option value="tenerife">Tenerife (coming soon, interest only)</option>
+            <option value="italy">Italy, somewhere else</option>
             <option value="other">Somewhere else</option>
           </select>
         </label>

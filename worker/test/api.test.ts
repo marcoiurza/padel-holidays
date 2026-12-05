@@ -231,6 +231,26 @@ describe("failures", () => {
   });
 });
 
+describe("new places", () => {
+  it("registers interest for a coming-soon place and refuses a quote", async () => {
+    const created = await post("/api/enquiries", enquiry({ destination: "tenerife", email: "soon@example.com" }));
+    expect(created.status).toBe(201);
+    const enquiryId = (await created.json<{ id: string }>()).id;
+    const quoteRes = await post(
+      "/api/admin/quotes",
+      {
+        enquiryId,
+        departureDate: "2027-11-01",
+        nights: 6,
+        groupSize: 8,
+        lineItems: [{ label: "Full Match programme", quantity: 8, unitCents: 135000 }]
+      },
+      admin
+    );
+    expect(quoteRes.status).toBe(400);
+  });
+});
+
 describe("stay gate", () => {
   it("refuses to accept without a venue reference or written confirmation, and an admin can override", async () => {
     const created = await post("/api/enquiries", enquiry({ email: "stay@example.com", accommodationStatus: "not-yet" }));

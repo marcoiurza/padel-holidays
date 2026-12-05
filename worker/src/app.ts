@@ -6,6 +6,8 @@ import {
   FORMATS,
   FORMAT_LABEL,
   OCCASIONS,
+  canQuoteDestination,
+  canonicalAddOn,
   formatAllowsDestination,
   isStayOrTransportSale,
   type AddOnId,
@@ -87,7 +89,7 @@ async function createEnquiry(request: Request, env: Env) {
   }
   const destination = body.destination as DestinationId;
   const format = body.format as FormatId;
-  const addOns = (body.addOns ?? []).filter((item): item is AddOnId => (ADD_ONS as readonly string[]).includes(item));
+  const addOns = (body.addOns ?? []).map((item) => canonicalAddOn(item)).filter((item): item is AddOnId => item !== null);
   const enquiryId = id();
   const year = new Date().getUTCFullYear();
   const reference = await nextReference(env, year);
@@ -497,8 +499,11 @@ async function createQuote(request: Request, env: Env) {
   if (!body?.enquiryId || !body.departureDate || !/^\d{4}-\d{2}-\d{2}$/.test(body.departureDate)) {
     return json({ error: "enquiryId and departureDate (YYYY-MM-DD) are required" }, 400);
   }
-  const enquiry = await env.DB.prepare(`SELECT * FROM enquiries WHERE id = ?`).bind(body.enquiryId).first<{ id: string; group_size: number; reference: string }>();
+  const enquiry = await env.DB.prepare(`SELECT * FROM enquiries WHERE id = ?`).bind(body.enquiryId).first<{ id: string; group_size: number; reference: string; destination: string }>();
   if (!enquiry) return json({ error: "Enquiry not found" }, 404);
+  if (!canQuoteDestination(enquiry.destination)) {
+    return json({ error: "This place is not open for a quote yet. We can register interest only." }, 400);
+  }
   const lineItems = Array.isArray(body.lineItems) ? body.lineItems : [];
   const addOns = Array.isArray(body.addOns) ? body.addOns : [];
   if (!lineItems.length) return json({ error: "Add at least one line item" }, 400);

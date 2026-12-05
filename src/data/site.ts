@@ -242,7 +242,7 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/destinations",
     title: "Destinations · Padel Holidays",
     description:
-      "Live: Watamu, Kenya and Costa Blanca, Spain. Later: Mallorca and possibly Italy."
+      "Watamu and the Costa Blanca are live. Mallorca, Marbella and Valencia are open on request. The Algarve, Lake Como and Tenerife are on their way."
   },
   {
     path: "/destinations/watamu",
@@ -270,9 +270,78 @@ export const routes: { path: string; title: string; description: string }[] = [
   },
   {
     path: "/destinations/coming-soon",
-    title: "More places · Padel Holidays",
+    title: "Coming soon · Padel Holidays",
     description:
-      "Mallorca and other European spots are later. Italy is possible. None of them have a date or a price yet."
+      "The Algarve, Lake Como and Tenerife are coming soon. Tell us and we will register your interest. No quote yet."
+  },
+  {
+    path: "/destinations/mallorca",
+    title: "Mallorca · Padel Holidays",
+    description:
+      "Padel in Palma for groups of 8 or more. Bookable on request. Price on request. You book the stay."
+  },
+  {
+    path: "/destinations/mallorca/where-to-stay",
+    title: "Where to stay in Mallorca · Padel Holidays",
+    description: "Area notes for Palma. You book the stay. We do not take payment for accommodation."
+  },
+  {
+    path: "/destinations/marbella",
+    title: "Marbella and Málaga · Padel Holidays",
+    description:
+      "Padel in Nueva Andalucía for groups of 8 or more. Bookable on request. Price on request. You book the stay."
+  },
+  {
+    path: "/destinations/marbella/where-to-stay",
+    title: "Where to stay in Marbella · Padel Holidays",
+    description: "Area notes for Marbella and Málaga. You book the stay. We do not take payment for accommodation."
+  },
+  {
+    path: "/destinations/valencia",
+    title: "Valencia · Padel Holidays",
+    description:
+      "Padel in Valencia for groups of 8 or more. Bookable on request. Price on request. You book the stay."
+  },
+  {
+    path: "/destinations/valencia/where-to-stay",
+    title: "Where to stay in Valencia · Padel Holidays",
+    description: "Area notes for Valencia. You book the stay. We do not take payment for accommodation."
+  },
+  {
+    path: "/destinations/algarve",
+    title: "The Algarve · Padel Holidays",
+    description: "Padel on the Algarve is coming soon. Register your interest. Price on request."
+  },
+  {
+    path: "/destinations/algarve/where-to-stay",
+    title: "Where to stay on the Algarve · Padel Holidays",
+    description: "Area notes for the Algarve. You book the stay. We do not take payment for accommodation."
+  },
+  {
+    path: "/destinations/lake-como",
+    title: "Lake Como · Padel Holidays",
+    description: "Padel at Lake Como is coming soon. Register your interest. Price on request."
+  },
+  {
+    path: "/destinations/lake-como/where-to-stay",
+    title: "Where to stay at Lake Como · Padel Holidays",
+    description: "Area notes for Lake Como. You book the stay. We do not take payment for accommodation."
+  },
+  {
+    path: "/destinations/tenerife",
+    title: "Tenerife · Padel Holidays",
+    description: "Winter padel in Tenerife is coming soon. Register your interest. Price on request."
+  },
+  {
+    path: "/destinations/tenerife/where-to-stay",
+    title: "Where to stay in Tenerife · Padel Holidays",
+    description: "Area notes for the south of Tenerife. You book the stay. We do not take payment for accommodation."
+  },
+  {
+    path: "/add-ons",
+    title: "Add-ons · Padel Holidays",
+    description:
+      "Padel-side extras for a group programme. Video analysis, a tournament, a photographer and more. No accommodation, transport or breakfast."
   },
   {
     path: "/groups",

@@ -11,8 +11,23 @@ const banned = [
   /all in one price/i,
   /\ball-in\b/i,
   /combined deal/i,
-  /holiday package/i
+  /holiday package/i,
+  /hotel included/i,
+  /stay included/i,
+  /transfer included/i,
+  /breakfast included/i,
+  /book your stay with us/i
 ];
+
+const tourismHosts = new Set([
+  "infomallorca.net",
+  "visitmarbella.com",
+  "visitvalencia.com",
+  "visitalgarve.pt",
+  "in-lombardia.it",
+  "webtenerife.co.uk",
+  "webtenerife.com"
+]);
 
 const skip = new Set([
   join(root, "scripts", "lint-copy.mjs"),
@@ -52,6 +67,16 @@ function scan(starts, patterns, label) {
 
 scan(copyRoots, banned, "banned wording");
 scan(priceRoots, oldBundlePrices, "old bundle price");
+
+for (const path of files(join(root, "src"))) {
+  if (!path.includes("where-to-stay") && !path.endsWith(`${join("src", "data", "places.ts")}`)) continue;
+  const text = readFileSync(path, "utf8");
+  const urls = text.match(/https?:\/\/[^"'\\\s)]+/g) ?? [];
+  for (const url of urls) {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    if (!tourismHosts.has(host)) hits.push(`${path}: where-to-stay link not on the tourism allow-list ${url}`);
+  }
+}
 
 if (hits.length) {
   console.error("Banned sales wording in user-facing copy:");
