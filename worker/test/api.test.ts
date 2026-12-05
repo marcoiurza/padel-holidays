@@ -1,6 +1,6 @@
 import { env, fetchMock, SELF } from "cloudflare:test";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { guardReply } from "../src/chat";
+import { answerWithModel, guardReply } from "../src/chat";
 import { hmacHex } from "../src/util";
 
 const admin = { authorization: "Bearer test-admin-token", "content-type": "application/json" };
@@ -159,6 +159,78 @@ describe("quotes and stripe", () => {
   });
 });
 
+describe("failures", () => {
+  it("returns JSON when a handler throws", async () => {
+    const created = await post("/api/enquiries", enquiry({ email: "throw@example.com" }));
+    const enquiryId = (await created.json<{ id: string }>()).id;
+    const quoteRes = await post(
+      "/api/admin/quotes",
+      {
+        enquiryId,
+        departureDate: "2027-09-01",
+        nights: 7,
+        groupSize: 8,
+        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 255000 }]
+      },
+      admin
+    );
+    const quote = await quoteRes.json<{ id: string; token: string }>();
+    await post(`/api/admin/quotes/${quote.id}/approve`, {}, admin);
+    fetchMock
+      .get("https://api.stripe.com")
+      .intercept({ path: "/v1/checkout/sessions", method: "POST" })
+      .reply(500, { error: { message: "card processor down" } });
+    const failed = await post(`/api/quotes/${quote.token}/accept`, {});
+    expect(failed.status).toBe(400);
+    expect(await failed.json<{ error: string }>()).toEqual({ error: "card processor down" });
+    const still = await env.DB.prepare(`SELECT status FROM quotes WHERE id = ?`).bind(quote.id).first<{ status: string }>();
+    expect(still?.status).toBe("approved");
+  });
+
+  it("does not accept a quote until Stripe Checkout exists, and a retry works", async () => {
+    const created = await post("/api/enquiries", enquiry({ email: "retry@example.com" }));
+    const enquiryId = (await created.json<{ id: string }>()).id;
+    const quoteRes = await post(
+      "/api/admin/quotes",
+      {
+        enquiryId,
+        departureDate: "2027-09-01",
+        nights: 7,
+        groupSize: 8,
+        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 255000 }]
+      },
+      admin
+    );
+    const quote = await quoteRes.json<{ id: string; token: string }>();
+    await post(`/api/admin/quotes/${quote.id}/approve`, {}, admin);
+    fetchMock
+      .get("https://api.stripe.com")
+      .intercept({ path: "/v1/checkout/sessions", method: "POST" })
+      .reply(500, { error: { message: "stripe unavailable" } });
+    const failed = await post(`/api/quotes/${quote.token}/accept`, {});
+    expect(failed.status).toBe(400);
+    const bookings = await env.DB.prepare(`SELECT COUNT(*) AS n FROM bookings`).first<{ n: number }>();
+    expect(bookings?.n).toBe(0);
+    const open = await env.DB.prepare(`SELECT status FROM quotes WHERE id = ?`).bind(quote.id).first<{ status: string }>();
+    expect(open?.status).toBe("approved");
+
+    fetchMock
+      .get("https://api.stripe.com")
+      .intercept({ path: "/v1/checkout/sessions", method: "POST" })
+      .reply(200, { id: "cs_retry", url: "https://checkout.stripe.test/c/cs_retry" });
+    const retry = await post(`/api/quotes/${quote.token}/accept`, {});
+    expect(retry.status).toBe(200);
+    expect((await retry.json<{ url: string }>()).url).toContain("cs_retry");
+    const accepted = await env.DB.prepare(`SELECT status FROM quotes WHERE id = ?`).bind(quote.id).first<{ status: string }>();
+    expect(accepted?.status).toBe("accepted");
+    const booking = await env.DB.prepare(`SELECT stripe_deposit_session_id, deposit_status FROM bookings`).first<{
+      stripe_deposit_session_id: string;
+      deposit_status: string;
+    }>();
+    expect(booking).toEqual({ stripe_deposit_session_id: "cs_retry", deposit_status: "unpaid" });
+  });
+});
+
 describe("cron", () => {
   it("sends the balance link when the trip is inside 60 days and the deposit is paid", async () => {
     const created = await post("/api/enquiries", enquiry({ email: "cron@example.com" }));
@@ -211,6 +283,21 @@ describe("chat", () => {
     expect((await cover.json<{ reply: string }>()).reply.toLowerCase()).not.toMatch(/we are atol/);
     expect(guardReply("Golden Point is EUR 9,000 per person. Your money is protected by ATOL.")).not.toMatch(/ATOL|9,000/);
     expect(guardReply("Costa Blanca Quick Set is from EUR 1,450 per person.")).toMatch(/1,450/);
+  });
+
+  it("uses the local answer when Workers AI throws", async () => {
+    const reply = await answerWithModel(
+      {
+        AI: {
+          run: async () => {
+            throw new Error("model unavailable");
+          }
+        }
+      },
+      [{ role: "user", content: "How much is Watamu?" }]
+    );
+    expect(reply).toMatch(/2,550/);
+    expect(reply.toLowerCase()).not.toMatch(/model unavailable/);
   });
 
   it("turns a handoff into an enquiry", async () => {

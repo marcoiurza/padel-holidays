@@ -6,7 +6,7 @@ The marketing site is a static Astro build. The booking system is a Cloudflare W
 
 ```
 Browser
-  ├─ Astro site (Cloudflare Pages, or the current Vercel preview)
+  ├─ Astro site (Worker padel-holidays-site, or the current Vercel preview)
   ├─ POST /api/enquiries, /api/chat, /api/quotes/:token/accept
   └─ Worker (padel-holidays-api)
         ├─ D1  enquiries, quotes, bookings, email log, chat, stripe events
@@ -46,11 +46,11 @@ Do this on a Cloudflare account that is not yet the live zone, or as a workers.d
 2. `npx wrangler d1 create padel-holidays` and paste the database id into `worker/wrangler.toml`.
 3. `npx wrangler d1 migrations apply padel-holidays --remote` (only when you mean to create the remote database).
 4. Set secrets (next section). Keep `ENVIRONMENT=production` in wrangler vars.
-5. `npm run build` at the repo root.
-6. Pages project: build `npm run build`, output `dist`. Set `PUBLIC_API_BASE` to the Worker URL and `PUBLIC_TURNSTILE_SITE_KEY`.
-7. `npm run dev:api` is local only. Deploy the Worker with `npx wrangler deploy` from `worker/` when you intend to. That does not change DNS by itself.
+5. `npm run build` at the repo root writes `dist/`. Set `PUBLIC_API_BASE` to the API Worker URL and `PUBLIC_TURNSTILE_SITE_KEY` before that build.
+6. Site Worker: `npx wrangler deploy --config site/wrangler.toml`. The name is `padel-holidays-site`. It serves `dist` and rewrites `/q/<token>` to `/q/_/index.html`, because Workers static assets ignore `public/_redirects`. It does not change DNS.
+7. API Worker: `npx wrangler deploy` from `worker/` when you intend to. That does not change DNS by itself.
 
-`public/_redirects` sends `/q/*` to the static quote shell and `/destinations/spain` to Costa Blanca. Vercel uses `vercel.json` for the same rewrite.
+`public/_redirects` is for hosts that honour it. Vercel uses `vercel.json` for the same rewrite. The site Worker is what applies it on Cloudflare.
 
 ## Environment
 

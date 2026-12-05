@@ -44,14 +44,14 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   try {
     if (url.pathname === "/api/health") return json({ ok: true, service: "padel-holidays-api" });
     if (url.pathname === "/api/openapi.json") return json(openApi(siteUrl(env)));
-    if (url.pathname === "/api/enquiries" && request.method === "POST") return createEnquiry(request, env);
-    if (url.pathname === "/api/chat" && request.method === "POST") return chat(request, env);
-    if (url.pathname === "/api/stripe/webhook" && request.method === "POST") return stripeWebhook(request, env);
+    if (url.pathname === "/api/enquiries" && request.method === "POST") return await createEnquiry(request, env);
+    if (url.pathname === "/api/chat" && request.method === "POST") return await chat(request, env);
+    if (url.pathname === "/api/stripe/webhook" && request.method === "POST") return await stripeWebhook(request, env);
     const quote = url.pathname.match(/^\/api\/quotes\/([^/]+)$/);
-    if (quote && request.method === "GET") return publicQuote(quote[1], env);
+    if (quote && request.method === "GET") return await publicQuote(quote[1], env);
     const accept = url.pathname.match(/^\/api\/quotes\/([^/]+)\/accept$/);
-    if (accept && request.method === "POST") return acceptQuote(accept[1], request, env);
-    if (url.pathname.startsWith("/api/admin")) return admin(request, env, url);
+    if (accept && request.method === "POST") return await acceptQuote(accept[1], request, env);
+    if (url.pathname.startsWith("/api/admin")) return await admin(request, env, url);
     return json({ error: "Not found" }, 404);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Something went wrong";
@@ -252,59 +252,51 @@ async function acceptQuote(quoteToken: string, request: Request, env: Env) {
     .bind(quoteToken)
     .first<QuoteRow>();
   if (!quote || quote.status !== "approved") return json({ error: "This quote cannot be accepted" }, 409);
-  const existing = await env.DB.prepare(`SELECT * FROM bookings WHERE quote_id = ?`).bind(quote.id).first<BookingRow>();
   const today = await currentDay(env);
   const fullNow = daysUntil(today, quote.departure_date) < balanceDueDays(env);
   const percent = depositPercent(env);
   const dueNow = fullNow ? quote.total_cents : Math.round((quote.total_cents * percent) / 100);
   const balance = quote.total_cents - (fullNow ? quote.total_cents : dueNow);
-  let booking = existing;
-  if (!booking) {
-    const bookingId = id();
-    const created = isoNow();
-    await env.DB.prepare(
-      `INSERT INTO bookings (id, quote_id, enquiry_id, reference, departure_date, nights, group_size, currency, total_cents, deposit_cents, balance_cents, deposit_status, balance_status, status, pay_kind, accepted_at, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 'eur', ?, ?, ?, 'unpaid', ?, 'accepted', ?, ?, ?)`
-    )
-      .bind(
-        bookingId,
-        quote.id,
-        quote.enquiry_id,
-        quote.reference,
-        quote.departure_date,
-        quote.nights,
-        quote.group_size,
-        quote.total_cents,
-        fullNow ? quote.total_cents : dueNow,
-        fullNow ? 0 : balance,
-        "unpaid",
-        fullNow ? "full" : "deposit",
-        created,
-        created
-      )
-      .run();
-    await env.DB.prepare(`UPDATE quotes SET status = 'accepted' WHERE id = ?`).bind(quote.id).run();
-    await env.DB.prepare(`UPDATE enquiries SET status = 'accepted' WHERE id = ?`).bind(quote.enquiry_id).run();
-    booking = await env.DB.prepare(`SELECT * FROM bookings WHERE id = ?`).bind(bookingId).first<BookingRow>();
-  }
-  if (!booking) return json({ error: "Booking was not created" }, 500);
-  if (booking.deposit_status === "paid" && (booking.pay_kind === "full" || booking.balance_status === "paid")) {
-    return json({ error: "This booking is already paid" }, 409);
-  }
-  const kind = booking.pay_kind === "full" ? "full" : "deposit";
-  const amount = kind === "full" ? booking.total_cents : booking.deposit_cents;
+  const kind = fullNow ? "full" : "deposit";
+  const amount = kind === "full" ? quote.total_cents : dueNow;
+  const bookingId = id();
+  // Checkout first. A Stripe failure must leave the quote approved so the guest can retry.
   const checkout = await createCheckout(env, {
     amountCents: amount,
     name: `Padel Holidays ${kind === "full" ? "payment" : "deposit"} ${quote.reference}`,
     email: quote.email,
     successUrl: `${siteUrl(env)}/q/${quoteToken}?paid=1`,
     cancelUrl: `${siteUrl(env)}/q/${quoteToken}?cancelled=1`,
-    bookingId: booking.id,
+    bookingId,
     kind,
     reference: quote.reference
   });
-  await env.DB.prepare(`UPDATE bookings SET stripe_deposit_session_id = ? WHERE id = ?`).bind(checkout.id, booking.id).run();
-  return json({ url: checkout.url, bookingId: booking.id });
+  const created = isoNow();
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO bookings (id, quote_id, enquiry_id, reference, departure_date, nights, group_size, currency, total_cents, deposit_cents, balance_cents, deposit_status, balance_status, status, pay_kind, stripe_deposit_session_id, accepted_at, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'eur', ?, ?, ?, 'unpaid', ?, 'accepted', ?, ?, ?, ?)`
+    ).bind(
+      bookingId,
+      quote.id,
+      quote.enquiry_id,
+      quote.reference,
+      quote.departure_date,
+      quote.nights,
+      quote.group_size,
+      quote.total_cents,
+      fullNow ? quote.total_cents : dueNow,
+      fullNow ? 0 : balance,
+      "unpaid",
+      kind,
+      checkout.id,
+      created,
+      created
+    ),
+    env.DB.prepare(`UPDATE quotes SET status = 'accepted' WHERE id = ? AND status = 'approved'`).bind(quote.id),
+    env.DB.prepare(`UPDATE enquiries SET status = 'accepted' WHERE id = ?`).bind(quote.enquiry_id)
+  ]);
+  return json({ url: checkout.url, bookingId });
 }
 
 async function stripeWebhook(request: Request, env: Env) {

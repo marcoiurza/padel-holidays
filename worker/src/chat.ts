@@ -104,9 +104,13 @@ export async function answerWithModel(
     ...history
   ];
   if (env.AI) {
-    const model = env.AI_MODEL || "@cf/meta/llama-3.1-8b-instruct";
-    const result = await env.AI.run(model, { messages });
-    return guardReply(result.response || localAnswer(history.at(-1)?.content || ""));
+    try {
+      const model = env.AI_MODEL || "@cf/meta/llama-3.1-8b-instruct";
+      const result = await env.AI.run(model, { messages });
+      return guardReply(result.response || localAnswer(history.at(-1)?.content || ""));
+    } catch {
+      return localAnswer(history.at(-1)?.content || "");
+    }
   }
   if (env.LLM_API_URL) {
     const res = await fetch(env.LLM_API_URL, {
