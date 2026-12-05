@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
-import { metaFor } from "../data/site";
+import { metaFor, oscarPortrait } from "../data/site";
 
 const meta = metaFor("/about");
 ---
@@ -28,7 +28,7 @@ const meta = metaFor("/about");
       </article>
       <article class="tier">
         <h2>Straight</h2>
-        <p class="muted">Plain words. Real photos once we have them. From-prices are published. The quote is the number you pay.</p>
+        <p class="muted">Plain words. Watamu photos are from guests on those trips. Costa Blanca photos are still to come. From-prices are published. The quote is the number you pay.</p>
       </article>
     </div>
   </section>
@@ -49,31 +49,33 @@ const meta = metaFor("/about");
       </article>
       <article class="tier" style="background:#16263d">
         <h3>A host</h3>
-        <p>Is there all week. Named. Photographed, with consent. Not a call centre, and not the owner of the company.</p>
+        <p>Is there all week. Named. Oscar's portrait is below. Not a call centre, and not the owner of the company.</p>
       </article>
     </div>
   </section>
 
   <section>
     <div class="sh">
-      <h2>Hosts. Names to come.</h2>
-      <p>Every trip page will show a person. These cards are the gap, on purpose.</p>
+      <h2>The host.</h2>
+      <p>Oscar Marhuenda is named. Local coaches are named on the quote for that week, when we have their names and a photo we are allowed to use.</p>
     </div>
     <div class="hosts">
       <article class="host">
-        <div class="avatar" role="img" aria-label="Host photo placeholder" style="margin-bottom:16px">Photo</div>
-        <h3><span class="ph">[Host name]</span></h3>
-        <p class="muted" style="margin-top:8px">Oscar Marhuenda. Based near Cox, Vega Baja, Spain. Host and coach, with local coaches beside him. Photo when we have consent.</p>
+        <img
+          src={oscarPortrait.src}
+          width={oscarPortrait.width}
+          height={oscarPortrait.height}
+          alt={oscarPortrait.alt}
+          style="width:100%;max-width:320px;height:auto;border-radius:18px;margin-bottom:16px"
+        />
+        <h3>Oscar Marhuenda</h3>
+        <p class="muted" style="margin-top:8px">Host and coach. Based near Cox, Vega Baja, Spain, and on the Watamu trips he is leading. This is the official portrait from the live site. Nobody else on the site is labelled as Oscar.</p>
+        <p class="pic-credit">{oscarPortrait.credit}</p>
       </article>
       <article class="host">
-        <div class="avatar" role="img" aria-label="Host photo placeholder" style="margin-bottom:16px">Photo</div>
+        <div class="avatar" role="img" aria-label="No photo yet for local coaches" style="margin-bottom:16px">Photo<br />to come</div>
         <h3>Local coaches</h3>
-        <p class="muted" style="margin-top:8px">Named on the quote for that week. Costa Blanca and Watamu are not the same person every time.</p>
-      </article>
-      <article class="host">
-        <div class="avatar" role="img" aria-label="Coach photo placeholder" style="margin-bottom:16px">Photo</div>
-        <h3><span class="ph">[Coach name]</span></h3>
-        <p class="muted" style="margin-top:8px">On court. Titles and history published only when we can show them.</p>
+        <p class="muted" style="margin-top:8px">Named on the quote for that week. Costa Blanca and Watamu are not the same person every time. No photo until we have one that is actually of them.</p>
       </article>
     </div>
   </section>

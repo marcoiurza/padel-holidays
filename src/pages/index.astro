@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, photos, watamuFromPrice } from "../data/site";
+import Reviews from "../components/Reviews.astro";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, oscarPortrait, photos, watamuFromPrice } from "../data/site";
 
 const meta = metaFor("/");
 const cards = [
@@ -183,12 +184,19 @@ const cards = [
       <h2>One host.<br />One price.</h2>
       <p>The two things that make a group trip easy to say yes to. Everything else follows.</p>
     </div>
-    <div class="pgrid">
+    <div class="pgrid pair-grid">
       <article class="pc host">
-        <div class="avatar" role="img" aria-label="Host photo placeholder">Host<br />photo</div>
+        <img
+          class="avatar"
+          src={oscarPortrait.src}
+          width={oscarPortrait.width}
+          height={oscarPortrait.height}
+          alt={oscarPortrait.alt}
+          style="object-position:center 18%"
+        />
         <div>
-          <h3><span class="ph">[Host name]</span>, with you all week.</h3>
-          <p style="margin-top:12px">A named host on every trip. Airport to the last dinner. Photo when we have consent.</p>
+          <h3>Oscar Marhuenda, with you all week.</h3>
+          <p style="margin-top:12px">Host and coach. Based near Cox, Vega Baja, for the Spain weeks, and on the Watamu trips he is leading. Local coaches sit beside him. This is his official portrait.</p>
         </div>
       </article>
       <article class="pc price">
@@ -198,17 +206,16 @@ const cards = [
           <p style="margin-top:12px">Stay, courts, coaching, the dinners we list. Flights separate. No surprises in the small print we haven't written yet.</p>
         </div>
       </article>
-      <article class="pc rev">
-        <p class="tag">Review placeholder</p>
-        <blockquote>[A real guest review goes here. This is not a quote.]</blockquote>
-        <p>[Guest name, trip, date]</p>
-      </article>
-      <article class="pc rev">
-        <p class="tag">Review placeholder</p>
-        <blockquote>[A real guest review goes here. This is not a quote.]</blockquote>
-        <p>[Guest name, trip, date]</p>
-      </article>
     </div>
+  </section>
+
+  <section id="reviews">
+    <div class="sh">
+      <h2>Seven reviews.<br />All from Watamu.</h2>
+      <p>Every approved review on the live site, in the guest's own words. Five stars on each. Longer ones are cut with an ellipsis. The full text, and the photos they sent, are on the reviews page.</p>
+    </div>
+    <Reviews />
+    <p style="margin-top:22px"><a class="btn btn-ink" href="/reviews">All seven reviews <span class="arr" aria-hidden="true">→</span></a></p>
   </section>
 
   <section>
@@ -241,16 +248,16 @@ const cards = [
         </figure>
         <figure>
           <img
-            src={photos.court.src}
-            srcset={photos.court.srcset}
+            src={photos.padel.src}
+            srcset={photos.padel.srcset}
             sizes="(min-width: 980px) 22vw, 100vw"
-            width={photos.court.width}
-            height={photos.court.height}
-            alt={photos.court.alt}
+            width={photos.padel.width}
+            height={photos.padel.height}
+            alt={photos.padel.alt}
             loading="lazy"
-            style={`height:340px;object-position:${photos.court.position}`}
+            style={`height:340px;object-position:${photos.padel.position}`}
           />
-          <figcaption>{photos.court.credit}</figcaption>
+          <figcaption>{photos.padel.credit}</figcaption>
         </figure>
       </div>
     </div>

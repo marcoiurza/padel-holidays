@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { metaFor, minGroup, photos, watamuFromPrice } from "../../data/site";
+import Reviews from "../../components/Reviews.astro";
+import { metaFor, minGroup, oscarPortrait, photos, watamuFromPrice } from "../../data/site";
 
 const meta = metaFor("/destinations/watamu");
 ---
@@ -23,7 +24,7 @@ const meta = metaFor("/destinations/watamu");
     <p class="tag"><i></i>Live · Kenya</p>
     <h1>Watamu.</h1>
     <p class="lede">
-      Indian Ocean, padel in the day, the group in one place. This is the Golden Point week. The photo is a credited stand-in of the beach, not our hotel.
+      Indian Ocean, padel in the day, the group in one place. This is the Golden Point week. The photo is from a guest on a Watamu trip, not a stock beach.
     </p>
     <p class="pic-credit">{photos.watamu.credit}</p>
   </header>
@@ -89,12 +90,56 @@ const meta = metaFor("/destinations/watamu");
       </article>
       <article class="panel">
         <p class="tag"><i></i>Host</p>
+        <img
+          src={oscarPortrait.src}
+          width={oscarPortrait.width}
+          height={oscarPortrait.height}
+          alt={oscarPortrait.alt}
+          style="width:160px;height:160px;object-fit:cover;object-position:center 18%;border-radius:18px;margin:12px 0"
+        />
         <h3 style="margin:12px 0">Oscar Marhuenda</h3>
-        <p class="muted">Host and coach, with local coaches. Based near Cox, Vega Baja, for the Spain weeks, and on the Watamu trips he is leading. Photo when we have consent. Not a stock portrait.</p>
+        <p class="muted">Host and coach, with local coaches. Based near Cox, Vega Baja, for the Spain weeks, and on the Watamu trips he is leading. This is his official portrait. Group photos on this site are not labelled as him.</p>
       </article>
     </div>
     <p style="margin-top:28px">
       <a class="btn btn-lime" href="/enquire?destination=watamu&format=golden-point">Ask about Watamu <span class="arr" aria-hidden="true">→</span></a>
     </p>
+  </section>
+
+  <section class="band-chalk">
+    <div class="sh">
+      <h2>What guests wrote.</h2>
+      <p>All seven approved reviews are from Watamu trips. The words are theirs. Longer cards are cut with an ellipsis.</p>
+    </div>
+    <Reviews />
+  </section>
+
+  <section>
+    <div class="split">
+      <figure class="wide-photo">
+        <img
+          src={photos.padel.src}
+          srcset={photos.padel.srcset}
+          sizes="(min-width: 980px) 48vw, 100vw"
+          width={photos.padel.width}
+          height={photos.padel.height}
+          alt={photos.padel.alt}
+          loading="lazy"
+          style="height:420px"
+        />
+        <figcaption>{photos.padel.credit}</figcaption>
+      </figure>
+      <figure class="wide-photo">
+        <img
+          src="/images/real/courts-day.webp"
+          width="800"
+          height="600"
+          alt="Blue padel courts in daylight, with a wooden walkway and flowering bushes. From Chris Elliott's Watamu review, December 2025."
+          loading="lazy"
+          style="height:420px;object-fit:cover;object-position:center"
+        />
+        <figcaption>Guest photo · Chris Elliott, Watamu trip, December 2025</figcaption>
+      </figure>
+    </div>
   </section>
 </Base>

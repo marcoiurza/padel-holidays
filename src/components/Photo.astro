@@ -12,7 +12,6 @@ const { name, priority = false, sizes = "100vw", caption = true } = Astro.props;
 const photo = photos[name];
 ---
 
-<!-- Stand-in photo. See /credits. Replace before any public launch. -->
 <figure class:list={["shot", Astro.props.class]}>
   <img
     src={photo.src}
@@ -26,5 +25,5 @@ const photo = photos[name];
     fetchpriority={priority ? "high" : "auto"}
     style={photo.position ? `object-position:${photo.position}` : undefined}
   />
-  {caption && <figcaption>{photo.credit}. Not our trip.</figcaption>}
+  {caption && <figcaption>{photo.standIn ? `${photo.credit}. Not our trip.` : photo.credit}</figcaption>}
 </figure>

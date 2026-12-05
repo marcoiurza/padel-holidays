@@ -1,4 +1,5 @@
 /** Published from-prices, 5 Dec 2026. Per person, minimum 8, flights excluded. */
+import { reviewAverage, reviewCount, reviews } from "./reviews";
 
 export const siteUrl = "https://padel-holidays.com";
 export const siteName = "Padel Holidays";
@@ -49,7 +50,7 @@ export const nav = [
   { href: "/faq", label: "FAQ" }
 ] as const;
 
-export type PhotoKey = "group" | "court" | "dinner" | "sunset" | "watamu";
+export type PhotoKey = "group" | "court" | "dinner" | "sunset" | "watamu" | "padel";
 
 export interface Photo {
   src: string;
@@ -59,56 +60,74 @@ export interface Photo {
   alt: string;
   credit: string;
   position?: string;
+  /** True when the file is not from a Padel Holidays trip. Costa Blanca still uses one. */
+  standIn?: boolean;
 }
 
 export const photos: Record<PhotoKey, Photo> = {
   group: {
-    src: "/images/group-golden-hour-960.webp",
-    srcset:
-      "/images/group-golden-hour-800.webp 800w, /images/group-golden-hour-960.webp 960w",
-    width: 960,
-    height: 640,
-    alt: "Stand-in photo of four friends with their arms around each other, seen from behind, in low sun. Not a Padel Holidays group.",
-    credit: "Stand-in · StockSnap, CC0",
-    position: "center 35%"
+    src: "/images/real/group-lunch.webp",
+    srcset: "/images/real/group-lunch.webp 800w",
+    width: 800,
+    height: 544,
+    alt: "Guests at a long lunch on a Watamu trip, ocean behind them, under a thatched roof. From John Cumming's review, January 2026.",
+    credit: "Guest photo · John Cumming, Watamu trip, January 2026",
+    position: "center 40%"
   },
   court: {
     src: "/images/court-1439.webp",
     srcset: "/images/court-800.webp 800w, /images/court-1439.webp 1439w",
     width: 1439,
     height: 1039,
-    alt: "Stand-in photo of an outdoor padel court with a blue surface and glass walls. Not our club.",
-    credit: "Stand-in · OCHAPPS, CC BY-SA 4.0",
-    position: "center 62%"
+    alt: "Stand-in photo of an outdoor padel court with a blue surface and glass walls. Not the Costa Blanca club. Spain photos are not in yet.",
+    credit: "Stand-in · OCHAPPS, CC BY-SA 4.0 · Costa Blanca TODO",
+    position: "center 62%",
+    standIn: true
   },
   dinner: {
-    src: "/images/dinner-1600.webp",
-    srcset: "/images/dinner-800.webp 800w, /images/dinner-1600.webp 1600w",
-    width: 1600,
-    height: 1065,
-    alt: "Stand-in photo of friends laughing over dinner. Not our guests, and not our restaurant.",
-    credit: "Stand-in · PattayaPatrol, CC BY-SA 4.0",
-    position: "center 45%"
+    src: "/images/real/group-table.webp",
+    srcset: "/images/real/group-table.webp 800w",
+    width: 800,
+    height: 1066,
+    alt: "Guests around a lunch table on a Watamu trip, ocean behind them. From John Cumming's review, January 2026. Nobody in this photo is labelled as Oscar.",
+    credit: "Guest photo · John Cumming, Watamu trip, January 2026",
+    position: "center 30%"
   },
   sunset: {
-    src: "/images/sunset-960.webp",
-    srcset: "/images/sunset-800.webp 800w, /images/sunset-960.webp 960w",
-    width: 960,
-    height: 720,
-    alt: "Stand-in photo of a tropical sunset between two palm trees. Not a photograph of Watamu, and not our hotel.",
-    credit: "Stand-in · StockSnap, CC0",
-    position: "center 40%"
+    src: "/images/real/sunset.webp",
+    srcset: "/images/real/sunset.webp 800w",
+    width: 800,
+    height: 602,
+    alt: "Sunset over open country on a Watamu trip, one tree in the foreground. From John Cumming's review, January 2026.",
+    credit: "Guest photo · John Cumming, Watamu trip, January 2026",
+    position: "center 45%"
   },
   watamu: {
-    src: "/images/watamu-beach-1600.webp",
-    srcset:
-      "/images/watamu-beach-800.webp 800w, /images/watamu-beach-1600.webp 1600w",
-    width: 1600,
-    height: 1066,
-    alt: "Stand-in photo of Watamu beach, Kenya: white sand, the Indian Ocean, and trees along the shore. Not our hotel.",
-    credit: "Stand-in · Alsandro, CC BY-SA 3.0",
-    position: "72% 42%"
+    src: "/images/real/watamu-bay.webp",
+    srcset: "/images/real/watamu-bay.webp 800w",
+    width: 800,
+    height: 600,
+    alt: "A white-sand bay and green water on a Watamu trip, seen from a terrace. From Chris Elliott's review, December 2025.",
+    credit: "Guest photo · Chris Elliott, Watamu trip, December 2025",
+    position: "center 60%"
+  },
+  padel: {
+    src: "/images/real/night-court.webp",
+    srcset: "/images/real/night-court.webp 800w",
+    width: 800,
+    height: 602,
+    alt: "Four people playing padel at night on a blue court, on a Watamu trip. From John Cumming's review, January 2026.",
+    credit: "Guest photo · John Cumming, Watamu trip, January 2026",
+    position: "center 50%"
   }
+};
+
+export const oscarPortrait = {
+  src: "/images/real/oscar-marhuenda.webp",
+  width: 900,
+  height: 883,
+  alt: "Oscar Marhuenda, host and coach, in a navy polo with his arms crossed. Official Padel Holidays portrait.",
+  credit: "Official portrait · same file as the live site, Oscar Marhuenda.jpg"
 };
 
 export interface Format {
@@ -301,10 +320,16 @@ export const routes: { path: string; title: string; description: string }[] = [
       "Private group quote request. Minimum 8. Destination, format, dates, add-ons and WhatsApp. No payment on this form."
   },
   {
+    path: "/reviews",
+    title: "Reviews · Padel Holidays",
+    description:
+      "Seven approved reviews from Watamu, Kenya trips. Every one is 5 out of 5. Names, dates and words as the guests wrote them."
+  },
+  {
     path: "/credits",
     title: "Photo credits · Padel Holidays",
     description:
-      "Stand-in photos on this preview, with creator, licence and source. Launch photography will be our own, with consent."
+      "Guest photos from Watamu trips, Oscar Marhuenda's portrait, and the Costa Blanca stand-in still waiting to be swapped."
   },
   {
     path: "/legal/terms",
@@ -356,6 +381,27 @@ export function travelAgencyJsonLd() {
     areaServed: ["Kenya", "Spain"],
     email: "hello@padel-holidays.com",
     sameAs: [instagram],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: reviewAverage,
+      bestRating: 5,
+      worstRating: 1,
+      ratingCount: reviewCount,
+      reviewCount
+    },
+    review: reviews.map((review) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: review.name },
+      datePublished: review.datePublished,
+      name: review.title ?? undefined,
+      reviewBody: review.content.trim(),
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: review.rating,
+        bestRating: 5,
+        worstRating: 1
+      }
+    })),
     makesOffer: [
       {
         "@type": "Offer",

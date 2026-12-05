@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import Reviews from "../components/Reviews.astro";
+import { metaFor } from "../data/site";
+import { reviewAverage, reviewCount } from "../data/reviews";
+
+const meta = metaFor("/reviews");
+---
+
+<Base title={meta.title} description={meta.description} path="/reviews">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Reviews" }]} />
+    <p class="tag"><i></i>{reviewCount} approved · {reviewAverage.toFixed(1)} out of 5</p>
+    <h1>What guests wrote.</h1>
+    <p class="lede">
+      These are the seven approved reviews from the live site, copied as written. All of them are Watamu, Kenya trips. All of them are five stars. There is no eighth.
+    </p>
+  </header>
+  <section style="padding-top:0">
+    <Reviews mode="full" />
+  </section>
+</Base>

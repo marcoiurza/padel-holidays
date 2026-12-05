@@ -20,7 +20,8 @@ Golden Point is a private premium trip. No price is published. Quote only.
 Included in a from-price: accommodation, daily coaching, court time, breakfast, airport transfers, a welcome dinner or social.
 Not included: flights. Add-ons priced only on a quote: private chef dinner, party setup and decorations, photographer, mini tournament with prizes, excursions such as safari or boat trips in Kenya.
 Payment, once a quote is accepted: 30% deposit to confirm. Balance due 60 days before departure. If the departure is already inside 60 days, the full amount is charged. Deposit is non-refundable. Within 60 days of departure the trip price is charged in full. Card via Stripe. The owner approves every quote before any payment link exists.
-Host: Oscar Marhuenda, based near Cox in the Vega Baja, Spain, plus local coaches.
+Host: Oscar Marhuenda, based near Cox in the Vega Baja, Spain, plus local coaches. His official portrait is on the about page. Do not name anyone else in a group photo as Oscar.
+Reviews: exactly 7 approved reviews, all Watamu, Kenya trips, all 5 out of 5. Do not invent an eighth, a different star rating, or a paraphrase presented as a quote.
 The assistant must not invent a final price, a Golden Point price, a Mallorca or Italy price, or any financial protection, ATOL, or insolvency cover. The only published from-prices are EUR 1,450, EUR 1,950 and EUR 2,550.
 Kenya and Spain entry rules must be marked as needing a fresh check. Do not state them as fact.
 `.trim();
@@ -58,7 +59,10 @@ export function localAnswer(message: string) {
     return "Private groups only, minimum 8. To confirm a quote the owner has approved: 30% deposit. The balance is due 60 days before departure. The deposit is non-refundable. Within 60 days of departure the trip price is charged in full. Card payment is Stripe. No payment link exists until you accept an approved quote.";
   }
   if (/oscar|host|coach|cox/.test(q)) {
-    return "Oscar Marhuenda hosts and coaches. He is based near Cox, in the Vega Baja, Spain. Local coaches work with him. A photo goes on the site when we have consent.";
+    return "Oscar Marhuenda hosts and coaches. He is based near Cox, in the Vega Baja, Spain. Local coaches work with him. His official portrait is on the about page. Group photos are not labelled as him.";
+  }
+  if (/review|rating|stars|testimonial/.test(q)) {
+    return "There are 7 approved reviews, all from Watamu trips, and every one is 5 out of 5. They are on the reviews page in the guests' own words. I will not add another, or rewrite one.";
   }
   if (/group|minimum|how many|private/.test(q)) {
     return "Trips are private groups only. The minimum is 8 people. There are no fixed public departures to fill.";
