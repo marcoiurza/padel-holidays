@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
 import OfferSplit from "../../components/OfferSplit.astro";
-import { formats, fromPrice, metaFor, minGroup, photos, priceNote } from "../../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, minGroup, photos, priceNote, watamuFromPrice } from "../../data/site";
 
 const meta = metaFor("/trips");
 const pictures = [photos.court, photos.dinner, photos.sunset];
@@ -39,7 +39,9 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
             <h2><a href={`/trips/${format.slug}`}>{format.name}</a></h2>
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
-              {format.slug === "golden-point" ? <span>Quote only</span> : <span>{fromPrice}</span>}
+              {format.slug === "golden-point" && <span>Quote only</span>}
+              {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
+              {format.slug === "full-match" && <span>CB {costaBlancaFullMatchPrice} · Watamu {watamuFromPrice}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{pictures[index].credit}</p>
@@ -47,7 +49,7 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
         ))
       }
     </div>
-    <p class="note">Quick Set is 3–4 days. Full Match is 6–7 days. Both are {fromPrice}, {priceNote}. Golden Point has no price here. Private groups, minimum {minGroup}.</p>
+    <p class="note">Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 days of padel. Costa Blanca Full Match {costaBlancaFullMatchPrice} for 6 days. Watamu Full Match {watamuFromPrice} for 6 days. {priceNote}. Watamu has no Quick Set. Golden Point has no price here. Private groups, minimum {minGroup}.</p>
   </section>
 
   <section>

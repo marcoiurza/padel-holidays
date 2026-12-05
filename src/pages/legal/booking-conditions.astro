@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
 import { companyNumber, programmeNotice } from "../../data/offer";
-import { fromPrice, helloEmail, metaFor, minGroup, priceNote, seller, sellerAddress } from "../../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, helloEmail, metaFor, minGroup, priceNote, seller, sellerAddress, watamuFromPrice } from "../../data/site";
 const meta = metaFor("/legal/booking-conditions");
 ---
 
@@ -27,7 +27,7 @@ const meta = metaFor("/legal/booking-conditions");
       <p>The contract is for padel services only: coaching, court time, hosting, a welcome dinner or social, and any padel-side experience written on the quote. It does not include accommodation, flights, airport transfers, breakfast or car hire. Those are separate arrangements you make yourself. The venue is responsible for the stay. If the venue cancels, that is between you and the venue. We can re-date the programme or refund unused programme fees once a lawyer has written that clause. No programme-travel rights and no insolvency cover apply to this booking, because it is not one. These conditions do not describe a bond, a trust, ATOL, or insolvency cover.</p>
       <h2>What you are booking</h2>
       <p>A private group programme. Minimum {minGroup} people. No fixed public departures. Quick Set is 3–4 days of padel. Full Match is 6–7 days. Golden Point is quote only. The quote names the place, the format, the dates and the programme services.</p>
-      <p>Published from-prices are placeholders: {fromPrice}, {priceNote}. They are not your final price. Golden Point has no published price. The figure on an approved quote is the one that can be paid, and it is the programme only. A 30% deposit confirms it. The balance is 70% and is due 60 days before departure.</p>
+      <p>Published from-prices, {priceNote}, groups of 8 or more: Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 days of padel, Costa Blanca Full Match {costaBlancaFullMatchPrice} for 6 days, Watamu Full Match {watamuFromPrice} for 6 days. They are not your final price. Golden Point has no published price. The figure on an approved quote is the one that can be paid, and it is the programme only. A 30% deposit confirms it. The balance is 70% and is due 60 days before departure.</p>
       <h2>Payment</h2>
       <ul class="legal-list">
         <li>30% deposit to confirm the programme, by card, through Stripe, and only after you accept a quote the owner has approved.</li>

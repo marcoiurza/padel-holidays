@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Reviews from "../components/Reviews.astro";
 import { album } from "../data/album";
-import { formats, fromPrice, metaFor, oscarPortrait, photos, priceNote, programmeNotice } from "../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, oscarPortrait, photos, priceNote, programmeNotice, watamuFromPrice } from "../data/site";
 
 const hero = album("watamu-padel-golden-hour");
 const lounge = album("watamu-dusk-bay-lounge");
@@ -125,7 +125,8 @@ const cards = [
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
               {format.slug === "golden-point" && <span>Quote only</span>}
-              {format.slug !== "golden-point" && <span>{fromPrice}</span>}
+              {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
+              {format.slug === "full-match" && <span>CB {costaBlancaFullMatchPrice} · Watamu {watamuFromPrice}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{format.photo.credit}</p>
@@ -134,7 +135,7 @@ const cards = [
       }
     </div>
     <p class="note">
-      Quick Set is 3–4 days of padel. Full Match is 6–7 days. Both are {fromPrice}, {priceNote}. Golden Point is quote only. Private groups, minimum 8. {programmeNotice}
+      Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 days of padel. The format is 3–4 days, and it is not offered in Watamu. Costa Blanca Full Match {costaBlancaFullMatchPrice} for 6 days. Watamu Full Match {watamuFromPrice} for 6 days. Full Match is 6–7 days. {priceNote}. Golden Point is quote only. Private groups, minimum 8. {programmeNotice}
     </p>
   </section>
 
@@ -205,8 +206,8 @@ const cards = [
       <article class="pc price">
         <p class="tag"><i></i>Programme price</p>
         <div>
-          <h3>{fromPrice}.</h3>
-          <p style="margin-top:12px">{priceNote}. Coaching, courts, hosting, and the welcome dinner or social. The stay is a separate booking.</p>
+          <h3>{costaBlancaQuickSetPrice}. {costaBlancaFullMatchPrice}. {watamuFromPrice}.</h3>
+          <p style="margin-top:12px">{priceNote}. Quick Set, Full Match on the Costa Blanca, and Full Match in Watamu. Coaching, courts, hosting, and the welcome dinner or social. The stay is a separate booking.</p>
         </div>
       </article>
     </div>

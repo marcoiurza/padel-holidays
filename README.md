@@ -4,7 +4,7 @@ Private group padel trips. **We run the padel. You pick where to stay.**
 
 Live places: Watamu, Kenya, and Costa Blanca (Orihuela Costa / Torrevieja, fly into Alicante). Later: Mallorca, other European spots, possibly Italy. Seller: Iurza Consulting Limited, company number 14219143, 205 Burhill House, Greyhound Parade, London, England, SW17 0RD. Host: Oscar Marhuenda, near Cox in the Vega Baja, plus local coaches.
 
-From-prices are placeholders until they are set: from €TBC, per person, accommodation not included. Quick Set is 3–4 days of padel. Full Match is 6–7 days. Golden Point is quote only. Quick Set is not offered in Kenya.
+From-prices, per person, groups of 8 or more, accommodation not included: Costa Blanca Quick Set from €650 for 4 days of padel (the format is 3–4 days; not offered in Watamu), Costa Blanca Full Match from €950 for 6 days, Watamu Full Match from €1,350 for 6 days (the format is 6–7 days). Golden Point is quote only.
 
 **Do not merge this branch, and do not point padel-holidays.com at it, until you say so.**
 

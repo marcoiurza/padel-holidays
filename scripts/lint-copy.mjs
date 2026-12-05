@@ -26,23 +26,32 @@ function files(dir, out = []) {
     if (skip.has(path)) continue;
     const stat = statSync(path);
     if (stat.isDirectory()) files(path, out);
-    else if (/\.(astro|ts|tsx|md)$/.test(name)) out.push(path);
+    else if (/\.(astro|ts|tsx|md|mjs|toml)$/.test(name)) out.push(path);
   }
   return out;
 }
 
-const roots = [join(root, "src"), join(root, "worker", "src"), join(root, "README.md"), join(root, "docs")];
+const oldBundlePrices = [/1[,.]?450/, /1[,.]?950/, /2[,.]?550/, /145[_]?000/, /195[_]?000/, /255[_]?000/];
+
+const copyRoots = [join(root, "src"), join(root, "worker", "src"), join(root, "README.md"), join(root, "docs")];
+const priceRoots = [join(root, "src"), join(root, "worker"), join(root, "README.md"), join(root, "docs"), join(root, "site")];
 const hits = [];
-for (const start of roots) {
-  const list = statSync(start).isDirectory() ? files(start) : [start];
-  for (const path of list) {
-    const text = readFileSync(path, "utf8").split(notice).join("");
-    for (const pattern of banned) {
-      const match = text.match(pattern);
-      if (match) hits.push(`${path}: ${match[0]}`);
+
+function scan(starts, patterns, label) {
+  for (const start of starts) {
+    const list = statSync(start).isDirectory() ? files(start) : [start];
+    for (const path of list) {
+      const text = readFileSync(path, "utf8").split(notice).join("");
+      for (const pattern of patterns) {
+        const match = text.match(pattern);
+        if (match) hits.push(`${path}: ${label} ${match[0]}`);
+      }
     }
   }
 }
+
+scan(copyRoots, banned, "banned wording");
+scan(priceRoots, oldBundlePrices, "old bundle price");
 
 if (hits.length) {
   console.error("Banned sales wording in user-facing copy:");

@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
 import OfferSplit from "../../components/OfferSplit.astro";
-import { fromPrice, metaFor, minGroup, priceNote } from "../../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, metaFor, minGroup, priceNote } from "../../data/site";
 
 const meta = metaFor("/destinations/costa-blanca");
 ---
@@ -22,7 +22,7 @@ const meta = metaFor("/destinations/costa-blanca");
       <div class="measure stack">
         <h2>The Spain trip, named.</h2>
         <p>
-          Quick Set is 3–4 days of padel, {fromPrice}. Full Match is 6–7 days, {fromPrice}. {priceNote}. Both are private groups, minimum {minGroup}. Golden Point can be quoted here too, with no price on the website. You book the stay.
+          Quick Set is 3–4 days of padel, {costaBlancaQuickSetPrice} for 4 days. Full Match is 6–7 days, {costaBlancaFullMatchPrice} for 6 days. {priceNote}. Both are private groups, minimum {minGroup}. Golden Point can be quoted here too, with no price on the website. You book the stay. Watamu has no Quick Set.
         </p>
         <p>
           Spain entry rules depend on the passports in the group. VERIFY them on official advice before anyone books a flight. This page does not state them.
@@ -35,8 +35,8 @@ const meta = metaFor("/destinations/costa-blanca");
         <li>Towns <span>Orihuela Costa, Torrevieja</span></li>
         <li>Airport <span>Alicante (ALC)</span></li>
         <li>Host <span>Oscar Marhuenda, near Cox</span></li>
-        <li>Quick Set, 3–4 days <span>{fromPrice}</span></li>
-        <li>Full Match, 6–7 days <span>{fromPrice}</span></li>
+        <li>Quick Set, 4 days of padel <span>{costaBlancaQuickSetPrice}</span></li>
+        <li>Full Match, 6 days of padel <span>{costaBlancaFullMatchPrice}</span></li>
         <li>Golden Point <span>Quote only</span></li>
         <li>Accommodation <span>Book direct</span></li>
         <li>Flights and airport transfers <span>Book direct</span></li>

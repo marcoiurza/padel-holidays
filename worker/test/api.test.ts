@@ -100,15 +100,15 @@ describe("quotes and stripe", () => {
         departureDate: "2027-09-01",
         nights: 7,
         groupSize: 8,
-        perPersonCents: 255000,
-        lineItems: [{ label: "Full Match Watamu", quantity: 8, unitCents: 255000 }],
+        perPersonCents: 135000,
+        lineItems: [{ label: "Full Match Watamu", quantity: 8, unitCents: 135000 }],
         addOns: [{ label: "Boat trip", cents: 40000 }]
       },
       admin
     );
     expect(quoteRes.status).toBe(201);
     const quote = await quoteRes.json<{ id: string; token: string; totalCents: number }>();
-    expect(quote.totalCents).toBe(8 * 255000 + 40000);
+    expect(quote.totalCents).toBe(8 * 135000 + 40000);
     expect((await SELF.fetch(`https://api.test/api/quotes/${quote.token}`)).status).toBe(404);
 
     const approved = await post(`/api/admin/quotes/${quote.id}/approve`, {}, admin);
@@ -170,7 +170,7 @@ describe("failures", () => {
         departureDate: "2027-09-01",
         nights: 7,
         groupSize: 8,
-        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 255000 }]
+        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 135000 }]
       },
       admin
     );
@@ -197,7 +197,7 @@ describe("failures", () => {
         departureDate: "2027-09-01",
         nights: 7,
         groupSize: 8,
-        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 255000 }]
+        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 135000 }]
       },
       admin
     );
@@ -291,7 +291,7 @@ describe("cron", () => {
         departureDate: "2027-06-01",
         nights: 7,
         groupSize: 8,
-        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 255000 }]
+        lineItems: [{ label: "Full Match", quantity: 8, unitCents: 135000 }]
       },
       admin
     );
@@ -322,15 +322,23 @@ describe("chat", () => {
   it("quotes the programme placeholder and refuses accommodation booking and financial protection", async () => {
     const price = await post("/api/chat", { message: "How much is Watamu?" });
     const priceBody = await price.json<{ reply: string; sessionId: string }>();
-    expect(priceBody.reply).toMatch(/€TBC/);
+    expect(priceBody.reply).toMatch(/€1,350/);
     expect(priceBody.reply.toLowerCase()).toMatch(/accommodation not included/);
+    expect(priceBody.reply.toLowerCase()).toMatch(/no quick set/);
     const stay = await post("/api/chat", { sessionId: priceBody.sessionId, message: "Can you book a hotel for us?" });
     const stayReply = (await stay.json<{ reply: string }>()).reply;
     expect(stayReply.toLowerCase()).toMatch(/do not book accommodation/);
     expect(stayReply).toMatch(/Where to stay/);
     const cover = await post("/api/chat", { message: "Are you ATOL protected?" });
     expect((await cover.json<{ reply: string }>()).reply.toLowerCase()).not.toMatch(/we are atol/);
+    const spain = await post("/api/chat", { message: "What is the Costa Blanca price?" });
+    const spainReply = (await spain.json<{ reply: string }>()).reply;
+    expect(spainReply).toMatch(/€650/);
+    expect(spainReply).toMatch(/€950/);
     expect(guardReply("Golden Point is EUR 9,000 per person. Your money is protected by ATOL.")).not.toMatch(/ATOL|9,000/);
+    const retired = ["2", "550"].join(",");
+    expect(guardReply(`Watamu is from EUR ${retired} per person.`)).not.toMatch(new RegExp(retired));
+    expect(guardReply("Costa Blanca Quick Set is from €650 per person.")).toMatch(/650/);
     expect(guardReply("This is a package holiday with everything included.")).not.toMatch(/everything included/);
   });
 
@@ -345,7 +353,7 @@ describe("chat", () => {
       },
       [{ role: "user", content: "How much is Watamu?" }]
     );
-    expect(reply).toMatch(/€TBC/);
+    expect(reply).toMatch(/€1,350|€650/);
     expect(reply.toLowerCase()).not.toMatch(/model unavailable/);
   });
 

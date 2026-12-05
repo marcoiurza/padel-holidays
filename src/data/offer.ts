@@ -1,14 +1,44 @@
 /**
  * The only commercial config for the padel-only offer.
- * From-prices are placeholders until Marco sets them. Do not invent a number here.
+ * From-prices approved by Marco on 5 Dec 2026. Per person, groups of 8 or more.
+ * Accommodation is never part of these figures.
  */
 
-export const PRICE_STATUS = "placeholder" as const;
-export const PRICE_PLACEHOLDER = "TBC";
-
-/** Rendered from-price. Accommodation is never part of this figure. */
-export const fromPrice = "from €TBC";
+export const PRICE_STATUS = "published" as const;
 export const priceQualifier = "per person, accommodation not included";
+
+export const costaBlancaQuickSet = {
+  destination: "Costa Blanca",
+  format: "Quick Set",
+  euros: 650,
+  cents: 65_000,
+  pricedDays: "4 days of padel",
+  formatDays: "3–4 days",
+  fromLabel: "from €650"
+} as const;
+
+export const costaBlancaFullMatch = {
+  destination: "Costa Blanca",
+  format: "Full Match",
+  euros: 950,
+  cents: 95_000,
+  pricedDays: "6 days",
+  formatDays: "6–7 days",
+  fromLabel: "from €950"
+} as const;
+
+export const watamuFullMatch = {
+  destination: "Watamu",
+  format: "Full Match",
+  euros: 1350,
+  cents: 135_000,
+  pricedDays: "6 days",
+  formatDays: "6–7 days",
+  fromLabel: "from €1,350"
+} as const;
+
+/** Days stored when a quote does not name a length. Matches the priced Full Match length. */
+export const quoteDefaultDays = 6;
 
 export const programmeNotice =
   "This is a padel programme only. It is not a package holiday. Your accommodation is booked and paid separately with the venue.";

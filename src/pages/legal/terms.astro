@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
 import { companyNumber, programmeNotice } from "../../data/offer";
-import { fromPrice, metaFor, priceNote, sellerAddress } from "../../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, metaFor, priceNote, sellerAddress, watamuFromPrice } from "../../data/site";
 const meta = metaFor("/legal/terms");
 ---
 
@@ -21,7 +21,7 @@ const meta = metaFor("/legal/terms");
       <h2>1. What this website is</h2>
       <p>This is a preview of padel-holidays.com. It describes group padel programmes. {programmeNotice} Sending the enquiry form does not book a programme or form a contract.</p>
       <h2>2. No offer</h2>
-      <p>Published from-prices are placeholders: {fromPrice}, {priceNote}. Quick Set is 3–4 days of padel. Full Match is 6–7 days. Golden Point has no published price. A payable figure exists only on a quote the owner has approved, and it covers the programme only.</p>
+      <p>Published from-prices, {priceNote}, groups of 8 or more: Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 days of padel, Costa Blanca Full Match {costaBlancaFullMatchPrice} for 6 days, Watamu Full Match {watamuFromPrice} for 6 days. Quick Set is 3–4 days and is not offered in Watamu. Full Match is 6–7 days. Golden Point has no published price. A payable figure exists only on a quote the owner has approved, and it covers the programme only.</p>
       <h2>3. Payment</h2>
       <p>Card payments run through Stripe after you accept an approved quote. They charge the programme only. The enquiry form does not take money. Seller: Iurza Consulting Limited, company number {companyNumber}. Registered office: {sellerAddress}.</p>
       <h2>4. Information may be unfinished</h2>

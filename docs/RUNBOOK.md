@@ -166,10 +166,10 @@ Admin, header `Authorization: Bearer <ADMIN_API_TOKEN>`:
 {
   "enquiryId": "uuid",
   "departureDate": "2027-06-12",
-  "nights": 7,
+  "nights": 6,
   "groupSize": 8,
-  "perPersonCents": 255000,
-  "lineItems": [{ "label": "Full Match Watamu", "quantity": 8, "unitCents": 255000 }],
+  "perPersonCents": 135000,
+  "lineItems": [{ "label": "Full Match Watamu", "quantity": 8, "unitCents": 135000 }],
   "addOns": [{ "label": "Boat trip", "cents": 40000 }]
 }
 ```
@@ -191,7 +191,7 @@ Resend is the sender when `RESEND_API_KEY` is set. Verify `hello@padel-holidays.
 
 - [ ] Lawyer has replaced the draft booking conditions, terms and privacy notice.
 - [x] Registered office is 205 Burhill House, Greyhound Parade, London, England, SW17 0RD. Company number 14219143.
-- [ ] Padel-only from-prices are still TBC (`from €TBC`, per person, accommodation not included). Golden Point stays quote only. Do not publish a combined stay-plus-padel figure.
+- [x] Padel-only from-prices: Costa Blanca Quick Set from €650 for 4 days, Costa Blanca Full Match from €950 for 6 days, Watamu Full Match from €1,350 for 6 days. Per person, groups of 8 or more, accommodation not included. Golden Point stays quote only.
 - [ ] `ENVIRONMENT=production`, Turnstile site key and secret set.
 - [ ] Email Routing receives `hello@padel-holidays.com`.
 - [ ] Resend (or the chosen sender) delivers from that domain. Send a test enquiry.

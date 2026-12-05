@@ -1,8 +1,10 @@
 import { ADD_ON_LABEL, DESTINATION_LABEL, FORMAT_LABEL } from "./catalog";
 import { hasBannedSalesWording } from "./copy-guard";
-import { fromPrice, priceQualifier, programmeNotice, proposition } from "../../src/data/offer";
+import { costaBlancaFullMatch, costaBlancaQuickSet, priceQualifier, programmeNotice, proposition, watamuFullMatch } from "../../src/data/offer";
 
-const priceLine = `Quick Set is 3–4 days of padel. Full Match is 6–7 days. Both are ${fromPrice}, ${priceQualifier}. Golden Point is quote only.`;
+const priceLine = `Costa Blanca Quick Set is ${costaBlancaQuickSet.fromLabel} for ${costaBlancaQuickSet.pricedDays}. The format is ${costaBlancaQuickSet.formatDays}, and Watamu has no Quick Set. Costa Blanca Full Match is ${costaBlancaFullMatch.fromLabel} for ${costaBlancaFullMatch.pricedDays}. Watamu Full Match is ${watamuFullMatch.fromLabel} for ${watamuFullMatch.pricedDays}. Full Match is ${watamuFullMatch.formatDays}. ${priceQualifier}. Groups of 8 or more. Golden Point is quote only.`;
+
+const allowedEuros = new Set(["650", "950", "1350"]);
 
 export const KNOWLEDGE = `
 ${proposition}
@@ -13,7 +15,7 @@ Seller: Iurza Consulting Limited, company number 14219143. Email hello@padel-hol
 Live places: Watamu, Kenya. Costa Blanca, Spain (Orihuela Costa and Torrevieja, fly into Alicante).
 Coming later, not on sale: Mallorca, possibly Italy.
 Formats, counted in days of padel: Quick Set is 3–4 days and is not offered in Kenya. Full Match is 6–7 days. Golden Point is quote only.
-Published from-prices are ${fromPrice}, ${priceQualifier}. Do not invent a euro amount. Do not give a combined total with the stay.
+Published from-prices, ${priceQualifier}, groups of 8 or more: Costa Blanca Quick Set ${costaBlancaQuickSet.fromLabel} for ${costaBlancaQuickSet.pricedDays}. Costa Blanca Full Match ${costaBlancaFullMatch.fromLabel} for ${costaBlancaFullMatch.pricedDays}. Watamu Full Match ${watamuFullMatch.fromLabel} for ${watamuFullMatch.pricedDays}. Do not invent any other euro amount. Do not give a combined total with the stay. Watamu has no Quick Set.
 ${programmeNotice}
 Where to stay: general guidance is on the Where to stay pages. Do not book a room, pass the guest's payment details to a venue, or put a venue booking link in a confirmation.
 Before 6 April 2027, do not confirm a booking without a venue booking reference or the guest's written confirmation that they will book the stay direct.
@@ -44,14 +46,20 @@ export function localAnswer(message: string) {
   if (/golden point|premium/.test(q)) {
     return `Golden Point is quote only. There is no published from-price. ${programmeNotice}`;
   }
-  if (/price|cost|how much|€|eur|tbc/.test(q)) {
+  if (/price|cost|how much|€|eur/.test(q)) {
+    if (/watamu|kenya/.test(q)) {
+      return `Watamu Full Match is ${watamuFullMatch.fromLabel} for ${watamuFullMatch.pricedDays} of padel. The format is ${watamuFullMatch.formatDays}. ${priceQualifier}. Watamu has no Quick Set. ${programmeNotice}`;
+    }
+    if (/costa blanca|spain|orihuela|torrevieja|alicante/.test(q)) {
+      return `Costa Blanca Quick Set is ${costaBlancaQuickSet.fromLabel} for ${costaBlancaQuickSet.pricedDays}. Costa Blanca Full Match is ${costaBlancaFullMatch.fromLabel} for ${costaBlancaFullMatch.pricedDays}. ${priceQualifier}. ${programmeNotice}`;
+    }
     return `${priceLine} ${programmeNotice}`;
   }
   if (/quick set/.test(q)) {
-    return `Quick Set is 3–4 days of padel on the Costa Blanca, ${fromPrice}, ${priceQualifier}. It is not offered in Kenya. ${programmeNotice}`;
+    return `Quick Set is ${costaBlancaQuickSet.formatDays} of padel on the Costa Blanca, ${costaBlancaQuickSet.fromLabel} for ${costaBlancaQuickSet.pricedDays}. It is not offered in Watamu. ${programmeNotice}`;
   }
   if (/full match|watamu|kenya|costa blanca|spain/.test(q)) {
-    return `Full Match is 6–7 days of padel in Watamu or on the Costa Blanca, ${fromPrice}, ${priceQualifier}. ${programmeNotice}`;
+    return `Full Match is ${watamuFullMatch.formatDays} of padel. Costa Blanca is ${costaBlancaFullMatch.fromLabel} for ${costaBlancaFullMatch.pricedDays}. Watamu is ${watamuFullMatch.fromLabel} for ${watamuFullMatch.pricedDays}. ${priceQualifier}. ${programmeNotice}`;
   }
   if (/includ/.test(q)) {
     return "Included: coaching, court time, hosting, a welcome dinner or social. Not included, book direct: accommodation, flights, airport transfers, breakfast, car hire.";
@@ -82,7 +90,9 @@ export function guardReply(text: string) {
   if (hasBannedSalesWording(out, programmeNotice)) {
     out = `${programmeNotice} We do not offer financial protection.`;
   }
-  if (/(?:eur|€)\s*[\d,.]+/i.test(out)) {
+  const amounts = out.match(/(?:€|eur)\s*[\d,.]+/gi) ?? [];
+  const unexpected = amounts.some((raw) => !allowedEuros.has(raw.replace(/[^\d]/g, "").replace(/^0+/, "")));
+  if (unexpected || (/golden point/i.test(out) && amounts.length > 0)) {
     out = `${priceLine} ${programmeNotice}`;
   }
   return out;

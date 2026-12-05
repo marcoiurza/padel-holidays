@@ -1,6 +1,17 @@
 /** Padel programme only. Prices live in ./offer.ts. */
 import { album } from "./album";
-import { fromPrice, included, notIncludedBookDirect, priceQualifier, programmeNotice, proposition, seller as offerSeller, sellerAddress as offerAddress } from "./offer";
+import {
+  costaBlancaFullMatch,
+  costaBlancaQuickSet,
+  included,
+  notIncludedBookDirect,
+  priceQualifier,
+  programmeNotice,
+  proposition,
+  seller as offerSeller,
+  sellerAddress as offerAddress,
+  watamuFullMatch
+} from "./offer";
 import { reviewAverage, reviewCount, reviews } from "./reviews";
 
 export const siteUrl = "https://padel-holidays.com";
@@ -20,11 +31,11 @@ export const sellerAddress = offerAddress;
 export const helloEmail = "hello@padel-holidays.com";
 export const whatsappPlaceholder = "[WhatsApp Business number to come]";
 export const minGroup = 8;
-export const watamuFromPrice = fromPrice;
-export const costaBlancaQuickSetPrice = fromPrice;
-export const costaBlancaFullMatchPrice = fromPrice;
+export const watamuFromPrice = watamuFullMatch.fromLabel;
+export const costaBlancaQuickSetPrice = costaBlancaQuickSet.fromLabel;
+export const costaBlancaFullMatchPrice = costaBlancaFullMatch.fromLabel;
 export const priceNote = priceQualifier;
-export { programmeNotice, fromPrice };
+export { programmeNotice, costaBlancaQuickSet, costaBlancaFullMatch, watamuFullMatch };
 
 export const inclusions = [...included];
 
@@ -136,7 +147,7 @@ export const formats: Format[] = [
     name: "Full Match",
     days: "6–7 days",
     card: "Six or seven days of padel, with a host and a welcome dinner.",
-    lede: `Six or seven days of padel. Watamu and the Costa Blanca are ${fromPrice}, ${priceQualifier}.`,
+    lede: `Six or seven days of padel. Costa Blanca is ${costaBlancaFullMatch.fromLabel} for ${costaBlancaFullMatch.pricedDays}. Watamu is ${watamuFullMatch.fromLabel} for ${watamuFullMatch.pricedDays}. ${priceQualifier}.`,
     photo: "dinner",
     tone: "ink",
     fits: "Watamu, or Costa Blanca. One place per quote.",
@@ -195,7 +206,7 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/",
     title: "Padel Holidays · The group trip, sorted.",
     description:
-      "Private group padel programmes in Watamu and on the Costa Blanca. We run the padel. You book the stay. From-prices are not set yet."
+      "Private group padel programmes. Costa Blanca Quick Set from €650, Full Match from €950. Watamu Full Match from €1,350. Accommodation not included."
   },
   {
     path: "/how-it-works",
@@ -207,19 +218,19 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/trips",
     title: "Trip formats · Padel Holidays",
     description:
-      "Quick Set is 3–4 days of padel. Full Match is 6–7 days. Golden Point is quote only. From-prices are placeholders until they are set. Accommodation is not included."
+      "Quick Set is 3–4 days of padel, from €650 on the Costa Blanca for 4 days. Full Match is 6–7 days, from €950 or €1,350 for 6 days. Golden Point is quote only. Accommodation is not included."
   },
   {
     path: "/trips/quick-set",
     title: "Quick Set · 3–4 days · Padel Holidays",
     description:
-      "3–4 days of padel on the Costa Blanca. Not offered in Kenya. Accommodation is not included. Minimum 8."
+      "3–4 days of padel on the Costa Blanca, from €650 per person for 4 days. Not offered in Watamu. Accommodation is not included. Minimum 8."
   },
   {
     path: "/trips/full-match",
     title: "Full Match · 6–7 days · Padel Holidays",
     description:
-      "6–7 days of padel in Watamu or on the Costa Blanca. Accommodation is not included. Private groups of 8 or more."
+      "6–7 days of padel. Costa Blanca from €950 for 6 days. Watamu from €1,350 for 6 days. Accommodation is not included. Groups of 8 or more."
   },
   {
     path: "/trips/golden-point",
@@ -237,13 +248,13 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/destinations/watamu",
     title: "Watamu, Kenya · Padel Holidays",
     description:
-      "Full Match is 6–7 days of padel. You book the stay. Quick Set is not offered. Golden Point is quote only. Entry rules marked verify."
+      "Watamu Full Match from €1,350 per person for 6 days of padel. Accommodation not included. Quick Set is not offered. Golden Point is quote only."
   },
   {
     path: "/destinations/costa-blanca",
     title: "Costa Blanca, Spain · Padel Holidays",
     description:
-      "Orihuela Costa and Torrevieja. Fly into Alicante. Quick Set is 3–4 days of padel. Full Match is 6–7 days. Accommodation is not included."
+      "Orihuela Costa and Torrevieja. Quick Set from €650 for 4 days of padel. Full Match from €950 for 6 days. Accommodation is not included."
   },
   {
     path: "/destinations/watamu/where-to-stay",
@@ -379,13 +390,24 @@ export function travelAgencyJsonLd() {
     makesOffer: [
       {
         "@type": "Offer",
-        name: "Quick Set padel programme",
-        description: "3–4 days of padel. From-price not set. Accommodation is not included. Not offered in Kenya."
+        name: "Costa Blanca Quick Set",
+        price: String(costaBlancaQuickSet.euros),
+        priceCurrency: "EUR",
+        description: "4 days of padel. From-price per person, groups of 8 or more, accommodation not included. The format is 3–4 days. Not offered in Watamu."
       },
       {
         "@type": "Offer",
-        name: "Full Match padel programme",
-        description: "6–7 days of padel. From-price not set. Accommodation is not included."
+        name: "Costa Blanca Full Match",
+        price: String(costaBlancaFullMatch.euros),
+        priceCurrency: "EUR",
+        description: "6 days of padel. From-price per person, groups of 8 or more, accommodation not included. The format is 6–7 days."
+      },
+      {
+        "@type": "Offer",
+        name: "Watamu Full Match",
+        price: String(watamuFullMatch.euros),
+        priceCurrency: "EUR",
+        description: "6 days of padel. From-price per person, groups of 8 or more, accommodation not included. The format is 6–7 days. Quick Set is not offered in Watamu."
       },
       {
         "@type": "Offer",

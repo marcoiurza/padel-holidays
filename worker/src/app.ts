@@ -20,7 +20,7 @@ import { enquiryGuestMail, enquiryOpsMail, quoteReadyMail, depositPaidMail, send
 import { balanceDueDays, depositPercent, siteUrl, type Env } from "./env";
 import { openApi } from "./openapi";
 import { createCheckout, verifyStripeSignature } from "./stripe";
-import { programmeNotice, stayGateRequired } from "../../src/data/offer";
+import { programmeNotice, quoteDefaultDays, stayGateRequired } from "../../src/data/offer";
 import { daysUntil, euros, hmacHex, id, isoNow, json, timingSafeEqual, todayUTC, token } from "./util";
 
 interface EnquiryBody {
@@ -521,7 +521,7 @@ async function createQuote(request: Request, env: Env) {
       enquiry.id,
       quoteToken,
       body.departureDate,
-      Number(body.nights || 7),
+      Number(body.nights || quoteDefaultDays),
       groupSize,
       perPerson,
       JSON.stringify(lineItems),

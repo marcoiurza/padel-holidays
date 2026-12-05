@@ -4,7 +4,7 @@ import Crumbs from "../../components/Crumbs.astro";
 import Reviews from "../../components/Reviews.astro";
 import AlbumShot from "../../components/AlbumShot.astro";
 import OfferSplit from "../../components/OfferSplit.astro";
-import { fromPrice, metaFor, minGroup, oscarPortrait, photos, priceNote } from "../../data/site";
+import { metaFor, minGroup, oscarPortrait, photos, priceNote, watamuFromPrice } from "../../data/site";
 
 const meta = metaFor("/destinations/watamu");
 ---
@@ -40,7 +40,7 @@ const meta = metaFor("/destinations/watamu");
           Watamu sits on the Kenya coast. The trip is built so a group can play, eat and stay together without one friend running it from a notes app.
         </p>
         <p>
-          Full Match is 6–7 days of padel, private group, minimum {minGroup}. The from-price is {fromPrice}, {priceNote}. A safari or a boat trip is a padel-side add-on, priced on the quote, not assumed. You book the stay. Quick Set does not run here. Golden Point is quote only, with no price on this page.
+          Full Match is 6–7 days of padel, private group, minimum {minGroup}. The from-price is {watamuFromPrice} for 6 days, {priceNote}. A safari or a boat trip is a padel-side add-on, priced on the quote, not assumed. You book the stay. Quick Set does not run here. Golden Point is quote only, with no price on this page.
         </p>
         <p>
           You book your own flights. We don't sell them, and we don't meet you at a departure gate in Europe.
@@ -137,8 +137,8 @@ const meta = metaFor("/destinations/watamu");
     <div class="two">
       <article class="panel">
         <p class="tag"><i></i>Price</p>
-        <h3 style="margin:12px 0">{fromPrice}</h3>
-        <p class="muted">Full Match, 6–7 days of padel. {fromPrice}, {priceNote}. Golden Point is separate and has no price here.</p>
+        <h3 style="margin:12px 0">{watamuFromPrice}</h3>
+        <p class="muted">Full Match, 6 days of padel. The format is 6–7 days. {priceNote}. Golden Point is separate and has no price here. Quick Set is not offered.</p>
       </article>
       <article class="panel">
         <p class="tag"><i></i>Host</p>

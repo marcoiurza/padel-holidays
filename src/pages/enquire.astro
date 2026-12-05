@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
-import { accommodationChoices, fromPrice } from "../data/offer";
+import { accommodationChoices, costaBlancaFullMatch, costaBlancaQuickSet, watamuFullMatch } from "../data/offer";
 import { addOns, apiBase, metaFor, minGroup, turnstileSiteKey } from "../data/site";
 
 const meta = metaFor("/enquire");
@@ -32,8 +32,8 @@ const meta = metaFor("/enquire");
         <label>Format
           <select name="format" required>
             <option value="">Choose</option>
-            <option value="quick-set">Quick Set · 3–4 days · {fromPrice} · stay not included · not Kenya</option>
-            <option value="full-match">Full Match · 6–7 days · {fromPrice} · stay not included</option>
+            <option value="quick-set">Quick Set · 3–4 days · {costaBlancaQuickSet.fromLabel} for 4 days · Costa Blanca only</option>
+            <option value="full-match">Full Match · 6–7 days · Costa Blanca {costaBlancaFullMatch.fromLabel} · Watamu {watamuFullMatch.fromLabel}</option>
             <option value="golden-point">Golden Point · quote only</option>
           </select>
         </label>
