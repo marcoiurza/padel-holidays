@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { metaFor, pricePlaceholder } from "../../data/site";
+
+const meta = metaFor("/destinations/spain");
+---
+
+<Base title={meta.title} description={meta.description} path="/destinations/spain">
+  <header class="page-hero tone-blue">
+    <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: "Spain" }]} />
+    <p class="tag" style="color:#fff"><i style="background:#d6f04a"></i>Live · town not chosen</p>
+    <h1 style="color:#fff">Spain.<br /><em>Details to come.</em></h1>
+    <p class="lede">
+      Spain is on the list. The town, the club and the place you stay are not chosen yet. This page will not invent a hotel to fill the gap.
+    </p>
+  </header>
+
+  <section>
+    <div class="split">
+      <div class="measure stack">
+        <h2>No fake resort.</h2>
+        <p>
+          A lot of padel sites name forty clubs and a "from" price. We'd rather show an empty town line than a place we have not agreed.
+        </p>
+        <p>
+          When Spain is ready, it will be a Quick Set long weekend or a Full Match week. Same idea as everywhere else: one price per person, one host, flights on you.
+        </p>
+        <p>
+          If your group already has a coast in mind, say so in the form. That is a preference, not a booking.
+        </p>
+      </div>
+      <ul class="rows">
+        <li>Status <span>Live as a destination</span></li>
+        <li>Town <span class="ph">To confirm</span></li>
+        <li>Club <span class="ph">To confirm</span></li>
+        <li>Stay <span class="ph">To confirm</span></li>
+        <li>Formats <span>Quick Set, Full Match</span></li>
+        <li>Flights <span>Not included</span></li>
+        <li>Price <span class="ph">{pricePlaceholder}</span></li>
+      </ul>
+    </div>
+    <p style="margin-top:28px">
+      <a class="btn btn-ink" href="/enquire?destination=spain">Ask about Spain <span class="arr" aria-hidden="true">→</span></a>
+    </p>
+  </section>
+
+  <section class="band-chalk">
+    <div class="sh">
+      <h2>What you can already ask for.</h2>
+      <p>The format exists. The pin on the map does not. Both things can be true.</p>
+    </div>
+    <div class="two">
+      <article class="panel">
+        <h3>Quick Set</h3>
+        <p class="muted" style="margin-top:8px">3–4 nights. Court time, one group dinner, a host. The long weekend.</p>
+        <p style="margin-top:16px"><a href="/trips/quick-set">See Quick Set</a></p>
+      </article>
+      <article class="panel">
+        <h3>Full Match</h3>
+        <p class="muted" style="margin-top:8px">5–7 nights. Coaching, match play, time off, a host. The week.</p>
+        <p style="margin-top:16px"><a href="/trips/full-match">See Full Match</a></p>
+      </article>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { metaFor } from "../../data/site";
+
+const meta = metaFor("/destinations/coming-soon");
+---
+
+<Base title={meta.title} description={meta.description} path="/destinations/coming-soon">
+  <header class="page-hero tone-lime">
+    <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: "More places" }]} />
+    <p class="tag"><i></i>Not a waiting list of countries</p>
+    <h1>More places, when these ones are easy.</h1>
+    <p class="lede">
+      We add a destination after Watamu and Spain are running without anyone heroic in the middle. Until then, the honest page is this one.
+    </p>
+  </header>
+  <section>
+    <div class="split">
+      <div class="measure stack">
+        <h2>Tell us the place. Don't expect it next month.</h2>
+        <p>
+          If your group has a coast, a city or a reason, put it in the form. We read it. We do not turn it into a fake "coming this summer" tile.
+        </p>
+        <p>
+          There is no secret list on this preview. Morocco, islands, a third country: not promised, not dated, not priced.
+        </p>
+      </div>
+      <article class="panel">
+        <p class="tag"><i></i>Already live</p>
+        <ul class="rows">
+          <li><a href="/destinations/watamu">Watamu, Kenya</a> <span>Golden Point week</span></li>
+          <li><a href="/destinations/spain">Spain</a> <span>Town to confirm</span></li>
+        </ul>
+        <p style="margin-top:22px">
+          <a class="btn btn-ink" href="/enquire?destination=other">Tell us where <span class="arr" aria-hidden="true">→</span></a>
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>

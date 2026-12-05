@@ -1,0 +1,131 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { formats, metaFor, photos, pricePlaceholder, tiers, type Format } from "../../data/site";
+
+export function getStaticPaths() {
+  return formats.map((format) => ({
+    params: { slug: format.slug },
+    props: { format }
+  }));
+}
+
+interface Props {
+  format: Format;
+}
+
+const { format } = Astro.props;
+const meta = metaFor(`/trips/${format.slug}`);
+const photo = format.photo ? photos[format.photo] : null;
+---
+
+<Base
+  title={meta.title}
+  description={meta.description}
+  path={`/trips/${format.slug}`}
+  preloadImage={format.tone === "photo" && photo ? photo.src : undefined}
+  preloadSrcset={format.tone === "photo" && photo ? photo.srcset : undefined}
+>
+  <header class:list={["page-hero", `tone-${format.tone}`]}>
+    {
+      photo && format.tone === "photo" && (
+        <img
+          class="page-hero-bg"
+          src={photo.src}
+          srcset={photo.srcset}
+          sizes="100vw"
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          fetchpriority="high"
+          style={`object-position:${photo.position}`}
+        />
+      )
+    }
+    <Crumbs items={[{ href: "/trips", label: "Trips" }, { label: format.name }]} />
+    <p class="tag"><i></i>{format.nights} · working name</p>
+    <h1>{format.name}</h1>
+    <p class="lede">{format.lede}</p>
+    {photo && <p class="pic-credit" style="margin-top:16px">{photo.credit}</p>}
+  </header>
+
+  <section>
+    <div class="split">
+      <div class="stack measure">
+        <p class="tag"><i></i>What's in the working plan</p>
+        <h2>One list. Then a real quote.</h2>
+        <p>{format.fits}</p>
+        <p>Nothing below is a confirmed inclusion until it is in your written price. Treat this page as the shape.</p>
+      </div>
+      <div>
+        <ul class="rows">
+          {format.included.map((item) => <li>In the plan <span>{item}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-chalk" style="padding-top:48px">
+    <div class="two">
+      <article>
+        <h2>Not in it.</h2>
+        <ul class="rows">
+          {format.excluded.map((item) => <li>Out <span>{item}</span></li>)}
+        </ul>
+      </article>
+      <article>
+        <h2>A shape of the days.</h2>
+        <div class="day">
+          {format.shape.map((row) => (
+            <div>
+              <b>{row.t}</b>
+              <span>{row.d}</span>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>Same padel. Three stays.</h2>
+      <p>The price moves with the room and the group size. These numbers are placeholders.</p>
+    </div>
+    <div class="tiers">
+      {
+        tiers.map((tier) => (
+          <article class="tier">
+            <div>
+              <p class="tag"><i></i>{tier.name}</p>
+              <h3 style="font-size:34px;margin-top:12px">{tier.name}</h3>
+              <p class="muted" style="margin-top:8px">{tier.line}</p>
+            </div>
+            <p><span class="ph">{pricePlaceholder}</span></p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="note sand-note">Flights not included. Working name, not cleared. <a href="/enquire?format={format.slug}">Ask for {format.name}</a>.</p>
+  </section>
+
+  {
+    photo && format.tone !== "photo" && (
+      <section style="padding-top:0">
+        <figure class="wide-photo">
+          <img
+            src={photo.src}
+            srcset={photo.srcset}
+            sizes="100vw"
+            width={photo.width}
+            height={photo.height}
+            alt={photo.alt}
+            loading="lazy"
+            style={`object-position:${photo.position}`}
+          />
+          <figcaption class="sand-note" style="margin-top:8px">{photo.credit}. Not our trip.</figcaption>
+        </figure>
+      </section>
+    )
+  }
+</Base>

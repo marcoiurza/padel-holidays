@@ -1,0 +1,92 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { metaFor } from "../data/site";
+
+const meta = metaFor("/about");
+---
+
+<Base title={meta.title} description={meta.description} path="/about">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "About" }]} />
+    <p class="tag"><i></i>The company, not a founder story</p>
+    <h1>So one person never has to run it.</h1>
+    <p class="lede">
+      Padel trips for groups of friends, families and teams. Great place to stay. Great padel. Nobody left to sort anything out.
+    </p>
+  </header>
+
+  <section style="padding-top:0">
+    <div class="tiers">
+      <article class="tier">
+        <h2>Sorted</h2>
+        <p class="muted">We take the admin. Courts, rooms, dinners, the list of who owes what. You bring the people.</p>
+      </article>
+      <article class="tier">
+        <h2>Everyone in</h2>
+        <p class="muted">Beginners and non-players are guests. A trip that only works for the best four in the group is a bad trip.</p>
+      </article>
+      <article class="tier">
+        <h2>Straight</h2>
+        <p class="muted">Plain words. Real photos once we have them. Real prices in the quote. This preview still has placeholders, and it says so.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-ink">
+    <div class="sh">
+      <h2>How a trip gets run.</h2>
+      <p>The point is that it does not depend on one person answering WhatsApp from the airport.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier" style="background:#16263d">
+        <h3>An assistant</h3>
+        <p>Takes enquiries, including at odd hours. Says it is an assistant. Does not invent prices or availability.</p>
+      </article>
+      <article class="tier" style="background:#16263d">
+        <h3>A person</h3>
+        <p>Checks every price before it reaches you. Handles refunds, complaints, and anything medical or legal.</p>
+      </article>
+      <article class="tier" style="background:#16263d">
+        <h3>A host</h3>
+        <p>Is there all week. Named. Photographed, with consent. Not a call centre, and not the owner of the company.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>Hosts. Names to come.</h2>
+      <p>Every trip page will show a person. These cards are the gap, on purpose.</p>
+    </div>
+    <div class="hosts">
+      <article class="host">
+        <div class="avatar" role="img" aria-label="Host photo placeholder" style="margin-bottom:16px">Photo</div>
+        <h3><span class="ph">[Host name]</span></h3>
+        <p class="muted" style="margin-top:8px">Watamu weeks. Photo and bio when we have a yes in writing.</p>
+      </article>
+      <article class="host">
+        <div class="avatar" role="img" aria-label="Host photo placeholder" style="margin-bottom:16px">Photo</div>
+        <h3><span class="ph">[Host name]</span></h3>
+        <p class="muted" style="margin-top:8px">Spain, once the town is chosen. Same rule.</p>
+      </article>
+      <article class="host">
+        <div class="avatar" role="img" aria-label="Coach photo placeholder" style="margin-bottom:16px">Photo</div>
+        <h3><span class="ph">[Coach name]</span></h3>
+        <p class="muted" style="margin-top:8px">On court. Titles and history published only when we can show them.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-chalk">
+    <div class="measure stack">
+      <h2>The company line, still blank.</h2>
+      <p>
+        The legal entity that owns the brand is <span class="ph">[to confirm]</span>. The postal address is <span class="ph">[to confirm]</span>. The email will be on padel-holidays.com, and the mailbox is not switched on for this preview.
+      </p>
+      <p>
+        Until those are filled in, nothing on this site is an offer you can accept, and nothing here asks you to pay.
+      </p>
+    </div>
+  </section>
+</Base>

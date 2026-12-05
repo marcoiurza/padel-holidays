@@ -1,0 +1,266 @@
+---
+import Base from "../layouts/Base.astro";
+import { formats, metaFor, photos, pricePlaceholder } from "../data/site";
+
+const meta = metaFor("/");
+const cards = [
+  { ...formats[0], photo: photos.court },
+  { ...formats[1], photo: photos.dinner },
+  { ...formats[2], photo: photos.sunset }
+];
+---
+
+<Base
+  title={meta.title}
+  description={meta.description}
+  path="/"
+  ticker={false}
+  preloadImage={photos.group.src}
+  preloadSrcset={photos.group.srcset}
+>
+  <header class="hero">
+    <img
+      class="hero-bg"
+      src={photos.group.src}
+      srcset={photos.group.srcset}
+      sizes="100vw"
+      width={photos.group.width}
+      height={photos.group.height}
+      alt={photos.group.alt}
+      fetchpriority="high"
+      decoding="async"
+      style={`object-position:${photos.group.position}`}
+    />
+    <p class="hero-meta">
+      <b>2</b>
+      destinations live<br />more coming soon
+      <span class="hero-credit">{photos.group.credit}</span>
+    </p>
+    <div class="hero-inner">
+      <p class="tag"><i></i>Padel Holidays · padel-holidays.com</p>
+      <h1>The group trip,<br /><em>sorted.</em></h1>
+      <div class="hero-row">
+        <p class="lede">Great place to stay. Great padel. Nobody left to sort anything out.</p>
+        <div class="ctas">
+          <a class="btn btn-lime" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/trips">See the trips</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marq">
+    <p class="sr">Watamu, Kenya. Spain. One price. One host. Beginners welcome. More places soon.</p>
+    <div class="marq-track" aria-hidden="true">
+      {
+        Array.from({ length: 2 }).map(() =>
+          ["Watamu, Kenya", "Spain", "One price", "One host", "Beginners welcome", "More places soon"].map(
+            (item) => (
+              <>
+                <span>{item}</span>
+                <span class="dot"></span>
+              </>
+            )
+          )
+        )
+      }
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="sh">
+      <h2>Three steps.<br />Zero admin.</h2>
+      <p>You're probably the one who always ends up organising. This time you just forward a link.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="num">01</div>
+        <h3>Tell us about the group</h3>
+        <p>Who's coming, roughly when, and how good everyone is. Two minutes. No account.</p>
+      </article>
+      <article class="step">
+        <div class="num">02</div>
+        <h3>Get one price</h3>
+        <p>One plan and one price per person, in writing. Share it with the group in a single link.</p>
+      </article>
+      <article class="step">
+        <div class="num">03</div>
+        <h3>Turn up and play</h3>
+        <p>Your host meets you. Courts, coaching, dinners and the rooming list: done.</p>
+      </article>
+    </div>
+    <p class="note sand-note" style="margin-top:22px">
+      <a href="/how-it-works">How it works, in full</a>. An assistant can take the enquiry. A person checks every price before you see a number.
+    </p>
+  </section>
+
+  <section class="band-ink" id="formats">
+    <div class="sh">
+      <h2>Pick a format.</h2>
+      <p>Three ways to go. We recommend one for your group, so nobody has to compare forty tabs.</p>
+    </div>
+    <div class="cards">
+      {
+        cards.map((format) => (
+          <article class="card">
+            <img
+              src={format.photo.src}
+              srcset={format.photo.srcset}
+              sizes="(min-width: 980px) 33vw, 100vw"
+              width={format.photo.width}
+              height={format.photo.height}
+              alt={format.photo.alt}
+              loading="lazy"
+              style={`object-position:${format.photo.position}`}
+            />
+            <div class="shade" aria-hidden="true"></div>
+            <span class="pill">{format.name}</span>
+            <span class="len">{format.nights}</span>
+            <h3><a href={`/trips/${format.slug}`}>{format.name}</a></h3>
+            <p class="blurb">{format.card}</p>
+            <div class="card-foot">
+              <span class="ph">{pricePlaceholder}</span>
+              <span aria-hidden="true">→</span>
+            </div>
+            <p class="pic-credit">{format.photo.credit}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="note">
+      Working names, not yet cleared. Prices are placeholders: indicative only, confirmed in writing per group. Flights not included.
+    </p>
+  </section>
+
+  <section id="dest">
+    <div class="sh">
+      <h2>Few places.<br />Chosen properly.</h2>
+      <p>We don't list four hundred resorts. We pick a handful, put a host on every trip, and get them right.</p>
+    </div>
+    <div class="dest">
+      <article class="dcard">
+        <img
+          src={photos.watamu.src}
+          srcset={photos.watamu.srcset}
+          sizes="(min-width: 980px) 58vw, 100vw"
+          width={photos.watamu.width}
+          height={photos.watamu.height}
+          alt={photos.watamu.alt}
+          loading="lazy"
+          style={`object-position:${photos.watamu.position}`}
+        />
+        <div class="shade" aria-hidden="true"></div>
+        <span class="live"><i></i>Live</span>
+        <h3>
+          <a href="/destinations/watamu">Watamu</a>
+          <small>Kenya. Indian Ocean, the group together, padel in the day. A safari day is in the working plan, not confirmed here.</small>
+        </h3>
+        <p class="pic-credit">{photos.watamu.credit}</p>
+      </article>
+      <div class="dside">
+        <article class="dcard compact spain-card">
+          <span class="live"><i></i>Live</span>
+          <h3>
+            <a href="/destinations/spain">Spain</a>
+            <small><span class="ph">Town, club and stay to confirm</span></small>
+          </h3>
+        </article>
+        <article class="soon">
+          <p class="tag"><i></i>Next up</p>
+          <div>
+            <h3><a class="stretch" href="/destinations/coming-soon">More places coming soon.</a></h3>
+            <p>Tell us where your group wants to go.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-chalk">
+    <div class="sh">
+      <h2>One host.<br />One price.</h2>
+      <p>The two things that make a group trip easy to say yes to. Everything else follows.</p>
+    </div>
+    <div class="pgrid">
+      <article class="pc host">
+        <div class="avatar" role="img" aria-label="Host photo placeholder">Host<br />photo</div>
+        <div>
+          <h3><span class="ph">[Host name]</span>, with you all week.</h3>
+          <p style="margin-top:12px">A named host on every trip. Airport to the last dinner. Photo when we have consent.</p>
+        </div>
+      </article>
+      <article class="pc price">
+        <p class="tag"><i></i>One price</p>
+        <div>
+          <h3>Everything in one number per person.</h3>
+          <p style="margin-top:12px">Stay, courts, coaching, the dinners we list. Flights separate. No surprises in the small print we haven't written yet.</p>
+        </div>
+      </article>
+      <article class="pc rev">
+        <p class="tag">Review placeholder</p>
+        <blockquote>[A real guest review goes here. This is not a quote.]</blockquote>
+        <p>[Guest name, trip, date]</p>
+      </article>
+      <article class="pc rev">
+        <p class="tag">Review placeholder</p>
+        <blockquote>[A real guest review goes here. This is not a quote.]</blockquote>
+        <p>[Guest name, trip, date]</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div>
+        <p class="tag"><i></i>Groups and celebrations</p>
+        <h2>Birthdays. Stags. Hens. Offsites.</h2>
+        <p class="lede" style="margin:22px 0">Two of your lot have never played? Good. They will by Wednesday.</p>
+        <ul class="rows">
+          <li>Private group trips <span>from <b class="ph">[X]</b> guests</span></li>
+          <li>Beginners and non-players <span>first-class guests</span></li>
+          <li>Rooming list, deposits, dietary bits <span>we do it</span></li>
+          <li>A share card for the group chat <span>one link</span></li>
+        </ul>
+        <p style="margin-top:22px"><a class="btn btn-ink" href="/groups">Groups and celebrations <span class="arr" aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="pair">
+        <figure>
+          <img
+            src={photos.dinner.src}
+            srcset={photos.dinner.srcset}
+            sizes="(min-width: 980px) 22vw, 100vw"
+            width={photos.dinner.width}
+            height={photos.dinner.height}
+            alt={photos.dinner.alt}
+            loading="lazy"
+            style="height:420px"
+          />
+          <figcaption>{photos.dinner.credit}</figcaption>
+        </figure>
+        <figure>
+          <img
+            src={photos.court.src}
+            srcset={photos.court.srcset}
+            sizes="(min-width: 980px) 22vw, 100vw"
+            width={photos.court.width}
+            height={photos.court.height}
+            alt={photos.court.alt}
+            loading="lazy"
+            style={`height:340px;object-position:${photos.court.position}`}
+          />
+          <figcaption>{photos.court.credit}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="ball" aria-hidden="true"></div>
+    <p class="tag"><i></i>Get a group quote</p>
+    <h2>Bring the group.<br />We'll sort the rest.</h2>
+    <div class="hero-row">
+      <p>Tell us who, when and roughly where. One price per person comes back in writing within <b class="ph">[2]</b> working days. That timing is a working assumption, still to confirm.</p>
+      <a class="btn btn-ink" href="/enquire">Start your quote <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>

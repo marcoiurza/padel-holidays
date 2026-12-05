@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { metaFor, pricePlaceholder } from "../data/site";
+
+const meta = metaFor("/teams");
+---
+
+<Base title={meta.title} description={meta.description} path="/teams">
+  <header class="page-hero tone-ink">
+    <Crumbs items={[{ label: "Teams" }]} />
+    <p class="tag"><i></i>Offsites</p>
+    <h1>The offsite fails when you become the travel agent.</h1>
+    <p class="lede">
+      Mixed abilities, one price, one host, one decision to take upstairs. Not a tournament. Not a motivational speaker with a racket.
+    </p>
+  </header>
+
+  <section>
+    <div class="split">
+      <div class="measure stack">
+        <h2>What the organiser actually needs.</h2>
+        <p>Someone in the company has to justify the trip. Give them a page they can forward: place, dates, price per person, what's in, what happens if the headcount drops.</p>
+        <p>We invoice a company when the quote says so. Payment is not switched on in this preview. There is no card form hiding anywhere.</p>
+        <p>Beginners and people who won't play are expected. The week has to work for them or it doesn't work.</p>
+      </div>
+      <article class="share">
+        <p class="tag"><i></i>Forward upstairs · placeholder</p>
+        <h3>One page. No chase.</h3>
+        <ul class="rows">
+          <li>Format <span>Full Match or Quick Set</span></li>
+          <li>Place <span class="ph">[Spain or Watamu]</span></li>
+          <li>Price <span class="ph">{pricePlaceholder}</span></li>
+          <li>Who it's for <span>Mixed. Non-players included.</span></li>
+          <li>Invoice <span class="ph">[company name]</span></li>
+          <li>If people drop out <span class="ph">[rule, in the quote]</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-chalk">
+    <div class="sh">
+      <h2>Not a menu of activities.</h2>
+      <p>You don't pick from forty add-ons. We recommend a format. You say if the group is 8 or 18.</p>
+    </div>
+    <div class="three tiers">
+      <article class="tier">
+        <h3>Quick Set</h3>
+        <p class="muted">A long weekend when nobody can vanish for a week. Spain, once the town exists.</p>
+      </article>
+      <article class="tier">
+        <h3>Full Match</h3>
+        <p class="muted">The proper offsite. Mornings on court, afternoons free enough to talk.</p>
+      </article>
+      <article class="tier">
+        <h3>Golden Point</h3>
+        <p class="muted">Watamu, when the trip is the reward and not a Thursday in a hotel basement.</p>
+      </article>
+    </div>
+    <p style="margin-top:28px">
+      <a class="btn btn-ink" href="/enquire?occasion=team">Get a team quote <span class="arr" aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</Base>

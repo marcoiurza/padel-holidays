@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { metaFor } from "../data/site";
+
+const meta = metaFor("/how-it-works");
+---
+
+<Base title={meta.title} description={meta.description} path="/how-it-works">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "How it works" }]} />
+    <p class="tag"><i></i>Three steps. Zero admin.</p>
+    <h1>You forward a link. We do the list.</h1>
+    <p class="lede">
+      You're probably the one who always ends up organising. You're probably wondering if everyone will actually pay. And whether the beginners will hate it.
+    </p>
+  </header>
+
+  <section style="padding-top:0">
+    <div class="steps">
+      <article class="step">
+        <div class="num">01</div>
+        <h2>Tell us about the group</h2>
+        <p>Who's coming, roughly when, where you'd like to go, and what the occasion is. Two of them have never played? Say so. No account, no brochure request.</p>
+      </article>
+      <article class="step">
+        <div class="num">02</div>
+        <h2>Get one price</h2>
+        <p>One plan. One number per person. What's in, what's out, flights not included. You send that to the group chat instead of twelve messages.</p>
+      </article>
+      <article class="step">
+        <div class="num">03</div>
+        <h2>Turn up and play</h2>
+        <p>A named host meets you. Courts, rooms, dinners, the level groups. You bring a racket if you have one. We can sort one if you don't. Say so in the form.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-ink" style="padding-top:72px">
+    <div class="sh">
+      <h2>Play at 7.<br />Breakfast at 10.</h2>
+      <p>Nobody has to decide anything. A shape of a day, not a promise. The real timings are in your quote.</p>
+    </div>
+    <div class="two">
+      <article class="panel">
+        <h3>You</h3>
+        <ul class="rows">
+          <li>Bring the people <span>and a rough date</span></li>
+          <li>Forward one link <span>to the group</span></li>
+          <li>Book your own flights <span>we don't sell them</span></li>
+          <li>Turn up <span>that's the job</span></li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>Us</h3>
+        <ul class="rows">
+          <li>The place to stay <span>one recommendation</span></li>
+          <li>Courts and coaching <span>booked</span></li>
+          <li>Rooming, dinners, diets <span>the boring bits</span></li>
+          <li>A host on the ground <span>name to come</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div class="measure stack">
+        <p class="tag"><i></i>After you enquire</p>
+        <h2>A person checks the price.</h2>
+        <p>
+          An assistant can reply first, including late. It will say it is an assistant. It does not invent a price, a free room, or a review. Refunds, complaints, and anything medical or legal go to a person.
+        </p>
+        <p>
+          Working assumption, still for the owner to confirm: a written price within <span class="ph">[2]</span> working days, and the dates held for <span class="ph">[14]</span> days while you ask the group. If that hold is not in the reply, it is not a hold.
+        </p>
+      </div>
+      <div class="day">
+        <div><b>Enquiry</b><span>We read the group. If we need one fact, we ask for that, not a new form.</span></div>
+        <div><b>Quote</b><span>One price per person, what's in it, what happens if the group gets smaller.</span></div>
+        <div><b>Yes</b><span>A deposit only once the conditions are real. This preview takes no payment.</span></div>
+        <div><b>Before you fly</b><span>Levels, diets, arrival times. Kenya entry rules get checked, not guessed.</span></div>
+        <div><b>On the trip</b><span>The host runs the week. You are not the concierge.</span></div>
+        <div><b>After</b><span>A thank you, and one question: who's organising next year?</span></div>
+      </div>
+    </div>
+    <p style="margin-top:28px"><a class="btn btn-lime" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a></p>
+  </section>
+</Base>

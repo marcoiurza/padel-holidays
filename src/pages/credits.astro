@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { metaFor } from "../data/site";
+
+const meta = metaFor("/credits");
+---
+
+<Base title={meta.title} description={meta.description} path="/credits">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Credits" }]} />
+    <p class="tag"><i></i>Stand-ins only</p>
+    <h1>Photo credits.</h1>
+    <p class="lede">
+      These pictures are for the preview. They are not our hotels, our courts or our guests. Launch uses our own photography, with consent. No AI images.
+    </p>
+  </header>
+  <section style="padding-top:0">
+    <div class="table-wrap">
+      <table>
+        <caption class="sr">Stand-in photographs, licences, and whether this preview uses them</caption>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Creator, licence, source</th>
+            <th>On this preview</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>watamu.jpg</td>
+            <td>Alsandro · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=11001890">Wikimedia Commons</a></td>
+            <td>Yes. Watamu pages. Stand-in of the beach, not our hotel.</td>
+          </tr>
+          <tr>
+            <td>panoramic.jpg</td>
+            <td>OCHAPPS · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=178004984">Wikimedia Commons</a></td>
+            <td>Yes. Court. Not our club.</td>
+          </tr>
+          <tr>
+            <td>toast.jpg</td>
+            <td>PattayaPatrol · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=200217992">Wikimedia Commons</a></td>
+            <td>Yes. Dinner. Not our guests.</td>
+          </tr>
+          <tr>
+            <td>6ZYX4YY4IR.jpg</td>
+            <td>StockSnap contributors · CC0 1.0 · <a href="https://stocksnap.io">StockSnap</a></td>
+            <td>Yes. Home hero and groups. Not our group.</td>
+          </tr>
+          <tr>
+            <td>HWWGZ3RNXT.jpg</td>
+            <td>StockSnap contributors · CC0 1.0 · <a href="https://stocksnap.io">StockSnap</a></td>
+            <td>Yes. Golden Point. A tropical sunset, not a photo of Watamu.</td>
+          </tr>
+          <tr>
+            <td>GGQVLCTSWI.jpg</td>
+            <td>StockSnap contributors · CC0 1.0 · <a href="https://stocksnap.io">StockSnap</a></td>
+            <td>No. Third-party marks on the racket and clothing. The guidelines treat posed kit shots as a don't.</td>
+          </tr>
+          <tr>
+            <td>rackets.jpg</td>
+            <td>Anton Gustafsson · CC BY 2.0 · <a href="https://commons.wikimedia.org/w/index.php?curid=118320115">Wikimedia Commons</a></td>
+            <td>No. Third-party racket brands. Kept out of the pages on purpose.</td>
+          </tr>
+          <tr>
+            <td>Other files in the kit (friends, marbella, arena, and several unnamed jpgs)</td>
+            <td>No credit line in CREDITS.md</td>
+            <td>No. Not published.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="measure stack" style="margin-top:28px">
+      <p>
+        CC BY and CC BY-SA photos stay attributed while they are on the site: creator, licence, and a link to the source. Adaptations here are resized, compressed WebP files.
+      </p>
+      <p>
+        Fonts: Bricolage Grotesque (Mathieu Triay and contributors) and Inter (Rasmus Andersson), both SIL Open Font License 1.1. Licence texts are in <code>/fonts</code>. The logo wordmark is outlines, not live type.
+      </p>
+      <p>Logo: the hyphen is a net, with a lime ball. Do not retype it, recolour it, or swap the net for an emoji.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,208 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { formEndpoint, isPreview, metaFor } from "../data/site";
+
+const meta = metaFor("/enquire");
+---
+
+<Base title={meta.title} description={meta.description} path="/enquire" sticky={false}>
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Enquire" }]} />
+    <p class="tag"><i></i>One form. No account.</p>
+    <h1>Tell us about the group.</h1>
+    <p class="lede">
+      Who, roughly when, and where. A person checks the price. This page does not take payment.
+    </p>
+  </header>
+
+  <section style="padding-top:0">
+    <div class="form-grid">
+      <div class="stack measure">
+        <h2>What happens next.</h2>
+        <p>Working assumption, still to confirm: a written price within <span class="ph">[2]</span> working days. A hold on dates only if the reply says so.</p>
+        <p>An assistant may write first and will say so. It will not invent a price. Refunds, complaints, and anything medical or legal go to a person.</p>
+        <p>
+          {
+            formEndpoint
+              ? "This build can post the form to the endpoint set at build time."
+              : "This preview is not connected to an inbox. Submitting shows the success state and sends nothing."
+          }
+        </p>
+        <p><a href="/legal/privacy">Draft privacy notice</a></p>
+      </div>
+
+      <div>
+        <form
+          id="quote-form"
+          method="post"
+          action={formEndpoint || "#"}
+          data-endpoint={formEndpoint}
+          data-preview={isPreview ? "true" : "false"}
+          novalidate
+        >
+          <div class="fields">
+            <div class="duo">
+              <label>
+                Name
+                <input name="name" type="text" autocomplete="name" required />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" autocomplete="email" required />
+              </label>
+            </div>
+            <div class="duo">
+              <label>
+                Group size
+                <input name="groupSize" type="number" inputmode="numeric" min="1" max="99" required placeholder="e.g. 10" />
+              </label>
+              <label>
+                Dates
+                <input name="dates" type="text" required placeholder="May, or 12–16 June. Rough is fine." />
+              </label>
+            </div>
+            <div class="duo">
+              <label>
+                Destination
+                <select name="destination" required>
+                  <option value="">Choose</option>
+                  <option value="watamu">Watamu, Kenya</option>
+                  <option value="spain">Spain</option>
+                  <option value="unsure">Not sure. Recommend one.</option>
+                  <option value="other">Somewhere else</option>
+                </select>
+              </label>
+              <label>
+                Occasion
+                <select name="occasion" required>
+                  <option value="">Choose</option>
+                  <option value="friends">Friends getting away</option>
+                  <option value="celebration">Birthday or celebration</option>
+                  <option value="stag-hen">Stag, hen or similar</option>
+                  <option value="family">Family</option>
+                  <option value="team">Team or company</option>
+                  <option value="other">Something else</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Format, if you know
+              <select name="format">
+                <option value="">Recommend one</option>
+                <option value="quick-set">Quick Set · 3–4 nights</option>
+                <option value="full-match">Full Match · 5–7 nights</option>
+                <option value="golden-point">Golden Point · Watamu week</option>
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea name="message" required placeholder="Who's coming, who has never played, what would make it a success."></textarea>
+            </label>
+            <div class="hp" aria-hidden="true">
+              <label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <input type="hidden" name="page" value="/enquire" />
+            <button class="btn btn-lime" type="submit">Get a group quote <span class="arr" aria-hidden="true">→</span></button>
+            <p id="form-error" role="alert" hidden>Check the fields marked and try again. Nothing was sent.</p>
+          </div>
+        </form>
+
+        <div class="success" id="quote-success" tabindex="-1" hidden>
+          <p class="tag"><i></i><span id="success-kicker">Preview</span></p>
+          <h2 id="success-title">Nothing was sent.</h2>
+          <p id="success-body">
+            This build has no inbox behind it. When it does, a person checks the price, then you get one number per person in writing.
+          </p>
+          <p style="margin-top:18px"><a class="btn btn-ink" href="/">Back home</a></p>
+        </div>
+        <noscript>
+          <p class="note sand-note" style="margin-top:12px">This preview form needs JavaScript to show the success state. Nothing is sent either way until an endpoint is connected.</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector("#quote-form");
+  const success = document.querySelector("#quote-success");
+  const error = document.querySelector("#form-error");
+  if (form instanceof HTMLFormElement && success instanceof HTMLElement) {
+    const params = new URLSearchParams(location.search);
+    const dest = params.get("destination");
+    const occasion = params.get("occasion");
+    const format = params.get("format");
+    const destField = form.querySelector("[name=destination]");
+    const occasionField = form.querySelector("[name=occasion]");
+    const formatField = form.querySelector("[name=format]");
+    if (dest && destField instanceof HTMLSelectElement && [...destField.options].some((o) => o.value === dest)) {
+      destField.value = dest;
+    }
+    if (occasion && occasionField instanceof HTMLSelectElement) {
+      const map: Record<string, string> = { celebration: "celebration", team: "team", offsite: "team" };
+      const value = map[occasion] ?? occasion;
+      if ([...occasionField.options].some((o) => o.value === value)) occasionField.value = value;
+    }
+    if (format && formatField instanceof HTMLSelectElement && [...formatField.options].some((o) => o.value === format)) {
+      formatField.value = format;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (error instanceof HTMLElement) error.hidden = true;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        if (error instanceof HTMLElement) error.hidden = false;
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (typeof data.company === "string" && data.company.trim() !== "") {
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+        return;
+      }
+      const endpoint = form.dataset.endpoint ?? "";
+      const submit = form.querySelector("[type=submit]");
+      if (submit instanceof HTMLButtonElement) submit.disabled = true;
+      let sent = false;
+      if (endpoint) {
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { Accept: "application/json", "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+          sent = response.ok;
+          if (!response.ok && error instanceof HTMLElement) {
+            error.hidden = false;
+            error.textContent = "That didn't send. Nothing was charged, because this site doesn't take payment. Try again in a minute.";
+            if (submit instanceof HTMLButtonElement) submit.disabled = false;
+            return;
+          }
+        } catch {
+          if (error instanceof HTMLElement) {
+            error.hidden = false;
+            error.textContent = "That didn't send. Nothing was charged. Try again in a minute.";
+          }
+          if (submit instanceof HTMLButtonElement) submit.disabled = false;
+          return;
+        }
+      }
+      const title = document.querySelector("#success-title");
+      const body = document.querySelector("#success-body");
+      const kicker = document.querySelector("#success-kicker");
+      const name = typeof data.name === "string" ? data.name.trim().split(" ")[0] : "";
+      if (sent && title && body && kicker) {
+        kicker.textContent = "Quote";
+        title.textContent = name ? `Got it, ${name}.` : "Got it.";
+        body.textContent =
+          "A person checks the price, then you get one number per person in writing. If a hold on the dates is part of it, the reply will say so. Nothing has been charged.";
+      }
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    });
+  }
+</script>

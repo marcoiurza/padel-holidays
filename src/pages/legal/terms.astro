@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { metaFor } from "../../data/site";
+const meta = metaFor("/legal/terms");
+---
+
+<Base title={meta.title} description={meta.description} path="/legal/terms">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Terms" }]} />
+    <p class="tag"><i></i>Legal</p>
+    <h1>Terms of use.</h1>
+  </header>
+  <section class="prose" style="padding-top:0">
+    <div class="draft-flag measure">
+      <strong>DRAFT. Not in force. A lawyer has not signed this. Do not rely on it.</strong>
+      <p>Last touched 5 December 2026. Owning company, address and email are still blank. This is not legal advice.</p>
+    </div>
+    <div class="measure stack">
+      <h2>1. What this website is</h2>
+      <p>This is a preview of padel-holidays.com. It describes group padel trips. It is not a shop, and sending the enquiry form does not book a trip or form a contract.</p>
+      <h2>2. No offer</h2>
+      <p>Prices shown as “From EUR X,XXX pp” are placeholders. A quote, once a real one exists, is an invitation to talk until both sides have a written agreement. Nothing on these pages is an offer you can accept by clicking.</p>
+      <h2>3. No payment</h2>
+      <p>The site does not take cards, deposits or balances. Do not send money to anyone because of a page here.</p>
+      <h2>4. Information may be unfinished</h2>
+      <p>Spain has no town yet. Hosts have no names yet. Kenya entry rules are marked verify and must be re-read before they are sent to a guest. Photos are credited stand-ins.</p>
+      <h2>5. Your enquiry</h2>
+      <p>On this preview the form does not send or store what you type, unless a build has been given a form endpoint. If it has, we use those details to reply about a trip. See the draft privacy notice.</p>
+      <h2>6. Liability</h2>
+      <p>To be written by a lawyer, for the company that will own the site. Until then, do not treat this draft as allocating risk between anyone.</p>
+      <h2>7. Law</h2>
+      <p>The governing law is <span class="ph">[to confirm]</span>. The company number is <span class="ph">[to confirm]</span>.</p>
+    </div>
+  </section>
+</Base>

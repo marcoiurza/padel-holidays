@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { metaFor } from "../../data/site";
+const meta = metaFor("/legal/booking-conditions");
+---
+
+<Base title={meta.title} description={meta.description} path="/legal/booking-conditions">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Booking conditions" }]} />
+    <p class="tag"><i></i>Legal</p>
+    <h1>Booking conditions.</h1>
+  </header>
+  <section class="prose" style="padding-top:0">
+    <div class="draft-flag measure">
+      <strong>DRAFT. Not in force. Do not take a booking against this page.</strong>
+      <p>A travel lawyer needs to write the real conditions for the company that will sell the trips. Last touched 5 December 2026. This is not legal advice.</p>
+    </div>
+    <div class="measure stack">
+      <h2>What a finished version has to decide</h2>
+      <ul class="legal-list">
+        <li>Who the contract is with: <span class="ph">[company to confirm]</span>.</li>
+        <li>Whether that company is the organiser, or an agent for a partner who is. Not decided.</li>
+        <li>Deposit: <span class="ph">[percentage to set]</span>. Not collected here.</li>
+        <li>Balance: <span class="ph">[when it is due]</span>.</li>
+        <li>Minimum numbers, and the date guests are told if a departure does not run: <span class="ph">[to set]</span>.</li>
+        <li>What is refunded, and what is not. A blanket “non-refundable” line is not acceptable as a draft we would ship.</li>
+        <li>Changes by us, changes by you, and what happens if a supplier fails.</li>
+        <li>Flights stay outside the contract. Guests book their own.</li>
+        <li>Insurance the guest must hold. Kenya entry rules only after they are verified.</li>
+        <li>Complaints: where they go, and how fast.</li>
+      </ul>
+      <h2>Financial protection</h2>
+      <p>
+        These conditions do not offer financial protection. They do not mention a bond, a trust account, or a scheme you can claim on. No such cover is in place. Do not add a sentence that implies it. When cover exists, a lawyer writes the sentence, and only then does it appear.
+      </p>
+      <h2>Prices</h2>
+      <p>Website figures in a dashed box are placeholders. The only price that counts is one written for that group, with inclusions and exclusions listed. Until that quote exists, there is nothing to pay.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import Photo from "../components/Photo.astro";
+import { metaFor, pricePlaceholder } from "../data/site";
+
+const meta = metaFor("/groups");
+---
+
+<Base title={meta.title} description={meta.description} path="/groups">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Groups" }]} />
+    <p class="tag"><i></i>Friends, birthdays, the lot</p>
+    <h1>Birthdays. Stags. Hens. The group chat.</h1>
+    <p class="lede">Two of your lot have never played? Good. They will by Wednesday. Non-players are guests, not a problem to park.</p>
+  </header>
+
+  <section style="padding-top:0">
+    <div class="split">
+      <div>
+        <h2>The three worries.</h2>
+        <div class="day" style="margin-top:18px">
+          <div>
+            <b>You'll organise it</b>
+            <span>You won't. You send one link. We come back with one price and one plan.</span>
+          </div>
+          <div>
+            <b>They won't pay</b>
+            <span>The quote says what happens if the group shrinks, and by which date we'd tell you. That rule is not set yet. It will be written before anyone pays. This preview takes no money.</span>
+          </div>
+          <div>
+            <b>Beginners will hate it</b>
+            <span>The week is built for mixed ability. Social play, not a squad trial. People who don't play still get a bed, a dinner and a host.</span>
+          </div>
+        </div>
+      </div>
+      <article class="share">
+        <p class="tag"><i></i>Share card · shape only</p>
+        <h3>One link for the group chat.</h3>
+        <ul class="rows">
+          <li>Place <span class="ph">[Watamu or Spain]</span></li>
+          <li>Dates <span class="ph">[dates]</span></li>
+          <li>Price <span class="ph">{pricePlaceholder}</span></li>
+          <li>In <span>Stay, courts, host. Flights no.</span></li>
+          <li>If numbers fall short <span class="ph">[the date we'd tell you]</span></li>
+        </ul>
+        <p style="margin-top:14px;color:#d5deea">The real card is generated with the quote. This is the shape, with the blanks still blank.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-chalk">
+    <div class="sh">
+      <h2>Same formats. Your reason.</h2>
+      <p>A birthday does not get a different sport. It gets the group, the table, and someone else on the rooming list.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier">
+        <h3>Friends</h3>
+        <p class="muted">The annual trip that usually dies in the chat. Quick Set if you have a weekend. Full Match if you have a week.</p>
+      </article>
+      <article class="tier">
+        <h3>Birthday</h3>
+        <p class="muted">Golden Point in Watamu when it's the big one. A weekend in Spain when it isn't. Cake is your problem. The courts aren't.</p>
+      </article>
+      <article class="tier">
+        <h3>Stag or hen</h3>
+        <p class="muted">Padel, a long lunch, a host who is not the best man. Say what you actually want in the form. We won't pretend it's a silent retreat.</p>
+      </article>
+    </div>
+    <p class="note sand-note">
+      Private groups, from <span class="ph">[X]</span> guests. The minimum is a placeholder. A real celebration write-up goes here only with the organiser's consent. There isn't one on this page.
+    </p>
+  </section>
+
+  <section>
+    <div class="pair">
+      <Photo name="group" sizes="(min-width: 980px) 48vw, 100vw" />
+      <Photo name="dinner" sizes="(min-width: 980px) 40vw, 100vw" />
+    </div>
+    <p style="margin-top:28px">
+      <a class="btn btn-lime" href="/enquire?occasion=celebration">Plan a celebration <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="/teams" style="margin-left:10px">It's a team, not a party</a>
+    </p>
+  </section>
+</Base>

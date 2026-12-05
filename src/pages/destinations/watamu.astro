@@ -1,0 +1,100 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { metaFor, photos, pricePlaceholder } from "../../data/site";
+
+const meta = metaFor("/destinations/watamu");
+---
+
+<Base title={meta.title} description={meta.description} path="/destinations/watamu" preloadImage={photos.watamu.src} preloadSrcset={photos.watamu.srcset}>
+  <header class="page-hero tone-photo">
+    <img
+      class="page-hero-bg"
+      src={photos.watamu.src}
+      srcset={photos.watamu.srcset}
+      sizes="100vw"
+      width={photos.watamu.width}
+      height={photos.watamu.height}
+      alt={photos.watamu.alt}
+      fetchpriority="high"
+      style={`object-position:${photos.watamu.position}`}
+    />
+    <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: "Watamu" }]} />
+    <p class="tag"><i></i>Live · Kenya</p>
+    <h1>Watamu.</h1>
+    <p class="lede">
+      Indian Ocean, padel in the day, the group in one place. This is the Golden Point week. The photo is a credited stand-in of the beach, not our hotel.
+    </p>
+    <p class="pic-credit">{photos.watamu.credit}</p>
+  </header>
+
+  <section>
+    <div class="split">
+      <div class="measure stack">
+        <p class="tag"><i></i>The place</p>
+        <h2>A coast, not a catalogue.</h2>
+        <p>
+          Watamu sits on the Kenya coast. The trip is built so a group can play, eat and stay together without one friend running it from a notes app.
+        </p>
+        <p>
+          The working plan, from discovery notes, not a confirmed itinerary: a stay the group shares, padel with a coach, meals with a cook, a named host, and one day away from the courts towards Tsavo. Court count, the villa or hotel, the coach's name and the safari operator are confirmed in the quote. They are not confirmed on this page.
+        </p>
+        <p>
+          You book your own flights. We don't sell them, and we don't meet you at a departure gate in Europe.
+        </p>
+      </div>
+      <aside class="verify">
+        <p class="tag"><i></i>Verify before publishing</p>
+        <h2>Kenya entry rules.</h2>
+        <p>
+          An internal note from November 2026 said guests need an eTA and government travel health insurance, and pointed at GOV.UK. That note has not been re-checked for this preview. Do not copy it into an email.
+        </p>
+        <p style="margin-top:10px">
+          The page to read before anything is sent:
+          <a href="https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements">GOV.UK, Kenya entry requirements</a>.
+          Write the line again from that page. Then send it.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-ink">
+    <div class="sh">
+      <h2>What a week is trying to be.</h2>
+      <p>A shape. The real days are in the written quote, with times a host can actually keep.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier" style="background:#16263d">
+        <h3>Courts</h3>
+        <p>Padel on the days we list. A coach. Beginners in the same week as people who play every Thursday at home.</p>
+      </article>
+      <article class="tier" style="background:#16263d">
+        <h3>The table</h3>
+        <p>Evenings together on the nights the quote names. Dietary notes collected before you fly, not at the table.</p>
+      </article>
+      <article class="tier" style="background:#16263d">
+        <h3>One day out</h3>
+        <p>The working plan is a day towards Tsavo. Which day, with whom, and what is paid: in the quote, or it isn't happening.</p>
+      </article>
+    </div>
+    <p class="note">Format: <a href="/trips/golden-point">Golden Point</a>. A shorter Watamu stay is not on sale on this page.</p>
+  </section>
+
+  <section>
+    <div class="two">
+      <article class="panel">
+        <p class="tag"><i></i>Price</p>
+        <h3 style="margin:12px 0"><span class="ph">{pricePlaceholder}</span></h3>
+        <p class="muted">Placeholder. Not a price. Flights not included. One exact number per person, in writing, for your dates and your headcount.</p>
+      </article>
+      <article class="panel">
+        <p class="tag"><i></i>Host</p>
+        <h3 style="margin:12px 0"><span class="ph">[Host name]</span></h3>
+        <p class="muted">There is a host on this week. The name and the photo go here when we have consent. It is not the founder, and it is not a stock portrait.</p>
+      </article>
+    </div>
+    <p style="margin-top:28px">
+      <a class="btn btn-lime" href="/enquire?destination=watamu&format=golden-point">Ask about Watamu <span class="arr" aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</Base>

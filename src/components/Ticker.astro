@@ -1,0 +1,23 @@
+---
+const items = [
+  "Watamu, Kenya",
+  "Spain",
+  "One price",
+  "One host",
+  "Beginners welcome",
+  "More places soon"
+];
+const loop = [...items, ...items];
+---
+
+<div class="marq">
+  <p class="sr">{items.join(". ")}.</p>
+  <div class="marq-track" aria-hidden="true">
+    {loop.map((item) => (
+      <>
+        <span>{item}</span>
+        <span class="dot"></span>
+      </>
+    ))}
+  </div>
+</div>

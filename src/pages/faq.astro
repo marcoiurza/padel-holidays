@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Crumbs from "../components/Crumbs.astro";
+import { metaFor, pricePlaceholder } from "../data/site";
+
+const meta = metaFor("/faq");
+
+const items = [
+  {
+    q: "What is a Padel Holidays trip?",
+    a: "A group trip with a place to stay, padel, and a host, so one person is not organising it from the group chat. Two places are on the list: Watamu in Kenya, and Spain. Spain's town is not chosen yet."
+  },
+  {
+    q: "Who is it for?",
+    a: "The friend who always ends up organising. Friend groups, birthdays, stags and hens, families, and teams. Beginners and people who don't play are expected, not tolerated."
+  },
+  {
+    q: "How much does it cost?",
+    a: `The site shows ${pricePlaceholder} as a placeholder, not a price. You get one exact number per person, in writing, for your dates and your group size. Flights are not in it. Tiers change the room, not the padel.`
+  },
+  {
+    q: "Are flights included?",
+    a: "No. You book those yourselves. We don't sell flights on this site."
+  },
+  {
+    q: "How do I book?",
+    a: "You don't, on this preview. You enquire. We reply with a quote. Nothing is booked, and nothing is charged, until booking conditions exist and you have them in writing. There is no card form."
+  },
+  {
+    q: "What happens after I enquire?",
+    a: "An assistant may reply first and will say so. A person checks the price. Working assumption, still to confirm: a written price within 2 working days, and a 14-day hold only if the reply says so."
+  },
+  {
+    q: "Can beginners come?",
+    a: "Yes. Say how the group actually plays, including the people who have never held a racket. The trip is built for that mix."
+  },
+  {
+    q: "What about people who don't play?",
+    a: "They come. They get a room, the meals that are in the quote, and a host. They are not a discount code and they are not left in the hotel while everyone else has a personality."
+  },
+  {
+    q: "How big a group?",
+    a: "Private groups from a minimum that is not set yet. The page shows [X] on purpose. Very small groups and very large ones are a conversation, not a fake calculator."
+  },
+  {
+    q: "Do you run open dates, or only private groups?",
+    a: "Both are in the plan: a fixed departure with a minimum, or the whole departure taken by one group. The minimum, and the date we'd tell you if we miss it, are not published because they are not agreed. If we miss a minimum, the working rule is that you are not left holding the trip. The wording belongs in the quote, before anyone pays."
+  },
+  {
+    q: "Who is the host?",
+    a: "A named person, there all week, with a photo once we have consent. Not filled in on this preview. Not the founder standing in as the product."
+  },
+  {
+    q: "What's the cancellation rule?",
+    a: "Not set. Deposits, balances and what you get back are blank until a lawyer has written booking conditions and the owner has approved them. See the draft booking conditions, which are marked draft and are not in force."
+  },
+  {
+    q: "Is my money protected?",
+    a: "No protection is offered or described. This site does not claim ATOL, insolvency cover, or any other financial protection. Those words stay off the marketing until cover is actually in place and a lawyer has signed the sentence."
+  },
+  {
+    q: "What do I need to enter Kenya?",
+    a: "We are not stating the rules here. An internal note has to be re-checked against GOV.UK before any guest is told anything. The Watamu page has that verify box, with the link to read."
+  },
+  {
+    q: "Do you take payment on the site?",
+    a: "No. Not on this preview, and not until the booking conditions are real."
+  }
+];
+---
+
+<Base title={meta.title} description={meta.description} path="/faq">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "FAQ" }]} />
+    <p class="tag"><i></i>Straight answers</p>
+    <h1>Questions the organiser actually asks.</h1>
+    <p class="lede">If a number on this site looks finished, it isn't. Placeholders wear a dashed box. This preview takes no payment.</p>
+  </header>
+  <section class="faq" style="padding-top:0">
+    {
+      items.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))
+    }
+  </section>
+</Base>

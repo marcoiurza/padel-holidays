@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import { metaFor, photos } from "../../data/site";
+
+const meta = metaFor("/destinations");
+---
+
+<Base title={meta.title} description={meta.description} path="/destinations">
+  <header class="page-hero tone-sand">
+    <Crumbs items={[{ label: "Destinations" }]} />
+    <p class="tag"><i></i>A short list on purpose</p>
+    <h1>Few places. Chosen properly.</h1>
+    <p class="lede">
+      Watamu is live. Spain is live as a destination, and the town is not chosen yet. More places wait until these ones are boringly easy to run.
+    </p>
+  </header>
+  <section style="padding-top:0">
+    <div class="dest">
+      <article class="dcard">
+        <img
+          src={photos.watamu.src}
+          srcset={photos.watamu.srcset}
+          sizes="(min-width: 980px) 58vw, 100vw"
+          width={photos.watamu.width}
+          height={photos.watamu.height}
+          alt={photos.watamu.alt}
+          loading="lazy"
+          style={`object-position:${photos.watamu.position}`}
+        />
+        <div class="shade" aria-hidden="true"></div>
+        <span class="live"><i></i>Live</span>
+        <div>
+          <h2><a href="/destinations/watamu">Watamu</a></h2>
+          <p class="sub">Kenya. The Indian Ocean, padel, the group in one place. Golden Point is the week built for it.</p>
+          <p class="pic-credit">{photos.watamu.credit}</p>
+        </div>
+      </article>
+      <div class="dside">
+        <article class="dcard compact spain-card">
+          <span class="live"><i></i>Live</span>
+          <h2>
+            <a href="/destinations/spain">Spain</a>
+            <small>Quick Set and Full Match fit here. <span class="ph">Location to confirm</span></small>
+          </h2>
+        </article>
+        <article class="soon">
+          <p class="tag"><i></i>Not yet</p>
+          <div>
+            <h2><a class="stretch" href="/destinations/coming-soon">More places, later.</a></h2>
+            <p>No long list. If you want one, you're on the wrong kind of site.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>
