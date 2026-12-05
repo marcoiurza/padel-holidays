@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { formats, metaFor, photos, pricePlaceholder } from "../data/site";
+import { formats, metaFor, photos, pricePlaceholder, watamuFromPrice } from "../data/site";
 
 const meta = metaFor("/");
 const cards = [
@@ -50,11 +50,11 @@ const cards = [
   </header>
 
   <div class="marq">
-    <p class="sr">Watamu, Kenya. Spain. One price. One host. Beginners welcome. More places soon.</p>
+    <p class="sr">Watamu, Kenya. Costa Blanca. One price. One host. Private groups. Mallorca later.</p>
     <div class="marq-track" aria-hidden="true">
       {
         Array.from({ length: 2 }).map(() =>
-          ["Watamu, Kenya", "Spain", "One price", "One host", "Beginners welcome", "More places soon"].map(
+          ["Watamu, Kenya", "Costa Blanca", "One price", "One host", "Private groups", "Mallorca later"].map(
             (item) => (
               <>
                 <span>{item}</span>
@@ -119,7 +119,9 @@ const cards = [
             <h3><a href={`/trips/${format.slug}`}>{format.name}</a></h3>
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
-              <span class="ph">{pricePlaceholder}</span>
+              {format.slug === "full-match" && <span>Watamu {watamuFromPrice}</span>}
+              {format.slug === "golden-point" && <span>Quote only</span>}
+              {format.slug === "quick-set" && <span class="ph">{pricePlaceholder}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{format.photo.credit}</p>
@@ -128,7 +130,7 @@ const cards = [
       }
     </div>
     <p class="note">
-      Working names, not yet cleared. Prices are placeholders: indicative only, confirmed in writing per group. Flights not included.
+      Watamu Full Match is a real from-price. Costa Blanca prices are still placeholders. Golden Point is quote only. Flights not included. Private groups, minimum 8.
     </p>
   </section>
 
@@ -161,8 +163,8 @@ const cards = [
         <article class="dcard compact spain-card">
           <span class="live"><i></i>Live</span>
           <h3>
-            <a href="/destinations/spain">Spain</a>
-            <small><span class="ph">Town, club and stay to confirm</span></small>
+            <a href="/destinations/costa-blanca">Costa Blanca</a>
+            <small>Orihuela Costa and Torrevieja. Fly into Alicante. <span class="ph">Price for 8 still to come</span></small>
           </h3>
         </article>
         <article class="soon">
@@ -216,7 +218,7 @@ const cards = [
         <h2>Birthdays. Stags. Hens. Offsites.</h2>
         <p class="lede" style="margin:22px 0">Two of your lot have never played? Good. They will by Wednesday.</p>
         <ul class="rows">
-          <li>Private group trips <span>from <b class="ph">[X]</b> guests</span></li>
+          <li>Private groups only <span>minimum 8</span></li>
           <li>Beginners and non-players <span>first-class guests</span></li>
           <li>Rooming list, deposits, dietary bits <span>we do it</span></li>
           <li>A share card for the group chat <span>one link</span></li>

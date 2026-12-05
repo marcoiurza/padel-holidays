@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { formats, metaFor, photos, pricePlaceholder, tiers } from "../../data/site";
+import { formats, inclusions, metaFor, minGroup, photos, pricePlaceholder, watamuFromPrice } from "../../data/site";
 
 const meta = metaFor("/trips");
 const pictures = [photos.court, photos.dinner, photos.sunset];
@@ -38,7 +38,9 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
             <h2><a href={`/trips/${format.slug}`}>{format.name}</a></h2>
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
-              <span class="ph">{pricePlaceholder}</span>
+              {format.slug === "full-match" && <span>Watamu {watamuFromPrice}</span>}
+              {format.slug === "golden-point" && <span>Quote only</span>}
+              {format.slug === "quick-set" && <span class="ph">{pricePlaceholder}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{pictures[index].credit}</p>
@@ -46,52 +48,19 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
         ))
       }
     </div>
-    <p class="note">Prices on this page are placeholders. You get one exact number in writing, for your group size and your dates. Flights are never in it.</p>
+    <p class="note">One from-price, not three tiers. Watamu Full Match is {watamuFromPrice}. Costa Blanca is <span class="ph">{pricePlaceholder}</span> until the recalculation for 8 people lands. Golden Point has no price here. Flights are never included. Private groups, minimum {minGroup}.</p>
   </section>
 
   <section>
     <div class="sh">
-      <h2>The tier is the room.</h2>
-      <p>Essential, Classic, Signature. Not three different holidays. The padel stays the same. The bed changes.</p>
+      <h2>In the from-price.</h2>
+      <p>The same list everywhere a from-price is published. Add-ons are extra, and only on the quote.</p>
     </div>
-    <div class="tiers">
-      {
-        tiers.map((tier) => (
-          <article class="tier">
-            <div>
-              <p class="tag"><i></i>{tier.name}</p>
-              <h3 style="margin-top:14px;font-size:36px">{tier.name}</h3>
-              <p class="muted" style="margin-top:10px">{tier.line}</p>
-            </div>
-            <p><span class="ph">{pricePlaceholder}</span></p>
-          </article>
-        ))
-      }
-    </div>
-    <p class="note sand-note">
-      Single rooms, a non-player, and an extra night are add-ons in the quote, not a surprise on the last invoice. The amounts are not set on this preview.
-    </p>
-  </section>
-
-  <section class="band-chalk">
-    <div class="sh">
-      <h2>Coaching, three ways.</h2>
-      <p>Working names. Which one is in the price, and which is extra, is written in the quote. We don't publish a coach's titles until we can show them.</p>
-    </div>
-    <div class="tiers">
-      <article class="tier">
-        <h3>Play</h3>
-        <p class="muted">Social. A coach on court so the games happen and the beginners aren't stuck on their own.</p>
-      </article>
-      <article class="tier">
-        <h3>Improve</h3>
-        <p class="muted">Structured hours, small groups. The number of hours is in the quote, not a slogan.</p>
-      </article>
-      <article class="tier">
-        <h3>Masterclass</h3>
-        <p class="muted">A named session, only when the coach and the format are confirmed. Not listed as included until it is.</p>
-      </article>
-    </div>
+    <ul class="rows">
+      {inclusions.map((item) => <li>Included <span>{item}</span></li>)}
+      <li>Not included <span>Flights</span></li>
+      <li>Add-ons, quote only <span>Chef dinner, party setup, photographer, mini tournament, excursions</span></li>
+    </ul>
     <p style="margin-top:28px"><a class="btn btn-ink" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a></p>
   </section>
 </Base>

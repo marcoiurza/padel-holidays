@@ -1,0 +1,12 @@
+# Copy to .dev.vars for local `wrangler dev`. Never commit .dev.vars.
+ENVIRONMENT=development
+ADMIN_API_TOKEN=dev-admin-token-change-me
+# STRIPE_SECRET_KEY=sk_test_...
+# STRIPE_WEBHOOK_SECRET=whsec_...
+# RESEND_API_KEY=re_...
+# TURNSTILE_SECRET_KEY=
+# ENQUIRY_WEBHOOK_URL=
+# ENQUIRY_WEBHOOK_SECRET=
+# LLM_API_URL=
+# LLM_API_KEY=
+# AI_MODEL=@cf/meta/llama-3.1-8b-instruct

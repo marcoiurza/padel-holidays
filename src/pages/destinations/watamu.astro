@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { metaFor, photos, pricePlaceholder } from "../../data/site";
+import { metaFor, minGroup, photos, watamuFromPrice } from "../../data/site";
 
 const meta = metaFor("/destinations/watamu");
 ---
@@ -37,7 +37,7 @@ const meta = metaFor("/destinations/watamu");
           Watamu sits on the Kenya coast. The trip is built so a group can play, eat and stay together without one friend running it from a notes app.
         </p>
         <p>
-          The working plan, from discovery notes, not a confirmed itinerary: a stay the group shares, padel with a coach, meals with a cook, a named host, and one day away from the courts towards Tsavo. Court count, the villa or hotel, the coach's name and the safari operator are confirmed in the quote. They are not confirmed on this page.
+          Full Match is 7 nights, private group, minimum {minGroup}. The published from-price is {watamuFromPrice}, flights not included. In that price: accommodation, daily coaching, court time, breakfast, airport transfers, and a welcome dinner or social. A safari or a boat trip is an excursion add-on, priced on the quote, not assumed. Quick Set does not run here. Golden Point is quote only, with no price on this page.
         </p>
         <p>
           You book your own flights. We don't sell them, and we don't meet you at a departure gate in Europe.
@@ -84,13 +84,13 @@ const meta = metaFor("/destinations/watamu");
     <div class="two">
       <article class="panel">
         <p class="tag"><i></i>Price</p>
-        <h3 style="margin:12px 0"><span class="ph">{pricePlaceholder}</span></h3>
-        <p class="muted">Placeholder. Not a price. Flights not included. One exact number per person, in writing, for your dates and your headcount.</p>
+        <h3 style="margin:12px 0">{watamuFromPrice}</h3>
+        <p class="muted">Full Match, 7 nights. Published from-price, not your final quote. Flights not included. Golden Point is separate and has no price here.</p>
       </article>
       <article class="panel">
         <p class="tag"><i></i>Host</p>
-        <h3 style="margin:12px 0"><span class="ph">[Host name]</span></h3>
-        <p class="muted">There is a host on this week. The name and the photo go here when we have consent. It is not the founder, and it is not a stock portrait.</p>
+        <h3 style="margin:12px 0">Oscar Marhuenda</h3>
+        <p class="muted">Host and coach, with local coaches. Based near Cox, Vega Baja, for the Spain weeks, and on the Watamu trips he is leading. Photo when we have consent. Not a stock portrait.</p>
       </article>
     </div>
     <p style="margin-top:28px">

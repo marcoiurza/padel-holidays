@@ -7,7 +7,9 @@ export default defineConfig({
   output: "static",
   compressHTML: true,
   build: {
-    // One small stylesheet. Inlining it keeps it off the critical request chain.
     inlineStylesheets: "always"
+  },
+  redirects: {
+    "/destinations/spain": "/destinations/costa-blanca"
   }
 });

@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
-import { formEndpoint, isPreview, metaFor } from "../data/site";
+import { addOns, apiBase, metaFor, minGroup, turnstileSiteKey } from "../data/site";
 
 const meta = metaFor("/enquire");
 ---
@@ -9,200 +9,181 @@ const meta = metaFor("/enquire");
 <Base title={meta.title} description={meta.description} path="/enquire" sticky={false}>
   <header class="page-hero tone-sand">
     <Crumbs items={[{ label: "Enquire" }]} />
-    <p class="tag"><i></i>One form. No account.</p>
+    <p class="tag"><i></i>Private groups · minimum {minGroup}</p>
     <h1>Tell us about the group.</h1>
-    <p class="lede">
-      Who, roughly when, and where. A person checks the price. This page does not take payment.
-    </p>
+    <p class="lede">Five short steps. No payment here. A person approves the quote before any card link exists.</p>
   </header>
-
   <section style="padding-top:0">
-    <div class="form-grid">
-      <div class="stack measure">
-        <h2>What happens next.</h2>
-        <p>Working assumption, still to confirm: a written price within <span class="ph">[2]</span> working days. A hold on dates only if the reply says so.</p>
-        <p>An assistant may write first and will say so. It will not invent a price. Refunds, complaints, and anything medical or legal go to a person.</p>
-        <p>
-          {
-            formEndpoint
-              ? "This build can post the form to the endpoint set at build time."
-              : "This preview is not connected to an inbox. Submitting shows the success state and sends nothing."
-          }
-        </p>
-        <p><a href="/legal/privacy">Draft privacy notice</a></p>
+    <form id="enquiry" novalidate data-api={apiBase} data-turnstile={turnstileSiteKey}>
+      <p class="steps-label" id="step-label">Step 1 of 5</p>
+      <section data-step="1" class="stack">
+        <h2>Where, and which format.</h2>
+        <label>Destination
+          <select name="destination" required>
+            <option value="">Choose</option>
+            <option value="watamu">Watamu, Kenya</option>
+            <option value="costa-blanca">Costa Blanca, Spain</option>
+            <option value="mallorca">Mallorca (later, not on sale)</option>
+            <option value="italy">Italy (possible, not on sale)</option>
+            <option value="other">Somewhere else</option>
+          </select>
+        </label>
+        <label>Format
+          <select name="format" required>
+            <option value="">Choose</option>
+            <option value="quick-set">Quick Set · 3–4 nights · not Kenya</option>
+            <option value="full-match">Full Match · 7 nights</option>
+            <option value="golden-point">Golden Point · quote only</option>
+          </select>
+        </label>
+      </section>
+      <section data-step="2" class="stack" hidden>
+        <h2>When, and how many.</h2>
+        <label>Dates or month
+          <input name="datesOrMonth" required placeholder="12–19 June, or just June" />
+        </label>
+        <label>Group size
+          <input name="groupSize" type="number" min={minGroup} max="80" required placeholder={`Minimum ${minGroup}`} />
+        </label>
+      </section>
+      <section data-step="3" class="stack" hidden>
+        <h2>Occasion and add-ons.</h2>
+        <label>Occasion
+          <select name="occasion" required>
+            <option value="">Choose</option>
+            <option value="friends">Friends</option>
+            <option value="celebration">Birthday or celebration</option>
+            <option value="stag-hen">Stag, hen or similar</option>
+            <option value="family">Family</option>
+            <option value="team">Team or company</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Add-ons, priced on the quote</legend>
+          {addOns.map((item) => (
+            <label class="check"><input type="checkbox" name="addOns" value={item.id} /> {item.label}</label>
+          ))}
+        </fieldset>
+      </section>
+      <section data-step="4" class="stack" hidden>
+        <h2>Budget and notes.</h2>
+        <label>Budget, if you have one
+          <input name="budget" placeholder="Optional. A ceiling is fine." />
+        </label>
+        <label>Notes
+          <textarea name="notes" placeholder="Who has never played. What would make it a success."></textarea>
+        </label>
+      </section>
+      <section data-step="5" class="stack" hidden>
+        <h2>How we reply.</h2>
+        <label>Name<input name="name" autocomplete="name" required /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" required placeholder="+34…" /></label>
+        <label class="check">
+          <input type="checkbox" name="consent" required />
+          I agree you can store these details to reply about this trip. The privacy notice is still a draft.
+        </label>
+        {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
+      </section>
+      <p id="form-error" role="alert" hidden></p>
+      <div class="ctas" style="margin-top:18px">
+        <button class="btn btn-ghost" type="button" id="back" hidden>Back</button>
+        <button class="btn btn-lime" type="button" id="next">Continue</button>
+        <button class="btn btn-lime" type="submit" id="send" hidden>Send the enquiry <span class="arr" aria-hidden="true">→</span></button>
       </div>
-
-      <div>
-        <form
-          id="quote-form"
-          method="post"
-          action={formEndpoint || "#"}
-          data-endpoint={formEndpoint}
-          data-preview={isPreview ? "true" : "false"}
-          novalidate
-        >
-          <div class="fields">
-            <div class="duo">
-              <label>
-                Name
-                <input name="name" type="text" autocomplete="name" required />
-              </label>
-              <label>
-                Email
-                <input name="email" type="email" autocomplete="email" required />
-              </label>
-            </div>
-            <div class="duo">
-              <label>
-                Group size
-                <input name="groupSize" type="number" inputmode="numeric" min="1" max="99" required placeholder="e.g. 10" />
-              </label>
-              <label>
-                Dates
-                <input name="dates" type="text" required placeholder="May, or 12–16 June. Rough is fine." />
-              </label>
-            </div>
-            <div class="duo">
-              <label>
-                Destination
-                <select name="destination" required>
-                  <option value="">Choose</option>
-                  <option value="watamu">Watamu, Kenya</option>
-                  <option value="spain">Spain</option>
-                  <option value="unsure">Not sure. Recommend one.</option>
-                  <option value="other">Somewhere else</option>
-                </select>
-              </label>
-              <label>
-                Occasion
-                <select name="occasion" required>
-                  <option value="">Choose</option>
-                  <option value="friends">Friends getting away</option>
-                  <option value="celebration">Birthday or celebration</option>
-                  <option value="stag-hen">Stag, hen or similar</option>
-                  <option value="family">Family</option>
-                  <option value="team">Team or company</option>
-                  <option value="other">Something else</option>
-                </select>
-              </label>
-            </div>
-            <label>
-              Format, if you know
-              <select name="format">
-                <option value="">Recommend one</option>
-                <option value="quick-set">Quick Set · 3–4 nights</option>
-                <option value="full-match">Full Match · 5–7 nights</option>
-                <option value="golden-point">Golden Point · Watamu week</option>
-              </select>
-            </label>
-            <label>
-              Message
-              <textarea name="message" required placeholder="Who's coming, who has never played, what would make it a success."></textarea>
-            </label>
-            <div class="hp" aria-hidden="true">
-              <label>Company<input name="company" type="text" tabindex="-1" autocomplete="off" /></label>
-            </div>
-            <input type="hidden" name="page" value="/enquire" />
-            <button class="btn btn-lime" type="submit">Get a group quote <span class="arr" aria-hidden="true">→</span></button>
-            <p id="form-error" role="alert" hidden>Check the fields marked and try again. Nothing was sent.</p>
-          </div>
-        </form>
-
-        <div class="success" id="quote-success" tabindex="-1" hidden>
-          <p class="tag"><i></i><span id="success-kicker">Preview</span></p>
-          <h2 id="success-title">Nothing was sent.</h2>
-          <p id="success-body">
-            This build has no inbox behind it. When it does, a person checks the price, then you get one number per person in writing.
-          </p>
-          <p style="margin-top:18px"><a class="btn btn-ink" href="/">Back home</a></p>
-        </div>
-        <noscript>
-          <p class="note sand-note" style="margin-top:12px">This preview form needs JavaScript to show the success state. Nothing is sent either way until an endpoint is connected.</p>
-        </noscript>
-      </div>
+    </form>
+    <div class="success" id="enquiry-success" tabindex="-1" hidden>
+      <p class="tag"><i></i>Reference</p>
+      <h2 id="enquiry-ref">PH-…</h2>
+      <p>Nothing was charged. A confirmation is queued to your email. The owner approves a quote before any payment link.</p>
     </div>
   </section>
 </Base>
-
+{turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
-  const form = document.querySelector("#quote-form");
-  const success = document.querySelector("#quote-success");
-  const error = document.querySelector("#form-error");
-  if (form instanceof HTMLFormElement && success instanceof HTMLElement) {
-    const params = new URLSearchParams(location.search);
-    const dest = params.get("destination");
-    const occasion = params.get("occasion");
-    const format = params.get("format");
-    const destField = form.querySelector("[name=destination]");
-    const occasionField = form.querySelector("[name=occasion]");
-    const formatField = form.querySelector("[name=format]");
-    if (dest && destField instanceof HTMLSelectElement && [...destField.options].some((o) => o.value === dest)) {
-      destField.value = dest;
-    }
-    if (occasion && occasionField instanceof HTMLSelectElement) {
-      const map: Record<string, string> = { celebration: "celebration", team: "team", offsite: "team" };
-      const value = map[occasion] ?? occasion;
-      if ([...occasionField.options].some((o) => o.value === value)) occasionField.value = value;
-    }
-    if (format && formatField instanceof HTMLSelectElement && [...formatField.options].some((o) => o.value === format)) {
-      formatField.value = format;
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (error instanceof HTMLElement) error.hidden = true;
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        if (error instanceof HTMLElement) error.hidden = false;
-        return;
-      }
-      const data = Object.fromEntries(new FormData(form).entries());
-      if (typeof data.company === "string" && data.company.trim() !== "") {
-        form.hidden = true;
-        success.hidden = false;
-        success.focus();
-        return;
-      }
-      const endpoint = form.dataset.endpoint ?? "";
-      const submit = form.querySelector("[type=submit]");
-      if (submit instanceof HTMLButtonElement) submit.disabled = true;
-      let sent = false;
-      if (endpoint) {
-        try {
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: { Accept: "application/json", "Content-Type": "application/json" },
-            body: JSON.stringify(data)
-          });
-          sent = response.ok;
-          if (!response.ok && error instanceof HTMLElement) {
-            error.hidden = false;
-            error.textContent = "That didn't send. Nothing was charged, because this site doesn't take payment. Try again in a minute.";
-            if (submit instanceof HTMLButtonElement) submit.disabled = false;
-            return;
-          }
-        } catch {
-          if (error instanceof HTMLElement) {
-            error.hidden = false;
-            error.textContent = "That didn't send. Nothing was charged. Try again in a minute.";
-          }
-          if (submit instanceof HTMLButtonElement) submit.disabled = false;
-          return;
+  const form = document.querySelector("#enquiry");
+  if (form instanceof HTMLFormElement) {
+    const steps = [...form.querySelectorAll<HTMLElement>("[data-step]")];
+    const label = document.querySelector("#step-label");
+    const back = document.querySelector("#back");
+    const next = document.querySelector("#next");
+    const send = document.querySelector("#send");
+    const error = document.querySelector("#form-error");
+    const success = document.querySelector("#enquiry-success");
+    let step = 0;
+    const show = (index: number) => {
+      step = index;
+      steps.forEach((panel, i) => { panel.hidden = i !== index; });
+      if (label) label.textContent = `Step ${index + 1} of ${steps.length}`;
+      if (back instanceof HTMLElement) back.hidden = index === 0;
+      if (next instanceof HTMLElement) next.hidden = index === steps.length - 1;
+      if (send instanceof HTMLElement) send.hidden = index !== steps.length - 1;
+    };
+    const fieldsOk = () => {
+      const panel = steps[step];
+      const fields = [...panel.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")];
+      for (const field of fields) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          return false;
         }
       }
-      const title = document.querySelector("#success-title");
-      const body = document.querySelector("#success-body");
-      const kicker = document.querySelector("#success-kicker");
-      const name = typeof data.name === "string" ? data.name.trim().split(" ")[0] : "";
-      if (sent && title && body && kicker) {
-        kicker.textContent = "Quote";
-        title.textContent = name ? `Got it, ${name}.` : "Got it.";
-        body.textContent =
-          "A person checks the price, then you get one number per person in writing. If a hold on the dates is part of it, the reply will say so. Nothing has been charged.";
+      return true;
+    };
+    next?.addEventListener("click", () => { if (fieldsOk()) show(step + 1); });
+    back?.addEventListener("click", () => show(Math.max(0, step - 1)));
+    const params = new URLSearchParams(location.search);
+    const dest = form.querySelector<HTMLSelectElement>("[name=destination]");
+    const format = form.querySelector<HTMLSelectElement>("[name=format]");
+    const occasion = form.querySelector<HTMLSelectElement>("[name=occasion]");
+    if (dest && [...dest.options].some((o) => o.value === params.get("destination"))) dest.value = params.get("destination") || "";
+    if (format && [...format.options].some((o) => o.value === params.get("format"))) format.value = params.get("format") || "";
+    if (occasion && params.get("occasion") === "team") occasion.value = "team";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!fieldsOk()) return;
+      if (error instanceof HTMLElement) error.hidden = true;
+      const data = new FormData(form);
+      const payload = {
+        destination: String(data.get("destination") || ""),
+        format: String(data.get("format") || ""),
+        datesOrMonth: String(data.get("datesOrMonth") || ""),
+        groupSize: Number(data.get("groupSize")),
+        occasion: String(data.get("occasion") || ""),
+        addOns: data.getAll("addOns"),
+        budget: String(data.get("budget") || ""),
+        notes: String(data.get("notes") || ""),
+        name: String(data.get("name") || ""),
+        email: String(data.get("email") || ""),
+        whatsapp: String(data.get("whatsapp") || ""),
+        consent: data.get("consent") === "on",
+        turnstileToken: String(data.get("cf-turnstile-response") || ""),
+        source: "web"
+      };
+      const base = form.dataset.api || "";
+      const res = await fetch(`${base}/api/enquiries`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (error instanceof HTMLElement) {
+          error.hidden = false;
+          const fields = body.fields ? Object.values(body.fields).join(" ") : "";
+          error.textContent = fields || body.error || "That didn't send.";
+        }
+        return;
       }
       form.hidden = true;
-      success.hidden = false;
-      success.focus();
+      if (success instanceof HTMLElement) {
+        success.hidden = false;
+        const ref = document.querySelector("#enquiry-ref");
+        if (ref) ref.textContent = body.reference;
+        success.focus();
+      }
     });
+    show(0);
   }
 </script>

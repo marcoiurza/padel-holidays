@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { formats, metaFor, photos, pricePlaceholder, tiers, type Format } from "../../data/site";
+import { formats, metaFor, minGroup, photos, pricePlaceholder, watamuFromPrice, type Format } from "../../data/site";
 
 export function getStaticPaths() {
   return formats.map((format) => ({
@@ -89,24 +89,37 @@ const photo = format.photo ? photos[format.photo] : null;
 
   <section>
     <div class="sh">
-      <h2>Same padel. Three stays.</h2>
-      <p>The price moves with the room and the group size. These numbers are placeholders.</p>
+      <h2>{format.slug === "golden-point" ? "No price on this page." : "One number per person."}</h2>
+      <p>Private groups only. Minimum {minGroup}. Flights are not included. The owner approves the quote before any card payment.</p>
     </div>
-    <div class="tiers">
-      {
-        tiers.map((tier) => (
-          <article class="tier">
-            <div>
-              <p class="tag"><i></i>{tier.name}</p>
-              <h3 style="font-size:34px;margin-top:12px">{tier.name}</h3>
-              <p class="muted" style="margin-top:8px">{tier.line}</p>
-            </div>
-            <p><span class="ph">{pricePlaceholder}</span></p>
-          </article>
-        ))
-      }
-    </div>
-    <p class="note sand-note">Flights not included. Working name, not cleared. <a href="/enquire?format={format.slug}">Ask for {format.name}</a>.</p>
+    {format.slug === "full-match" && (
+      <div class="two">
+        <article class="panel">
+          <p class="tag"><i></i>Watamu</p>
+          <h3 style="font-size:40px;margin:10px 0">{watamuFromPrice}</h3>
+          <p class="muted">7 nights. Published from-price. Your quote can differ by dates. Not a final invoice.</p>
+        </article>
+        <article class="panel">
+          <p class="tag"><i></i>Costa Blanca</p>
+          <h3 style="font-size:40px;margin:10px 0"><span class="ph">{pricePlaceholder}</span></h3>
+          <p class="muted">Being recalculated for a group of 8. This is not a price.</p>
+        </article>
+      </div>
+    )}
+    {format.slug === "quick-set" && (
+      <article class="panel">
+        <p class="tag"><i></i>Costa Blanca and later Europe</p>
+        <h3 style="font-size:40px;margin:10px 0"><span class="ph">{pricePlaceholder}</span></h3>
+        <p class="muted">Placeholder until the 8-person numbers arrive. Not offered in Watamu.</p>
+      </article>
+    )}
+    {format.slug === "golden-point" && (
+      <article class="panel">
+        <h3 style="font-size:40px;margin:10px 0">Quote only.</h3>
+        <p class="muted">Private premium. Ask, and the quote carries the number. Nothing on this page is a price.</p>
+      </article>
+    )}
+    <p class="note sand-note" style="margin-top:18px"><a href={`/enquire?format=${format.slug}`}>Ask for {format.name}</a>.</p>
   </section>
 
   {

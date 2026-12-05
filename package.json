@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview --host 0.0.0.0"
+    "preview": "astro preview --host 0.0.0.0",
+    "dev:api": "npm run dev --prefix worker",
+    "test": "npm test --prefix worker"
   },
   "dependencies": {
     "astro": "^5.16.0"

@@ -1592,6 +1592,144 @@ th {
   margin-top: 0.45em;
 }
 
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 550;
+}
+
+.check input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin-top: 2px;
+}
+
+.steps-label {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+legend {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.chat-launcher {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 35;
+}
+
+.chat-panel[hidden],
+.chat-handoff[hidden] {
+  display: none !important;
+}
+
+.chat-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 80px;
+  z-index: 36;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(640px, calc(100vh - 120px));
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-head,
+.chat-form {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.chat-head span,
+.chat-head p {
+  color: var(--on-ink-dim);
+  font-size: 14px;
+}
+
+.chat-head b {
+  color: var(--chalk);
+}
+
+.chat-close {
+  background: transparent;
+  color: var(--chalk);
+  border: 0;
+  font-weight: 700;
+  min-height: 44px;
+}
+
+.chat-log {
+  padding: 14px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+  min-height: 180px;
+}
+
+.chat-bot,
+.chat-user {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  line-height: 1.45;
+}
+
+.chat-bot {
+  background: var(--sand);
+}
+
+.chat-user {
+  background: var(--lime);
+}
+
+.chat-form {
+  background: var(--sand);
+}
+
+.chat-form input {
+  background: #fff;
+}
+
+.chat-handoff {
+  padding: 14px;
+  overflow: auto;
+  background: var(--chalk);
+}
+
+@media (max-width: 980px) {
+  .chat-launcher {
+    bottom: 84px;
+  }
+  .chat-panel {
+    bottom: 148px;
+  }
+}
+
 @media (max-width: 980px) {
   .desk-nav,
   .desk-cta {

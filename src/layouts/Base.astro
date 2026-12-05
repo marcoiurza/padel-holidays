@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Ticker from "../components/Ticker.astro";
+import ChatWidget from "../components/ChatWidget.astro";
 import {
   canonical,
   isPreview,
@@ -18,6 +19,7 @@ interface Props {
   sticky?: boolean;
   preloadImage?: string;
   preloadSrcset?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -27,10 +29,11 @@ const {
   ticker = true,
   sticky = true,
   preloadImage,
-  preloadSrcset
+  preloadSrcset,
+  noindex = false
 } = Astro.props;
 const url = canonical(path);
-const robots = isPreview ? "noindex, nofollow" : "index, follow";
+const robots = isPreview || noindex ? "noindex, nofollow" : "index, follow";
 ---
 
 <!doctype html>
@@ -89,6 +92,7 @@ const robots = isPreview ? "noindex, nofollow" : "index, follow";
     </main>
     {ticker && <Ticker />}
     <Footer />
+    {path !== "/admin" && <ChatWidget />}
     {
       sticky && (
         <div class="sticky-cta">

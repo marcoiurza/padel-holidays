@@ -1,70 +1,58 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
-import { metaFor, pricePlaceholder } from "../data/site";
+import { metaFor } from "../data/site";
 
 const meta = metaFor("/faq");
 
 const items = [
   {
     q: "What is a Padel Holidays trip?",
-    a: "A group trip with a place to stay, padel, and a host, so one person is not organising it from the group chat. Two places are on the list: Watamu in Kenya, and Spain. Spain's town is not chosen yet."
+    a: "A private group trip with a place to stay, padel, and a host. Live places: Watamu in Kenya, and the Costa Blanca (Orihuela Costa and Torrevieja, fly into Alicante). Mallorca and possibly Italy come later."
   },
   {
     q: "Who is it for?",
-    a: "The friend who always ends up organising. Friend groups, birthdays, stags and hens, families, and teams. Beginners and people who don't play are expected, not tolerated."
+    a: "The friend who always ends up organising. Friend groups, birthdays, stags and hens, families, and teams. Beginners are expected."
   },
   {
     q: "How much does it cost?",
-    a: `The site shows ${pricePlaceholder} as a placeholder, not a price. You get one exact number per person, in writing, for your dates and your group size. Flights are not in it. Tiers change the room, not the padel.`
+    a: "Watamu Full Match, 7 nights, is from EUR 2,000 per person. Flights are not included. Costa Blanca prices are being recalculated for 8 people and are shown as placeholders, not prices. Golden Point has no published price. The quote is the number you can pay."
+  },
+  {
+    q: "What is included?",
+    a: "Accommodation, daily coaching, court time, breakfast, airport transfers, and a welcome dinner or social. Flights are not. A private chef dinner, party setup, a photographer, a mini tournament, and excursions are add-ons priced on the quote."
   },
   {
     q: "Are flights included?",
-    a: "No. You book those yourselves. We don't sell flights on this site."
+    a: "No. You book those yourselves."
   },
   {
     q: "How do I book?",
-    a: "You don't, on this preview. You enquire. We reply with a quote. Nothing is booked, and nothing is charged, until booking conditions exist and you have them in writing. There is no card form."
-  },
-  {
-    q: "What happens after I enquire?",
-    a: "An assistant may reply first and will say so. A person checks the price. Working assumption, still to confirm: a written price within 2 working days, and a 14-day hold only if the reply says so."
-  },
-  {
-    q: "Can beginners come?",
-    a: "Yes. Say how the group actually plays, including the people who have never held a racket. The trip is built for that mix."
-  },
-  {
-    q: "What about people who don't play?",
-    a: "They come. They get a room, the meals that are in the quote, and a host. They are not a discount code and they are not left in the hotel while everyone else has a personality."
+    a: "Enquire. The assistant drafts a quote. The owner approves it. You get a page with an Accept button. Accept opens a card payment for the deposit, or the full amount if you are already inside 60 days of departure."
   },
   {
     q: "How big a group?",
-    a: "Private groups from a minimum that is not set yet. The page shows [X] on purpose. Very small groups and very large ones are a conversation, not a fake calculator."
-  },
-  {
-    q: "Do you run open dates, or only private groups?",
-    a: "Both are in the plan: a fixed departure with a minimum, or the whole departure taken by one group. The minimum, and the date we'd tell you if we miss it, are not published because they are not agreed. If we miss a minimum, the working rule is that you are not left holding the trip. The wording belongs in the quote, before anyone pays."
+    a: "Private groups only. Minimum 8. There are no fixed public departures."
   },
   {
     q: "Who is the host?",
-    a: "A named person, there all week, with a photo once we have consent. Not filled in on this preview. Not the founder standing in as the product."
+    a: "Oscar Marhuenda, based near Cox in the Vega Baja, Spain, plus local coaches. A photo goes up when we have consent."
   },
   {
     q: "What's the cancellation rule?",
-    a: "Not set. Deposits, balances and what you get back are blank until a lawyer has written booking conditions and the owner has approved them. See the draft booking conditions, which are marked draft and are not in force."
+    a: "The owner has set this, and a lawyer has not finished the conditions: the deposit is non-refundable, and within 60 days of departure the trip price is charged in full. Read the draft booking conditions. They are marked draft."
   },
   {
     q: "Is my money protected?",
-    a: "No protection is offered or described. This site does not claim ATOL, insolvency cover, or any other financial protection. Those words stay off the marketing until cover is actually in place and a lawyer has signed the sentence."
+    a: "No. This site does not offer or describe financial protection. Do not read the draft conditions as if they do."
   },
   {
-    q: "What do I need to enter Kenya?",
-    a: "We are not stating the rules here. An internal note has to be re-checked against GOV.UK before any guest is told anything. The Watamu page has that verify box, with the link to read."
+    q: "What do I need to enter Kenya or Spain?",
+    a: "VERIFY. Kenya: read the current GOV.UK entry page before anyone is told a rule. Spain: check the official advice for the passports in the group. This site does not state either rule as fact."
   },
   {
-    q: "Do you take payment on the site?",
-    a: "No. Not on this preview, and not until the booking conditions are real."
+    q: "When do I pay?",
+    a: "30% to confirm, after you accept an approved quote. The balance is due 60 days before departure. Card, via Stripe. If the trip is already inside 60 days when you accept, the full amount is charged then."
   }
 ];
 ---

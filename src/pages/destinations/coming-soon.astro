@@ -8,32 +8,33 @@ const meta = metaFor("/destinations/coming-soon");
 
 <Base title={meta.title} description={meta.description} path="/destinations/coming-soon">
   <header class="page-hero tone-lime">
-    <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: "More places" }]} />
-    <p class="tag"><i></i>Not a waiting list of countries</p>
-    <h1>More places, when these ones are easy.</h1>
+    <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: "Later" }]} />
+    <p class="tag"><i></i>Not on sale yet</p>
+    <h1>Mallorca later. Italy, maybe.</h1>
     <p class="lede">
-      We add a destination after Watamu and Spain are running without anyone heroic in the middle. Until then, the honest page is this one.
+      After Watamu and the Costa Blanca. Other European spots can follow Mallorca. Italy is possible. No dates and no prices until a place is actually live.
     </p>
   </header>
   <section>
     <div class="split">
       <div class="measure stack">
-        <h2>Tell us the place. Don't expect it next month.</h2>
-        <p>
-          If your group has a coast, a city or a reason, put it in the form. We read it. We do not turn it into a fake "coming this summer" tile.
-        </p>
-        <p>
-          There is no secret list on this preview. Morocco, islands, a third country: not promised, not dated, not priced.
-        </p>
+        <h2>You can still say where.</h2>
+        <p>The enquiry form has Mallorca and Italy so we hear the demand. Choosing them does not reserve anything.</p>
       </div>
       <article class="panel">
         <p class="tag"><i></i>Already live</p>
         <ul class="rows">
-          <li><a href="/destinations/watamu">Watamu, Kenya</a> <span>Golden Point week</span></li>
-          <li><a href="/destinations/spain">Spain</a> <span>Town to confirm</span></li>
+          <li><a href="/destinations/watamu">Watamu, Kenya</a> <span>Full Match from EUR 2,000 pp</span></li>
+          <li><a href="/destinations/costa-blanca">Costa Blanca</a> <span class="ph">Price for 8 to come</span></li>
+        </ul>
+        <p class="tag" style="margin-top:22px"><i></i>Later</p>
+        <ul class="rows">
+          <li>Mallorca <span>No date, no price</span></li>
+          <li>Other European spots <span>After Mallorca</span></li>
+          <li>Italy <span>Possible. Not promised</span></li>
         </ul>
         <p style="margin-top:22px">
-          <a class="btn btn-ink" href="/enquire?destination=other">Tell us where <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ink" href="/enquire?destination=mallorca">Tell us Mallorca <span class="arr" aria-hidden="true">→</span></a>
         </p>
       </article>
     </div>

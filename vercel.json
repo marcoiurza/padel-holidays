@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
+  "rewrites": [
+    { "source": "/q/:token", "destination": "/q/_/index.html" }
+  ],
+  "redirects": [
+    { "source": "/destinations/spain", "destination": "/destinations/costa-blanca", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

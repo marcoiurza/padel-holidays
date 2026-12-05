@@ -1,0 +1,33 @@
+name = "padel-holidays-api"
+main = "src/index.ts"
+compatibility_date = "2026-03-10"
+compatibility_flags = ["nodejs_compat"]
+
+# Fail closed. Local `.dev.vars` sets ENVIRONMENT=development.
+[vars]
+ENVIRONMENT = "production"
+SITE_URL = "https://padel-holidays.com"
+EMAIL_FROM = "Padel Holidays <hello@padel-holidays.com>"
+NOTIFY_EMAIL = "hello@padel-holidays.com"
+COMPANY_NAME = "Iurza Consulting Limited"
+COMPANY_ADDRESS = "[Registered office address to confirm]"
+DEPOSIT_PERCENT = "30"
+BALANCE_DUE_DAYS = "60"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "padel-holidays"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Optional. Create with `wrangler kv namespace create RATE_LIMIT` and paste the id.
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "replace-with-kv-namespace-id"
+
+[triggers]
+crons = ["0 8 * * *"]
+
+# Workers AI is optional. Uncomment when the account has it enabled.
+# [ai]
+# binding = "AI"

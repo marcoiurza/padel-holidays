@@ -1,0 +1,129 @@
+---
+import { addOns, apiBase } from "../data/site";
+---
+
+<div class="chat" data-api={apiBase}>
+  <button class="chat-launcher btn btn-lime" type="button" aria-expanded="false" aria-controls="chat-panel">Ask</button>
+  <div class="chat-panel" id="chat-panel" hidden>
+    <div class="chat-head">
+      <p><b>Ask Padel Holidays</b><br /><span>Prices beyond the published from-price wait for a quote.</span></p>
+      <button type="button" class="chat-close" aria-label="Close chat">Close</button>
+    </div>
+    <div class="chat-log" role="log" aria-live="polite"></div>
+    <form class="chat-form">
+      <label class="sr" for="chat-input">Message</label>
+      <input id="chat-input" name="message" autocomplete="off" placeholder="Ask about Watamu, dates, the deposit…" />
+      <button class="btn btn-ink" type="submit">Send</button>
+    </form>
+    <form class="chat-handoff stack" hidden>
+      <p>Leave this and a person drafts the quote. Nothing is charged.</p>
+      <label>Name<input name="name" required /></label>
+      <label>Email<input name="email" type="email" required /></label>
+      <label>WhatsApp<input name="whatsapp" required /></label>
+      <label>Destination
+        <select name="destination" required>
+          <option value="watamu">Watamu</option>
+          <option value="costa-blanca">Costa Blanca</option>
+          <option value="mallorca">Mallorca, later</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Format
+        <select name="format" required>
+          <option value="full-match">Full Match</option>
+          <option value="quick-set">Quick Set</option>
+          <option value="golden-point">Golden Point</option>
+        </select>
+      </label>
+      <label>Dates<input name="datesOrMonth" required /></label>
+      <label>Group size<input name="groupSize" type="number" min="8" value="8" required /></label>
+      <label>Occasion
+        <select name="occasion"><option value="friends">Friends</option><option value="celebration">Celebration</option><option value="team">Team</option></select>
+      </label>
+      <fieldset>
+        <legend>Add-ons</legend>
+        {addOns.map((item) => <label class="check"><input type="checkbox" name="addOns" value={item.id} /> {item.label}</label>)}
+      </fieldset>
+      <label class="check"><input type="checkbox" name="consent" required /> Store this so you can reply.</label>
+      <button class="btn btn-lime" type="submit">Send to the booking flow</button>
+    </form>
+  </div>
+</div>
+<script>
+  const root = document.querySelector(".chat");
+  if (root instanceof HTMLElement) {
+    const api = root.dataset.api || "";
+    const launcher = root.querySelector(".chat-launcher");
+    const panel = root.querySelector(".chat-panel");
+    const log = root.querySelector(".chat-log");
+    const form = root.querySelector(".chat-form");
+    const handoff = root.querySelector(".chat-handoff");
+    let sessionId = sessionStorage.getItem("ph-chat") || "";
+    const add = (role: string, text: string) => {
+      const p = document.createElement("p");
+      p.className = role === "user" ? "chat-user" : "chat-bot";
+      p.textContent = text;
+      log?.append(p);
+      if (log instanceof HTMLElement) log.scrollTop = log.scrollHeight;
+    };
+    add("assistant", "Ask a question, or say you want a quote. I won't invent a Spain price or a Golden Point price.");
+    launcher?.addEventListener("click", () => {
+      const open = panel instanceof HTMLElement && panel.hidden;
+      if (panel instanceof HTMLElement) panel.hidden = !open;
+      if (launcher instanceof HTMLButtonElement) launcher.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    root.querySelector(".chat-close")?.addEventListener("click", () => {
+      if (panel instanceof HTMLElement) panel.hidden = true;
+      if (launcher instanceof HTMLButtonElement) launcher.setAttribute("aria-expanded", "false");
+    });
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = form.querySelector("input");
+      if (!(input instanceof HTMLInputElement)) return;
+      const message = input.value.trim();
+      if (!message) return;
+      add("user", message);
+      input.value = "";
+      if (/quote|book|price me|how do i book/i.test(message) && handoff instanceof HTMLElement) handoff.hidden = false;
+      const res = await fetch(`${api}/api/chat`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ sessionId, message })
+      });
+      const body = await res.json().catch(() => ({}));
+      if (body.sessionId) {
+        sessionId = body.sessionId;
+        sessionStorage.setItem("ph-chat", sessionId);
+      }
+      add("assistant", body.reply || body.error || "The assistant is not reachable.");
+    });
+    handoff?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!(handoff instanceof HTMLFormElement)) return;
+      const data = new FormData(handoff);
+      const res = await fetch(`${api}/api/chat`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          handoff: {
+            name: data.get("name"),
+            email: data.get("email"),
+            whatsapp: data.get("whatsapp"),
+            destination: data.get("destination"),
+            format: data.get("format"),
+            datesOrMonth: data.get("datesOrMonth"),
+            groupSize: Number(data.get("groupSize")),
+            occasion: data.get("occasion"),
+            addOns: data.getAll("addOns"),
+            consent: data.get("consent") === "on",
+            source: "chat"
+          }
+        })
+      });
+      const body = await res.json().catch(() => ({}));
+      add("assistant", body.reply || body.error || "That didn't save.");
+      if (res.ok) handoff.hidden = true;
+    });
+  }
+</script>

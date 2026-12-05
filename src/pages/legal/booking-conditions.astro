@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { metaFor } from "../../data/site";
+import { helloEmail, metaFor, minGroup, seller, sellerAddress } from "../../data/site";
 const meta = metaFor("/legal/booking-conditions");
 ---
 
@@ -13,29 +13,34 @@ const meta = metaFor("/legal/booking-conditions");
   </header>
   <section class="prose" style="padding-top:0">
     <div class="draft-flag measure">
-      <strong>DRAFT. Not in force. Do not take a booking against this page.</strong>
-      <p>A travel lawyer needs to write the real conditions for the company that will sell the trips. Last touched 5 December 2026. This is not legal advice.</p>
+      <strong>DRAFT. Pending lawyer review. Not a finished contract.</strong>
+      <p>
+        The commercial rules below are what the owner confirmed on 5 December 2026. A lawyer still has to turn them into conditions you can rely on. This page is not legal advice, and it offers no financial protection of any kind.
+      </p>
     </div>
     <div class="measure stack">
-      <h2>What a finished version has to decide</h2>
+      <h2>Who you contract with</h2>
+      <p>{seller}. Registered office: <span class="ph">{sellerAddress}</span>. Contact {helloEmail}.</p>
+      <h2>What you are booking</h2>
+      <p>A private group trip. Minimum {minGroup} people. No fixed public departures. The quote names the place, the format, the dates, the inclusions and the add-ons. Flights are not sold and are not included.</p>
+      <p>Published from-prices are not your price. Watamu Full Match is published from EUR 2,000 per person. Costa Blanca from-prices are not published yet. Golden Point has no published price. The figure on an approved quote is the one that can be paid.</p>
+      <h2>Payment</h2>
       <ul class="legal-list">
-        <li>Who the contract is with: <span class="ph">[company to confirm]</span>.</li>
-        <li>Whether that company is the organiser, or an agent for a partner who is. Not decided.</li>
-        <li>Deposit: <span class="ph">[percentage to set]</span>. Not collected here.</li>
-        <li>Balance: <span class="ph">[when it is due]</span>.</li>
-        <li>Minimum numbers, and the date guests are told if a departure does not run: <span class="ph">[to set]</span>.</li>
-        <li>What is refunded, and what is not. A blanket “non-refundable” line is not acceptable as a draft we would ship.</li>
-        <li>Changes by us, changes by you, and what happens if a supplier fails.</li>
-        <li>Flights stay outside the contract. Guests book their own.</li>
-        <li>Insurance the guest must hold. Kenya entry rules only after they are verified.</li>
-        <li>Complaints: where they go, and how fast.</li>
+        <li>30% deposit to confirm, by card, through Stripe, and only after you accept a quote the owner has approved.</li>
+        <li>The balance is due 60 days before departure.</li>
+        <li>If you accept inside that 60-day window, the full trip price is charged then.</li>
+        <li>The assistant can draft a quote. It cannot send a payment link. The owner approves first.</li>
       </ul>
+      <h2>Cancellation</h2>
+      <ul class="legal-list">
+        <li>The deposit is non-refundable.</li>
+        <li>Within 60 days of departure, 100% of the trip price is charged.</li>
+      </ul>
+      <p>A lawyer needs to write what happens if we cancel, if a supplier fails, or if the group changes size. Those clauses are not here yet. Do not treat this draft as covering them.</p>
       <h2>Financial protection</h2>
-      <p>
-        These conditions do not offer financial protection. They do not mention a bond, a trust account, or a scheme you can claim on. No such cover is in place. Do not add a sentence that implies it. When cover exists, a lawyer writes the sentence, and only then does it appear.
-      </p>
-      <h2>Prices</h2>
-      <p>Website figures in a dashed box are placeholders. The only price that counts is one written for that group, with inclusions and exclusions listed. Until that quote exists, there is nothing to pay.</p>
+      <p>None is offered. These conditions do not describe a bond, a trust, ATOL, or insolvency cover. Do not add a sentence that implies any of that.</p>
+      <h2>Included in a from-price</h2>
+      <p>Accommodation, daily coaching, court time, breakfast, airport transfers, and a welcome dinner or social. Add-ons (private chef dinner, party setup and decorations, photographer, mini tournament with prizes, excursions) are priced on the quote only.</p>
     </div>
   </section>
 </Base>
