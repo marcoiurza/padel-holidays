@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { programmeNotice } from "../../data/offer";
 import { apiBase } from "../../data/site";
 
 export function getStaticPaths() {
@@ -19,7 +20,7 @@ const { token } = Astro.params;
 >
   <section>
     <p class="tag"><i></i>Quote</p>
-    <div id="quote-root" data-api={apiBase} data-token={token}>
+    <div id="quote-root" data-api={apiBase} data-token={token} data-notice={programmeNotice}>
       <p>Loading the quote…</p>
     </div>
   </section>
@@ -38,20 +39,32 @@ const { token } = Astro.params;
       const addOns = (quote.addOns as { label: string; cents: number }[]) || [];
       box.innerHTML = `
         <h1 class="disp" style="font-size:clamp(48px,7vw,96px);margin:12px 0">${esc(quote.reference)}</h1>
-        <p class="lede">${esc(quote.destination)} · ${esc(quote.format)} · ${esc(quote.departureDate)} · ${esc(quote.nights)} nights · ${esc(quote.groupSize)} people</p>
+        <p class="lede">${esc(quote.destination)} · ${esc(quote.format)} · ${esc(quote.departureDate)} · ${esc(quote.days)} days of padel · ${esc(quote.groupSize)} people</p>
         <ul class="rows" style="margin-top:28px">
           ${lines.map((line) => `<li>${esc(line.label)} × ${esc(line.quantity)}<span>EUR ${(line.unitCents / 100).toLocaleString("en-GB")}</span></li>`).join("")}
           ${addOns.map((line) => `<li>${esc(line.label)}<span>EUR ${(line.cents / 100).toLocaleString("en-GB")}</span></li>`).join("")}
         </ul>
         <div class="two" style="margin-top:22px">
           <article class="panel"><p class="tag"><i></i>Per person</p><h2 style="font-size:42px;margin-top:8px">${esc(quote.perPerson)}</h2></article>
-          <article class="panel" style="background:#D6F04A"><p class="tag"><i></i>Due now · ${quote.payKind === "full" ? "full amount" : esc(quote.depositPercent) + "%"}</p><h2 style="font-size:42px;margin-top:8px">${esc(quote.dueNow)}</h2><p>Group total ${esc(quote.total)}. Flights not included.</p></article>
+          <article class="panel" style="background:#D6F04A"><p class="tag"><i></i>Due now · ${quote.payKind === "full" ? "full programme amount" : esc(quote.depositPercent) + "% of the programme"}</p><h2 style="font-size:42px;margin-top:8px">${esc(quote.dueNow)}</h2><p>Programme total ${esc(quote.total)}. Accommodation is not included.</p></article>
         </div>
-        <p class="note sand-note" style="margin-top:16px">${esc(quote.cancellation)}</p>
+        <p class="note sand-note" style="margin-top:16px">${esc(box.dataset.notice || "")}</p>
+        <p class="note" style="margin-top:16px">${esc(quote.cancellation)}</p>
+        <label>Venue booking reference<input id="venue-ref" name="venueBookingReference" autocomplete="off" /></label>
+        <label class="check"><input id="book-direct" type="checkbox" /> I confirm in writing that I will book accommodation direct with the venue. Padel Holidays will not book it.</label>
         <p id="quote-error" role="alert" hidden></p>
-        <p style="margin-top:18px"><button class="btn btn-lime" type="button" id="accept">Accept and pay <span class="arr" aria-hidden="true">→</span></button></p>`;
+        <p style="margin-top:18px"><button class="btn btn-lime" type="button" id="accept">Accept and pay the programme <span class="arr" aria-hidden="true">→</span></button></p>`;
       box.querySelector("#accept")?.addEventListener("click", async () => {
-        const res = await fetch(`${api}/api/quotes/${fromPath}/accept`, { method: "POST" });
+        const venue = box.querySelector("#venue-ref");
+        const direct = box.querySelector("#book-direct");
+        const res = await fetch(`${api}/api/quotes/${fromPath}/accept`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            venueBookingReference: venue instanceof HTMLInputElement ? venue.value : "",
+            bookDirectConfirmation: direct instanceof HTMLInputElement ? direct.checked : false
+          })
+        });
         const body = await res.json().catch(() => ({}));
         if (!res.ok || !body.url) {
           const err = box.querySelector("#quote-error");

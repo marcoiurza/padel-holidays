@@ -71,7 +71,7 @@ Worker vars in `wrangler.toml` (not secret):
 | `EMAIL_FROM` | Resend from address. Must be a verified domain. |
 | `NOTIFY_EMAIL` | `hello@padel-holidays.com` |
 | `COMPANY_NAME` | Iurza Consulting Limited |
-| `COMPANY_ADDRESS` | Replace the placeholder when the registered office is confirmed. |
+| `COMPANY_ADDRESS` | 205 Burhill House, Greyhound Parade, London, England, SW17 0RD. Company number 14219143. |
 | `DEPOSIT_PERCENT` | 30 |
 | `BALANCE_DUE_DAYS` | 60 |
 
@@ -190,8 +190,8 @@ Resend is the sender when `RESEND_API_KEY` is set. Verify `hello@padel-holidays.
 ## Go-live checklist
 
 - [ ] Lawyer has replaced the draft booking conditions, terms and privacy notice.
-- [ ] Registered office is filled in. The placeholder is gone.
-- [x] From-prices are published: Costa Blanca Quick Set EUR 1,450 (4 nights), Costa Blanca Full Match EUR 1,950, Watamu Full Match EUR 2,550. Golden Point stays quote only.
+- [x] Registered office is 205 Burhill House, Greyhound Parade, London, England, SW17 0RD. Company number 14219143.
+- [ ] Padel-only from-prices are still TBC (`from €TBC`, per person, accommodation not included). Golden Point stays quote only. Do not publish a combined stay-plus-padel figure.
 - [ ] `ENVIRONMENT=production`, Turnstile site key and secret set.
 - [ ] Email Routing receives `hello@padel-holidays.com`.
 - [ ] Resend (or the chosen sender) delivers from that domain. Send a test enquiry.

@@ -7,6 +7,7 @@ import {
   FORMAT_LABEL,
   OCCASIONS,
   formatAllowsDestination,
+  isStayOrTransportSale,
   type AddOnId,
   type DestinationId,
   type FormatId,
@@ -19,6 +20,7 @@ import { enquiryGuestMail, enquiryOpsMail, quoteReadyMail, depositPaidMail, send
 import { balanceDueDays, depositPercent, siteUrl, type Env } from "./env";
 import { openApi } from "./openapi";
 import { createCheckout, verifyStripeSignature } from "./stripe";
+import { programmeNotice, stayGateRequired } from "../../src/data/offer";
 import { daysUntil, euros, hmacHex, id, isoNow, json, timingSafeEqual, todayUTC, token } from "./util";
 
 interface EnquiryBody {
@@ -33,6 +35,7 @@ interface EnquiryBody {
   email?: string;
   whatsapp?: string;
   notes?: string;
+  accommodationStatus?: string;
   consent?: boolean;
   turnstileToken?: string;
   source?: string;
@@ -90,8 +93,8 @@ async function createEnquiry(request: Request, env: Env) {
   const reference = await nextReference(env, year);
   const created = isoNow();
   await env.DB.prepare(
-    `INSERT INTO enquiries (id, reference, destination, format, dates_or_month, group_size, occasion, add_ons, budget, name, email, whatsapp, notes, consent, source, status, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 'new', ?)`
+    `INSERT INTO enquiries (id, reference, destination, format, dates_or_month, group_size, occasion, add_ons, budget, name, email, whatsapp, notes, accommodation_status, consent, source, status, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 'new', ?)`
   )
     .bind(
       enquiryId,
@@ -107,6 +110,7 @@ async function createEnquiry(request: Request, env: Env) {
       body.email!.trim().toLowerCase(),
       body.whatsapp!.trim(),
       blank(body.notes),
+      blank(body.accommodationStatus),
       body.source === "chat" ? "chat" : "web",
       created
     )
@@ -127,6 +131,7 @@ async function createEnquiry(request: Request, env: Env) {
     ...enquiry,
     addOns: addOns.map((item) => ADD_ON_LABEL[item]).join(", "),
     notes: body.notes?.trim() || "",
+    accommodation: body.accommodationStatus?.trim() || "Not given",
     whatsapp: body.whatsapp!.trim(),
     budget: body.budget?.trim() || ""
   }));
@@ -153,6 +158,9 @@ function validateEnquiry(body: EnquiryBody) {
   if (!body.whatsapp || body.whatsapp.trim().length < 6) fields.whatsapp = "WhatsApp number is required";
   if (body.consent !== true) fields.consent = "Consent is required";
   if (body.addOns && !Array.isArray(body.addOns)) fields.addOns = "Add-ons must be a list";
+  if (body.accommodationStatus && !["booked", "book-direct", "not-yet"].includes(body.accommodationStatus)) {
+    fields.accommodationStatus = "Say whether accommodation is booked";
+  }
   return fields;
 }
 
@@ -226,6 +234,7 @@ async function publicQuote(quoteToken: string, env: Env) {
     format: FORMAT_LABEL[quote.format as FormatId] ?? quote.format,
     departureDate: quote.departure_date,
     nights: quote.nights,
+    days: quote.nights,
     groupSize: quote.group_size,
     perPerson: euros(quote.per_person_cents),
     perPersonCents: quote.per_person_cents,
@@ -240,7 +249,10 @@ async function publicQuote(quoteToken: string, env: Env) {
     depositPercent: fullNow ? 100 : percent,
     currency: "EUR",
     flightsIncluded: false,
-    cancellation: "Deposit is non-refundable. Within 60 days of departure the trip price is charged in full. Booking conditions are still a draft for a lawyer. No financial protection is offered.",
+    cancellation: "Deposit is non-refundable. Within 60 days of departure the programme price is charged in full. Booking conditions are still a draft for a lawyer.",
+    programmeNotice,
+    stayGateRequired: stayGateRequired(today),
+    priceNote: "per person, accommodation not included",
     booking
   });
 }
@@ -253,6 +265,22 @@ async function acceptQuote(quoteToken: string, request: Request, env: Env) {
     .first<QuoteRow>();
   if (!quote || quote.status !== "approved") return json({ error: "This quote cannot be accepted" }, 409);
   const today = await currentDay(env);
+  const payload = (await request.json().catch(() => ({}))) as {
+    venueBookingReference?: string;
+    bookDirectConfirmation?: boolean;
+  };
+  const venueRef = String(payload.venueBookingReference || "").trim();
+  const bookDirect = payload.bookDirectConfirmation === true;
+  const overridden = Number(quote.stay_gate_override) === 1;
+  if (stayGateRequired(today) && !overridden && venueRef.length < 3 && !bookDirect) {
+    return json(
+      {
+        error: "Before 6 April 2027, send a venue booking reference or confirm in writing that you will book accommodation direct.",
+        stayGate: true
+      },
+      400
+    );
+  }
   const fullNow = daysUntil(today, quote.departure_date) < balanceDueDays(env);
   const percent = depositPercent(env);
   const dueNow = fullNow ? quote.total_cents : Math.round((quote.total_cents * percent) / 100);
@@ -263,7 +291,7 @@ async function acceptQuote(quoteToken: string, request: Request, env: Env) {
   // Checkout first. A Stripe failure must leave the quote approved so the guest can retry.
   const checkout = await createCheckout(env, {
     amountCents: amount,
-    name: `Padel Holidays ${kind === "full" ? "payment" : "deposit"} ${quote.reference}`,
+    name: `Padel Holidays padel programme ${kind === "full" ? "payment" : "deposit"} ${quote.reference}`,
     email: quote.email,
     successUrl: `${siteUrl(env)}/q/${quoteToken}?paid=1`,
     cancelUrl: `${siteUrl(env)}/q/${quoteToken}?cancelled=1`,
@@ -274,8 +302,8 @@ async function acceptQuote(quoteToken: string, request: Request, env: Env) {
   const created = isoNow();
   await env.DB.batch([
     env.DB.prepare(
-      `INSERT INTO bookings (id, quote_id, enquiry_id, reference, departure_date, nights, group_size, currency, total_cents, deposit_cents, balance_cents, deposit_status, balance_status, status, pay_kind, stripe_deposit_session_id, accepted_at, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 'eur', ?, ?, ?, 'unpaid', ?, 'accepted', ?, ?, ?, ?)`
+      `INSERT INTO bookings (id, quote_id, enquiry_id, reference, departure_date, nights, group_size, currency, total_cents, deposit_cents, balance_cents, deposit_status, balance_status, status, pay_kind, stripe_deposit_session_id, venue_booking_reference, book_direct_confirmed, stay_gate_overridden, accepted_at, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'eur', ?, ?, ?, 'unpaid', ?, 'accepted', ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
       bookingId,
       quote.id,
@@ -290,6 +318,9 @@ async function acceptQuote(quoteToken: string, request: Request, env: Env) {
       "unpaid",
       kind,
       checkout.id,
+      venueRef || null,
+      bookDirect ? 1 : 0,
+      overridden ? 1 : 0,
       created,
       created
     ),
@@ -428,6 +459,12 @@ async function admin(request: Request, env: Env, url: URL) {
   if (url.pathname === "/api/admin/quotes" && request.method === "POST") return createQuote(request, env);
   const approve = url.pathname.match(/^\/api\/admin\/quotes\/([^/]+)\/approve$/);
   if (approve && request.method === "POST") return approveQuote(approve[1], env);
+  const stayOverride = url.pathname.match(/^\/api\/admin\/quotes\/([^/]+)\/stay-override$/);
+  if (stayOverride && request.method === "POST") {
+    const updated = await env.DB.prepare(`UPDATE quotes SET stay_gate_override = 1 WHERE id = ?`).bind(stayOverride[1]).run();
+    if (!updated.meta.changes) return json({ error: "Quote not found" }, 404);
+    return json({ id: stayOverride[1], stayGateOverride: true });
+  }
   const balance = url.pathname.match(/^\/api\/admin\/bookings\/([^/]+)\/balance-link$/);
   if (balance && request.method === "POST") return manualBalance(balance[1], env);
   if (url.pathname === "/api/admin/cron" && request.method === "POST" && env.ENVIRONMENT === "test") {
@@ -465,6 +502,8 @@ async function createQuote(request: Request, env: Env) {
   const lineItems = Array.isArray(body.lineItems) ? body.lineItems : [];
   const addOns = Array.isArray(body.addOns) ? body.addOns : [];
   if (!lineItems.length) return json({ error: "Add at least one line item" }, 400);
+  const soldStay = [...lineItems.map((item) => item.label), ...addOns.map((item) => item.label)].find((label) => isStayOrTransportSale(label || ""));
+  if (soldStay) return json({ error: "Quotes can contain programme services only. Accommodation, flights, airport transfers, breakfast and car hire are not sold." }, 400);
   const itemsTotal = lineItems.reduce((sum, item) => sum + Math.round(item.quantity) * Math.round(item.unitCents), 0);
   const addOnTotal = addOns.reduce((sum, item) => sum + Math.round(item.cents || 0), 0);
   const total = itemsTotal + addOnTotal;
@@ -529,7 +568,7 @@ async function manualBalance(bookingId: string, env: Env) {
   if (booking.balance_cents <= 0 || booking.balance_status === "paid") return json({ error: "No balance due" }, 409);
   const checkout = await createCheckout(env, {
     amountCents: booking.balance_cents,
-    name: `Padel Holidays balance ${booking.reference}`,
+    name: `Padel Holidays padel programme balance ${booking.reference}`,
     email: booking.email,
     successUrl: `${siteUrl(env)}/q/balance?paid=1`,
     cancelUrl: `${siteUrl(env)}/enquire`,
@@ -559,6 +598,7 @@ interface QuoteRow {
   total_cents: number;
   notes: string | null;
   status: string;
+  stay_gate_override?: number;
   reference: string;
   destination: DestinationId;
   format: FormatId;

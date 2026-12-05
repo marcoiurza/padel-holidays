@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, inclusions, metaFor, minGroup, photos, watamuFromPrice } from "../../data/site";
+import OfferSplit from "../../components/OfferSplit.astro";
+import { formats, fromPrice, metaFor, minGroup, photos, priceNote } from "../../data/site";
 
 const meta = metaFor("/trips");
 const pictures = [photos.court, photos.dinner, photos.sunset];
@@ -34,13 +35,11 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
             />
             <div class="shade" aria-hidden="true"></div>
             <span class="pill">{format.name}</span>
-            <span class="len">{format.nights}</span>
+            <span class="len">{format.days}</span>
             <h2><a href={`/trips/${format.slug}`}>{format.name}</a></h2>
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
-              {format.slug === "full-match" && <span>CB EUR 1,950 · Watamu EUR 2,550</span>}
-              {format.slug === "golden-point" && <span>Quote only</span>}
-              {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
+              {format.slug === "golden-point" ? <span>Quote only</span> : <span>{fromPrice}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{pictures[index].credit}</p>
@@ -48,19 +47,15 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
         ))
       }
     </div>
-    <p class="note">Costa Blanca Quick Set is {costaBlancaQuickSetPrice} for 4 nights. Full Match is {costaBlancaFullMatchPrice} on the Costa Blanca and {watamuFromPrice} in Watamu. Golden Point has no price here. Flights are never included. Private groups, minimum {minGroup}.</p>
+    <p class="note">Quick Set is 3–4 days. Full Match is 6–7 days. Both are {fromPrice}, {priceNote}. Golden Point has no price here. Private groups, minimum {minGroup}.</p>
   </section>
 
   <section>
     <div class="sh">
-      <h2>In the from-price.</h2>
-      <p>The same list everywhere a from-price is published. Add-ons are extra, and only on the quote.</p>
+      <h2>What the programme covers.</h2>
+      <p>The same list on every format. Add-ons are extra, and only on the quote.</p>
     </div>
-    <ul class="rows">
-      {inclusions.map((item) => <li>Included <span>{item}</span></li>)}
-      <li>Not included <span>Flights</span></li>
-      <li>Add-ons, quote only <span>Chef dinner, party setup, photographer, mini tournament, excursions</span></li>
-    </ul>
+    <OfferSplit />
     <p style="margin-top:28px"><a class="btn btn-ink" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a></p>
   </section>
 </Base>

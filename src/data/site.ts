@@ -1,12 +1,12 @@
-/** Published from-prices, 5 Dec 2026. Per person, minimum 8, flights excluded. */
+/** Padel programme only. Prices live in ./offer.ts. */
 import { album } from "./album";
+import { fromPrice, included, notIncludedBookDirect, priceQualifier, programmeNotice, proposition, seller as offerSeller, sellerAddress as offerAddress } from "./offer";
 import { reviewAverage, reviewCount, reviews } from "./reviews";
 
 export const siteUrl = "https://padel-holidays.com";
 export const siteName = "Padel Holidays";
-export const slogan = "The group trip, sorted.";
-export const promise =
-  "Great place to stay. Great padel. Nobody left to sort anything out.";
+export const slogan = "We run the padel. You pick where to stay.";
+export const promise = proposition;
 
 /** Preview unless a launch build sets PUBLIC_PREVIEW=false. */
 export const isPreview = import.meta.env.PUBLIC_PREVIEW !== "false";
@@ -15,31 +15,22 @@ export const isPreview = import.meta.env.PUBLIC_PREVIEW !== "false";
 export const apiBase = (import.meta.env.PUBLIC_API_BASE ?? "").replace(/\/$/, "");
 export const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
-export const seller = "Iurza Consulting Limited";
-export const sellerAddress = "[Registered office address to confirm]";
+export const seller = offerSeller;
+export const sellerAddress = offerAddress;
 export const helloEmail = "hello@padel-holidays.com";
 export const whatsappPlaceholder = "[WhatsApp Business number to come]";
 export const minGroup = 8;
-export const watamuFromPrice = "From EUR 2,550 pp";
-export const costaBlancaQuickSetPrice = "From EUR 1,450 pp";
-export const costaBlancaFullMatchPrice = "From EUR 1,950 pp";
+export const watamuFromPrice = fromPrice;
+export const costaBlancaQuickSetPrice = fromPrice;
+export const costaBlancaFullMatchPrice = fromPrice;
+export const priceNote = priceQualifier;
+export { programmeNotice, fromPrice };
 
-export const inclusions = [
-  "Accommodation",
-  "Daily coaching",
-  "Court time",
-  "Breakfast",
-  "Airport transfers",
-  "A welcome dinner or social"
-];
+export const inclusions = [...included];
 
-export const addOns = [
-  { id: "private-chef", label: "Private chef dinner" },
-  { id: "party-setup", label: "Party setup and decorations" },
-  { id: "photographer", label: "Photographer" },
-  { id: "tournament", label: "Mini tournament with prizes" },
-  { id: "excursion", label: "Excursion (safari, boat trip, or similar)" }
-] as const;
+export const notIncluded = [...notIncludedBookDirect];
+
+export { addOns } from "./offer";
 
 export const instagram = "https://www.instagram.com/padel.holidays/";
 
@@ -107,7 +98,7 @@ export const oscarPortrait = {
 export interface Format {
   slug: string;
   name: string;
-  nights: string;
+  days: string;
   card: string;
   lede: string;
   photo: PhotoKey | null;
@@ -122,17 +113,17 @@ export const formats: Format[] = [
   {
     slug: "quick-set",
     name: "Quick Set",
-    nights: "4 nights",
-    card: "Four nights of padel, sun and a long lunch.",
-    lede: "You arrive, you play, you eat together once, you go home before anyone has to become the travel agent.",
+    days: "3–4 days",
+    card: "Three or four days of padel, and one welcome dinner.",
+    lede: "A short programme. You book the stay. We run the padel.",
     photo: "court",
     tone: "sand",
     fits: "Costa Blanca, and later European spots such as Mallorca. Not Watamu.",
     included: inclusions,
     excluded: [
-      "Flights",
+      ...notIncluded,
       "Watamu. Quick Set does not run in Kenya",
-      "Chef dinners, decorations, a photographer, a tournament, excursions. Those are add-ons, priced on the quote"
+      "Party setup, a photographer, a tournament, and padel-side experiences are add-ons, priced on the quote"
     ],
     shape: [
       { t: "Day 1", d: "Land, drop bags, hit once if the light is still good. Dinner is your own unless the quote says otherwise." },
@@ -143,29 +134,26 @@ export const formats: Format[] = [
   {
     slug: "full-match",
     name: "Full Match",
-    nights: "7 nights",
-    card: "A week. Coaching every day, court time, and a welcome dinner.",
-    lede: "Seven nights. Watamu is from EUR 2,550 per person. Costa Blanca is from EUR 1,950 per person.",
+    days: "6–7 days",
+    card: "Six or seven days of padel, with a host and a welcome dinner.",
+    lede: `Six or seven days of padel. Watamu and the Costa Blanca are ${fromPrice}, ${priceQualifier}.`,
     photo: "dinner",
     tone: "ink",
     fits: "Watamu, or Costa Blanca. One place per quote.",
     included: inclusions,
-    excluded: [
-      "Flights",
-      "Add-ons, priced only when they are written on the quote"
-    ],
+    excluded: [...notIncluded, "Add-ons, priced only when they are written on the quote"],
     shape: [
       { t: "Morning", d: "Courts booked. Coffee already there. Play before the day gets away from you." },
       { t: "Middle", d: "Time off. Beach, town, or nothing. The host is not filling every hour." },
-      { t: "Evening", d: "Some nights you eat together. The quote says which nights, and what is paid." }
+      { t: "Evening", d: "The welcome dinner or social is in the programme. Other meals are yours." }
     ]
   },
   {
     slug: "golden-point",
     name: "Golden Point",
-    nights: "Private premium",
+    days: "Quote only",
     card: "The private one. No price on the site. Quote only.",
-    lede: "A private premium trip for a group that wants more than the from-price week. There is no number on this page.",
+    lede: "A private programme for a group that wants more than the published formats. There is no number on this page.",
     photo: "sunset",
     tone: "photo",
     fits: "Watamu or Costa Blanca. The quote says which, and what is in it.",
@@ -180,7 +168,7 @@ export const formats: Format[] = [
       "Anything you did not accept in writing"
     ],
     shape: [
-      { t: "Arrival", d: "The host meets you. Rooms are already decided. You are not doing the rooming list in the car." },
+      { t: "Arrival", d: "You have booked where you are staying. The host meets you for the padel." },
       { t: "The days", d: "Play, eat, swim, repeat. One day is for the trip inland. Which day depends on the group and the operator." },
       { t: "The last morning", d: "A slow one. Then the airport, with the timings already sent." }
     ]
@@ -190,15 +178,15 @@ export const formats: Format[] = [
 export const tiers = [
   {
     name: "Essential",
-    line: "A comfortable stay. People share rooms. Same courts, same host."
+    line: "The programme. Coaching, courts, a host. You book the stay."
   },
   {
     name: "Classic",
-    line: "A better room plan, agreed before anyone pays. Same padel."
+    line: "The same programme, with the social events the quote names."
   },
   {
     name: "Signature",
-    line: "The best stay we use in that place. Singles where we can. Same padel."
+    line: "A private programme. Golden Point. Still no accommodation in the price."
   }
 ] as const;
 
@@ -207,31 +195,31 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/",
     title: "Padel Holidays · The group trip, sorted.",
     description:
-      "Private group padel trips to Watamu and the Costa Blanca. Minimum 8. Watamu Full Match from EUR 2,550 pp, flights not included."
+      "Private group padel programmes in Watamu and on the Costa Blanca. We run the padel. You book the stay. From-prices are not set yet."
   },
   {
     path: "/how-it-works",
     title: "How it works · Padel Holidays",
     description:
-      "Tell us about the group, get one price per person in writing, then turn up and play. The host handles courts, rooms and dinners."
+      "Tell us about the group, get a programme quote, then turn up and play. You book the stay. The host runs the padel."
   },
   {
     path: "/trips",
     title: "Trip formats · Padel Holidays",
     description:
-      "Quick Set from EUR 1,450 pp, Full Match from EUR 1,950 pp on the Costa Blanca and EUR 2,550 pp in Watamu. Golden Point is quote only."
+      "Quick Set is 3–4 days of padel. Full Match is 6–7 days. Golden Point is quote only. From-prices are placeholders until they are set. Accommodation is not included."
   },
   {
     path: "/trips/quick-set",
-    title: "Quick Set · 4 nights · Padel Holidays",
+    title: "Quick Set · 3–4 days · Padel Holidays",
     description:
-      "4 nights on the Costa Blanca, from EUR 1,450 pp. Not offered in Kenya. Flights not included. Minimum 8."
+      "3–4 days of padel on the Costa Blanca. Not offered in Kenya. Accommodation is not included. Minimum 8."
   },
   {
     path: "/trips/full-match",
-    title: "Full Match · 7 nights · Padel Holidays",
+    title: "Full Match · 6–7 days · Padel Holidays",
     description:
-      "Seven nights. Watamu from EUR 2,550 pp. Costa Blanca from EUR 1,950 pp. Flights not included. Private groups of 8 or more."
+      "6–7 days of padel in Watamu or on the Costa Blanca. Accommodation is not included. Private groups of 8 or more."
   },
   {
     path: "/trips/golden-point",
@@ -249,13 +237,25 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/destinations/watamu",
     title: "Watamu, Kenya · Padel Holidays",
     description:
-      "7-night Full Match from EUR 2,550 pp. Flights not included. Quick Set is not offered. Golden Point is quote only. Entry rules marked verify."
+      "Full Match is 6–7 days of padel. You book the stay. Quick Set is not offered. Golden Point is quote only. Entry rules marked verify."
   },
   {
     path: "/destinations/costa-blanca",
     title: "Costa Blanca, Spain · Padel Holidays",
     description:
-      "Orihuela Costa and Torrevieja. Fly into Alicante. Quick Set from EUR 1,450 pp for 4 nights. Full Match from EUR 1,950 pp. Flights not included."
+      "Orihuela Costa and Torrevieja. Fly into Alicante. Quick Set is 3–4 days of padel. Full Match is 6–7 days. Accommodation is not included."
+  },
+  {
+    path: "/destinations/watamu/where-to-stay",
+    title: "Where to stay in Watamu · Padel Holidays",
+    description:
+      "General guidance for booking a stay in Watamu yourself. Padel Holidays does not book or charge for accommodation."
+  },
+  {
+    path: "/destinations/costa-blanca/where-to-stay",
+    title: "Where to stay on the Costa Blanca · Padel Holidays",
+    description:
+      "General guidance for booking a stay on the Costa Blanca yourself. Padel Holidays does not book or charge for accommodation."
   },
   {
     path: "/destinations/coming-soon",
@@ -267,13 +267,13 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/groups",
     title: "Groups and celebrations · Padel Holidays",
     description:
-      "Birthdays, stags, hens, friends. Beginners included. One link to forward to the group chat, then one price per person."
+      "Birthdays, stags, hens, friends. Beginners included. One link for the group chat, then a programme quote. The stay is booked direct."
   },
   {
     path: "/teams",
     title: "Teams and offsites · Padel Holidays",
     description:
-      "A company padel offsite with one price, one host and one decision. Mixed abilities. No payment on this preview."
+      "A company padel offsite with one programme quote and one host. The stay is booked direct. No payment on this preview."
   },
   {
     path: "/about",
@@ -327,7 +327,7 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/legal/booking-conditions",
     title: "Booking conditions (draft) · Padel Holidays",
     description:
-      "Draft booking conditions pending a lawyer. Deposit 30 percent. Balance 60 days before departure. No financial protection is offered."
+      "Draft booking conditions. The booking is a padel programme only. The stay is a separate contract with the venue. Deposit 30 percent. Balance 60 days before departure."
   }
 ];
 
@@ -344,7 +344,7 @@ export function canonical(path: string) {
 export function travelAgencyJsonLd() {
   return JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "TravelAgency",
+    "@type": "Organization",
     name: siteName,
     alternateName: "padel-holidays.com",
     url: siteUrl,
@@ -379,24 +379,18 @@ export function travelAgencyJsonLd() {
     makesOffer: [
       {
         "@type": "Offer",
-        name: "Costa Blanca Quick Set",
-        price: "1450",
-        priceCurrency: "EUR",
-        description: "4 nights, from price per person, minimum 8, flights not included. Not offered in Kenya."
+        name: "Quick Set padel programme",
+        description: "3–4 days of padel. From-price not set. Accommodation is not included. Not offered in Kenya."
       },
       {
         "@type": "Offer",
-        name: "Costa Blanca Full Match",
-        price: "1950",
-        priceCurrency: "EUR",
-        description: "7 nights, from price per person, minimum 8, flights not included."
+        name: "Full Match padel programme",
+        description: "6–7 days of padel. From-price not set. Accommodation is not included."
       },
       {
         "@type": "Offer",
-        name: "Watamu Full Match",
-        price: "2550",
-        priceCurrency: "EUR",
-        description: "7 nights, from price per person, minimum 8, flights not included."
+        name: "Golden Point",
+        description: "Quote only. Accommodation is not included."
       }
     ]
   }).replace(/</g, "\\u003c");

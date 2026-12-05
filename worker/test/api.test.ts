@@ -126,7 +126,7 @@ describe("quotes and stripe", () => {
       .get("https://api.stripe.com")
       .intercept({ path: "/v1/checkout/sessions", method: "POST" })
       .reply(200, { id: "cs_test_deposit", url: "https://checkout.stripe.test/c/cs_test_deposit" });
-    const accept = await post(`/api/quotes/${quote.token}/accept`, {});
+    const accept = await post(`/api/quotes/${quote.token}/accept`, { bookDirectConfirmation: true });
     expect(accept.status).toBe(200);
     expect((await accept.json<{ url: string }>()).url).toContain("checkout.stripe.test");
 
@@ -180,7 +180,7 @@ describe("failures", () => {
       .get("https://api.stripe.com")
       .intercept({ path: "/v1/checkout/sessions", method: "POST" })
       .reply(500, { error: { message: "card processor down" } });
-    const failed = await post(`/api/quotes/${quote.token}/accept`, {});
+    const failed = await post(`/api/quotes/${quote.token}/accept`, { bookDirectConfirmation: true });
     expect(failed.status).toBe(400);
     expect(await failed.json<{ error: string }>()).toEqual({ error: "card processor down" });
     const still = await env.DB.prepare(`SELECT status FROM quotes WHERE id = ?`).bind(quote.id).first<{ status: string }>();
@@ -207,7 +207,7 @@ describe("failures", () => {
       .get("https://api.stripe.com")
       .intercept({ path: "/v1/checkout/sessions", method: "POST" })
       .reply(500, { error: { message: "stripe unavailable" } });
-    const failed = await post(`/api/quotes/${quote.token}/accept`, {});
+    const failed = await post(`/api/quotes/${quote.token}/accept`, { bookDirectConfirmation: true });
     expect(failed.status).toBe(400);
     const bookings = await env.DB.prepare(`SELECT COUNT(*) AS n FROM bookings`).first<{ n: number }>();
     expect(bookings?.n).toBe(0);
@@ -218,7 +218,7 @@ describe("failures", () => {
       .get("https://api.stripe.com")
       .intercept({ path: "/v1/checkout/sessions", method: "POST" })
       .reply(200, { id: "cs_retry", url: "https://checkout.stripe.test/c/cs_retry" });
-    const retry = await post(`/api/quotes/${quote.token}/accept`, {});
+    const retry = await post(`/api/quotes/${quote.token}/accept`, { bookDirectConfirmation: true });
     expect(retry.status).toBe(200);
     expect((await retry.json<{ url: string }>()).url).toContain("cs_retry");
     const accepted = await env.DB.prepare(`SELECT status FROM quotes WHERE id = ?`).bind(quote.id).first<{ status: string }>();
@@ -228,6 +228,55 @@ describe("failures", () => {
       deposit_status: string;
     }>();
     expect(booking).toEqual({ stripe_deposit_session_id: "cs_retry", deposit_status: "unpaid" });
+  });
+});
+
+describe("stay gate", () => {
+  it("refuses to accept without a venue reference or written confirmation, and an admin can override", async () => {
+    const created = await post("/api/enquiries", enquiry({ email: "stay@example.com", accommodationStatus: "not-yet" }));
+    const enquiryId = (await created.json<{ id: string }>()).id;
+    const quoteRes = await post(
+      "/api/admin/quotes",
+      {
+        enquiryId,
+        departureDate: "2027-09-01",
+        nights: 7,
+        groupSize: 8,
+        lineItems: [{ label: "Full Match programme", quantity: 8, unitCents: 80000 }]
+      },
+      admin
+    );
+    const quote = await quoteRes.json<{ id: string; token: string }>();
+    await post(`/api/admin/quotes/${quote.id}/approve`, {}, admin);
+    const blocked = await post(`/api/quotes/${quote.token}/accept`, {});
+    expect(blocked.status).toBe(400);
+    expect((await blocked.json<{ stayGate: boolean }>()).stayGate).toBe(true);
+    const none = await env.DB.prepare(`SELECT COUNT(*) AS n FROM bookings`).first<{ n: number }>();
+    expect(none?.n).toBe(0);
+
+    const staySale = await post(
+      "/api/admin/quotes",
+      {
+        enquiryId,
+        departureDate: "2027-09-08",
+        nights: 6,
+        groupSize: 8,
+        lineItems: [{ label: "Accommodation", quantity: 8, unitCents: 100 }]
+      },
+      admin
+    );
+    expect(staySale.status).toBe(400);
+
+    const override = await post(`/api/admin/quotes/${quote.id}/stay-override`, {}, admin);
+    expect(override.status).toBe(200);
+    fetchMock
+      .get("https://api.stripe.com")
+      .intercept({ path: "/v1/checkout/sessions", method: "POST" })
+      .reply(200, { id: "cs_override", url: "https://checkout.stripe.test/c/cs_override" });
+    const accepted = await post(`/api/quotes/${quote.token}/accept`, {});
+    expect(accepted.status).toBe(200);
+    const booking = await env.DB.prepare(`SELECT stay_gate_overridden FROM bookings`).first<{ stay_gate_overridden: number }>();
+    expect(booking?.stay_gate_overridden).toBe(1);
   });
 });
 
@@ -252,7 +301,7 @@ describe("cron", () => {
       .get("https://api.stripe.com")
       .intercept({ path: "/v1/checkout/sessions", method: "POST" })
       .reply(200, { id: "cs_dep", url: "https://checkout.stripe.test/c/cs_dep" });
-    await post(`/api/quotes/${quote.token}/accept`, {});
+    await post(`/api/quotes/${quote.token}/accept`, { bookDirectConfirmation: true });
     const booking = await env.DB.prepare(`SELECT id FROM bookings`).first<{ id: string }>();
     await env.DB.prepare(`UPDATE bookings SET deposit_status = 'paid', status = 'deposit_paid' WHERE id = ?`).bind(booking!.id).run();
     await env.DB.prepare(`INSERT INTO settings (key, value) VALUES ('today', '2027-04-02')`).run();
@@ -270,19 +319,19 @@ describe("cron", () => {
 });
 
 describe("chat", () => {
-  it("states the published from-prices and refuses a Golden Point price and financial protection", async () => {
+  it("quotes the programme placeholder and refuses accommodation booking and financial protection", async () => {
     const price = await post("/api/chat", { message: "How much is Watamu?" });
     const priceBody = await price.json<{ reply: string; sessionId: string }>();
-    expect(priceBody.reply).toMatch(/2,550/);
-    expect(priceBody.reply).toMatch(/[Ff]lights/);
-    const spain = await post("/api/chat", { sessionId: priceBody.sessionId, message: "What is the Costa Blanca price in EUR?" });
-    const spainReply = (await spain.json<{ reply: string }>()).reply;
-    expect(spainReply).toMatch(/1,450/);
-    expect(spainReply).toMatch(/1,950/);
+    expect(priceBody.reply).toMatch(/€TBC/);
+    expect(priceBody.reply.toLowerCase()).toMatch(/accommodation not included/);
+    const stay = await post("/api/chat", { sessionId: priceBody.sessionId, message: "Can you book a hotel for us?" });
+    const stayReply = (await stay.json<{ reply: string }>()).reply;
+    expect(stayReply.toLowerCase()).toMatch(/do not book accommodation/);
+    expect(stayReply).toMatch(/Where to stay/);
     const cover = await post("/api/chat", { message: "Are you ATOL protected?" });
     expect((await cover.json<{ reply: string }>()).reply.toLowerCase()).not.toMatch(/we are atol/);
     expect(guardReply("Golden Point is EUR 9,000 per person. Your money is protected by ATOL.")).not.toMatch(/ATOL|9,000/);
-    expect(guardReply("Costa Blanca Quick Set is from EUR 1,450 per person.")).toMatch(/1,450/);
+    expect(guardReply("This is a package holiday with everything included.")).not.toMatch(/everything included/);
   });
 
   it("uses the local answer when Workers AI throws", async () => {
@@ -296,7 +345,7 @@ describe("chat", () => {
       },
       [{ role: "user", content: "How much is Watamu?" }]
     );
-    expect(reply).toMatch(/2,550/);
+    expect(reply).toMatch(/€TBC/);
     expect(reply.toLowerCase()).not.toMatch(/model unavailable/);
   });
 

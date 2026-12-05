@@ -16,7 +16,7 @@ export default defineWorkersConfig({
             NOTIFY_EMAIL: "hello@padel-holidays.com",
             EMAIL_FROM: "Padel Holidays <hello@padel-holidays.com>",
             COMPANY_NAME: "Iurza Consulting Limited",
-            COMPANY_ADDRESS: "[Registered office address to confirm]",
+            COMPANY_ADDRESS: "205 Burhill House, Greyhound Parade, London, England, SW17 0RD",
             DEPOSIT_PERCENT: "30",
             BALANCE_DUE_DAYS: "60",
             ENQUIRY_WEBHOOK_URL: "https://hooks.example/enquiry",

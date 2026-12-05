@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Reviews from "../components/Reviews.astro";
 import { album } from "../data/album";
-import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, oscarPortrait, photos, watamuFromPrice } from "../data/site";
+import { formats, fromPrice, metaFor, oscarPortrait, photos, priceNote, programmeNotice } from "../data/site";
 
 const hero = album("watamu-padel-golden-hour");
 const lounge = album("watamu-dusk-bay-lounge");
@@ -45,7 +45,7 @@ const cards = [
       <p class="tag"><i></i>Padel Holidays · padel-holidays.com</p>
       <h1>The group trip,<br /><em>sorted.</em></h1>
       <div class="hero-row">
-        <p class="lede">Great place to stay. Great padel. Nobody left to sort anything out.</p>
+        <p class="lede">Private group padel trips. We run the padel. You pick where to stay.</p>
         <div class="ctas">
           <a class="btn btn-lime" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="/trips">See the trips</a>
@@ -55,11 +55,11 @@ const cards = [
   </header>
 
   <div class="marq">
-    <p class="sr">Watamu, Kenya. Costa Blanca. One price. One host. Private groups. Mallorca later.</p>
+    <p class="sr">Watamu, Kenya. Costa Blanca. Padel programme. You book the stay. Private groups. Mallorca later.</p>
     <div class="marq-track" aria-hidden="true">
       {
         Array.from({ length: 2 }).map(() =>
-          ["Watamu, Kenya", "Costa Blanca", "One price", "One host", "Private groups", "Mallorca later"].map(
+          ["Watamu, Kenya", "Costa Blanca", "Padel programme", "You book the stay", "Private groups", "Mallorca later"].map(
             (item) => (
               <>
                 <span>{item}</span>
@@ -85,8 +85,8 @@ const cards = [
       </article>
       <article class="step">
         <div class="num">02</div>
-        <h3>Get one price</h3>
-        <p>One plan and one price per person, in writing. Share it with the group in a single link.</p>
+        <h3>Get a programme quote</h3>
+        <p>One number per person for the padel. The stay is not in it. Share it with the group in a single link.</p>
       </article>
       <article class="step">
         <div class="num">03</div>
@@ -120,13 +120,12 @@ const cards = [
             />
             <div class="shade" aria-hidden="true"></div>
             <span class="pill">{format.name}</span>
-            <span class="len">{format.nights}</span>
+            <span class="len">{format.days}</span>
             <h3><a href={`/trips/${format.slug}`}>{format.name}</a></h3>
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
-              {format.slug === "full-match" && <span>CB EUR 1,950 · Watamu EUR 2,550</span>}
               {format.slug === "golden-point" && <span>Quote only</span>}
-              {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
+              {format.slug !== "golden-point" && <span>{fromPrice}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{format.photo.credit}</p>
@@ -135,7 +134,7 @@ const cards = [
       }
     </div>
     <p class="note">
-      Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 nights. Full Match {costaBlancaFullMatchPrice} on the Costa Blanca, {watamuFromPrice} in Watamu. Golden Point is quote only. Flights not included. Private groups, minimum 8.
+      Quick Set is 3–4 days of padel. Full Match is 6–7 days. Both are {fromPrice}, {priceNote}. Golden Point is quote only. Private groups, minimum 8. {programmeNotice}
     </p>
   </section>
 
@@ -169,7 +168,7 @@ const cards = [
           <span class="live"><i></i>Live</span>
           <h3>
             <a href="/destinations/costa-blanca">Costa Blanca</a>
-            <small>Orihuela Costa and Torrevieja. Quick Set EUR 1,450. Full Match EUR 1,950.</small>
+            <small>Orihuela Costa and Torrevieja. You book the stay. Quick Set 3–4 days. Full Match 6–7 days.</small>
           </h3>
         </article>
         <article class="soon">
@@ -185,7 +184,7 @@ const cards = [
 
   <section class="band-chalk">
     <div class="sh">
-      <h2>One host.<br />One price.</h2>
+      <h2>One host.<br />The padel programme.</h2>
       <p>The two things that make a group trip easy to say yes to. Everything else follows.</p>
     </div>
     <div class="pgrid pair-grid">
@@ -204,10 +203,10 @@ const cards = [
         </div>
       </article>
       <article class="pc price">
-        <p class="tag"><i></i>One price</p>
+        <p class="tag"><i></i>Programme price</p>
         <div>
-          <h3>Everything in one number per person.</h3>
-          <p style="margin-top:12px">Stay, courts, coaching, the dinners we list. Flights separate. No surprises in the small print we haven't written yet.</p>
+          <h3>{fromPrice}.</h3>
+          <p style="margin-top:12px">{priceNote}. Coaching, courts, hosting, and the welcome dinner or social. The stay is a separate booking.</p>
         </div>
       </article>
     </div>

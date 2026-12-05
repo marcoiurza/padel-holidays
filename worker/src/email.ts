@@ -1,4 +1,5 @@
 import type { Env } from "./env";
+import { programmeNotice } from "../../src/data/offer";
 import { euros, firstName, id, isoNow } from "./util";
 
 export interface Mail {
@@ -19,7 +20,7 @@ function shell(env: Env, preheader: string, headline: string, body: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5EFE4;"><tr><td align="center" style="padding:28px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#FFFFFF;border-radius:22px;overflow:hidden;">
 <tr><td style="background:#0F1B2D;padding:26px 36px;font:800 22px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.03em;color:#FFFFFF;">padel <span style="color:#D6F04A;">&#9679;</span> holidays</td></tr>
-<tr><td style="background:#D6F04A;padding:10px 36px;font:800 12px/1.2 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;color:#0F1B2D;text-transform:uppercase;">Great place to stay &nbsp;&#9679;&nbsp; Great padel &nbsp;&#9679;&nbsp; Everyone looked after</td></tr>
+<tr><td style="background:#D6F04A;padding:10px 36px;font:800 12px/1.2 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;color:#0F1B2D;text-transform:uppercase;">Padel programme only &nbsp;&#9679;&nbsp; You book the stay</td></tr>
 <tr><td style="padding:34px 36px 8px;font:400 16px/1.6 'Helvetica Neue',Arial,sans-serif;color:#0F1B2D;">
 <h1 style="margin:0 0 16px;font:800 40px/1.02 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.03em;">${escapeHtml(headline)}</h1>
 ${body}
@@ -29,7 +30,7 @@ ${body}
 Padel Holidays · <a href="${escapeHtml(env.SITE_URL)}" style="color:#5C6B80;">padel-holidays.com</a><br>
 ${escapeHtml(company)} · ${escapeHtml(address)}<br>
 hello@padel-holidays.com<br>
-You are getting this because you asked about a trip, or a booking you accepted. This email does not describe financial protection. None is offered.
+You are getting this because you asked about a padel programme, or a booking you accepted. ${escapeHtml(programmeNotice)}
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -50,7 +51,7 @@ export function enquiryGuestMail(env: Env, enquiry: EnquiryMail): Mail {
   const body = [
     p(`It sounds like you want ${escapeHtml(String(enquiry.group_size))} people on a ${escapeHtml(enquiry.formatLabel)} in ${escapeHtml(enquiry.destinationLabel)}, around ${escapeHtml(enquiry.dates_or_month)}, and you'd rather not become the travel agent.`),
     p(`Your reference is <b>${escapeHtml(enquiry.reference)}</b>. Keep it. A person approves every quote before any payment request goes out. Nothing is payable from this email.`),
-    p("Flights are not included. Private groups only, eight people minimum. Add-ons are priced in the quote, not guessed here.")
+    p("The quote will cover the padel programme only. Accommodation, flights, airport transfers, breakfast and car hire are booked direct. Private groups only, eight people minimum.")
   ].join("");
   return {
     to: enquiry.email,
@@ -61,7 +62,7 @@ export function enquiryGuestMail(env: Env, enquiry: EnquiryMail): Mail {
   };
 }
 
-export function enquiryOpsMail(env: Env, enquiry: EnquiryMail & { addOns: string; notes: string; whatsapp: string; budget: string }): Mail {
+export function enquiryOpsMail(env: Env, enquiry: EnquiryMail & { addOns: string; notes: string; whatsapp: string; budget: string; accommodation: string }): Mail {
   const body = `<table role="presentation" width="100%" style="border-collapse:collapse;">
     ${row("Reference", enquiry.reference)}
     ${row("Name", enquiry.name)}
@@ -73,6 +74,7 @@ export function enquiryOpsMail(env: Env, enquiry: EnquiryMail & { addOns: string
     ${row("Group", String(enquiry.group_size))}
     ${row("Occasion", enquiry.occasion)}
     ${row("Add-ons", enquiry.addOns || "None")}
+    ${row("Stay", enquiry.accommodation || "Not given")}
     ${row("Budget", enquiry.budget || "Not given")}
     ${row("Notes", enquiry.notes || "None")}
   </table>
@@ -88,7 +90,8 @@ export function enquiryOpsMail(env: Env, enquiry: EnquiryMail & { addOns: string
 
 export function quoteReadyMail(env: Env, input: { email: string; name: string; reference: string; url: string; totalCents: number; perPersonCents: number; enquiryId: string }): Mail {
   const body = [
-    p(`The quote for ${escapeHtml(input.reference)} is ready. ${escapeHtml(euros(input.perPersonCents))} per person. ${escapeHtml(euros(input.totalCents))} for the group. Flights not included.`),
+    p(`The programme quote for ${escapeHtml(input.reference)} is ready. ${escapeHtml(euros(input.perPersonCents))} per person. ${escapeHtml(euros(input.totalCents))} for the group. Accommodation is not included.`),
+    p(escapeHtml(programmeNotice)),
     p(`<a href="${escapeHtml(input.url)}" style="display:inline-block;background:#D6F04A;color:#0F1B2D;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:999px;">Read the quote</a>`),
     p("The owner has approved this quote. A payment link appears only after you press Accept on that page. This email does not take money.")
   ].join("");
@@ -102,7 +105,10 @@ export function quoteReadyMail(env: Env, input: { email: string; name: string; r
 }
 
 export function depositPaidMail(env: Env, input: { email: string; name: string; reference: string; amountCents: number; enquiryId: string; bookingId: string }): Mail {
-  const body = p(`The payment for ${escapeHtml(input.reference)} is in: ${escapeHtml(euros(input.amountCents))}. We'll write again about the balance, if there is one, and about the week itself.`);
+  const body = [
+    p(`The programme payment for ${escapeHtml(input.reference)} is in: ${escapeHtml(euros(input.amountCents))}. We'll write again about the balance, if there is one.`),
+    p(escapeHtml(programmeNotice))
+  ].join("");
   return {
     to: input.email,
     subject: `${input.reference}: payment received`,
@@ -114,7 +120,7 @@ export function depositPaidMail(env: Env, input: { email: string; name: string; 
 }
 
 export function balanceReminderMail(env: Env, input: { email: string; name: string; reference: string; days: number; due: string; kind: string; enquiryId: string; bookingId: string }): Mail {
-  const body = p(`The balance for ${escapeHtml(input.reference)} is due on ${escapeHtml(input.due)}, ${input.days} days before you fly out to the trip. No link in this email. The payment link comes on the due date. The deposit already paid stays with the booking.`);
+  const body = p(`The programme balance for ${escapeHtml(input.reference)} is due on ${escapeHtml(input.due)}, ${input.days} days before the programme starts. No link in this email. The payment link comes on the due date. The deposit already paid stays with the booking.`);
   return {
     to: input.email,
     subject: `${input.reference}: balance due ${input.due}`,
@@ -146,9 +152,9 @@ export function preTripMail(env: Env, input: { email: string; name: string; refe
     ? "Kenya entry rules: VERIFY on GOV.UK before you fly. We are not stating the current rule in this email."
     : "Spain entry rules for your passports: VERIFY on the official advice for your country before you fly. We are not stating the current rule in this email.";
   const body = [
-    p(`Three weeks out from ${escapeHtml(input.reference)}. Four things to check: flights (yours to book), passport, the entry note below, and who has never played so the coach can group you.`),
+    p(`Three weeks out from ${escapeHtml(input.reference)}. Check flights (yours to book), the stay (yours to book), passport, the entry note below, and who has never played so the coach can group you.`),
     p(escapeHtml(entry)),
-    p("Airport transfers are in the from-price. We'll send the meeting point once the host confirms it. Pack a racket if you have one.")
+    p("Airport transfers are not in the programme. Book them direct. Pack a racket if you have one. The host will send the court meeting point.")
   ].join("");
   return {
     to: input.email,

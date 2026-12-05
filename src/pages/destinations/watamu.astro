@@ -3,7 +3,8 @@ import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
 import Reviews from "../../components/Reviews.astro";
 import AlbumShot from "../../components/AlbumShot.astro";
-import { metaFor, minGroup, oscarPortrait, photos, watamuFromPrice } from "../../data/site";
+import OfferSplit from "../../components/OfferSplit.astro";
+import { fromPrice, metaFor, minGroup, oscarPortrait, photos, priceNote } from "../../data/site";
 
 const meta = metaFor("/destinations/watamu");
 ---
@@ -39,7 +40,7 @@ const meta = metaFor("/destinations/watamu");
           Watamu sits on the Kenya coast. The trip is built so a group can play, eat and stay together without one friend running it from a notes app.
         </p>
         <p>
-          Full Match is 7 nights, private group, minimum {minGroup}. The published from-price is {watamuFromPrice}, flights not included. In that price: accommodation, daily coaching, court time, breakfast, airport transfers, and a welcome dinner or social. A safari or a boat trip is an excursion add-on, priced on the quote, not assumed. Quick Set does not run here. Golden Point is quote only, with no price on this page.
+          Full Match is 6–7 days of padel, private group, minimum {minGroup}. The from-price is {fromPrice}, {priceNote}. A safari or a boat trip is a padel-side add-on, priced on the quote, not assumed. You book the stay. Quick Set does not run here. Golden Point is quote only, with no price on this page.
         </p>
         <p>
           You book your own flights. We don't sell them, and we don't meet you at a departure gate in Europe.
@@ -136,8 +137,8 @@ const meta = metaFor("/destinations/watamu");
     <div class="two">
       <article class="panel">
         <p class="tag"><i></i>Price</p>
-        <h3 style="margin:12px 0">{watamuFromPrice}</h3>
-        <p class="muted">Full Match, 7 nights. Published from-price, not your final quote. Flights not included. Golden Point is separate and has no price here.</p>
+        <h3 style="margin:12px 0">{fromPrice}</h3>
+        <p class="muted">Full Match, 6–7 days of padel. {fromPrice}, {priceNote}. Golden Point is separate and has no price here.</p>
       </article>
       <article class="panel">
         <p class="tag"><i></i>Host</p>
@@ -153,8 +154,13 @@ const meta = metaFor("/destinations/watamu");
       </article>
     </div>
     <p style="margin-top:28px">
-      <a class="btn btn-lime" href="/enquire?destination=watamu&format=golden-point">Ask about Watamu <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-lime" href="/enquire?destination=watamu&format=full-match">Ask about Watamu <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="/destinations/watamu/where-to-stay" style="margin-left:10px">Where to stay</a>
     </p>
+  </section>
+
+  <section>
+    <OfferSplit />
   </section>
 
   <section class="band-chalk">

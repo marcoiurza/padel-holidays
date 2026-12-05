@@ -27,8 +27,8 @@ import { apiBase } from "../../data/site";
         <h2>Draft a quote</h2>
         <input name="enquiryId" type="hidden" />
         <label>Departure date<input name="departureDate" type="date" required /></label>
-        <label>Nights<input name="nights" type="number" value="7" min="3" max="14" required /></label>
-        <label>Per person, cents<input name="perPersonCents" type="number" min="1" required placeholder="255000 = EUR 2,550" /></label>
+        <label>Days of padel<input name="nights" type="number" value="7" min="3" max="14" required /></label>
+        <label>Programme per person, cents<input name="perPersonCents" type="number" min="1" required placeholder="Owner sets this. Not a published from-price." /></label>
         <label>Add-on label<input name="addOnLabel" placeholder="Optional" /></label>
         <label>Add-on cents<input name="addOnCents" type="number" min="0" value="0" /></label>
         <button class="btn btn-ink" type="submit">Save draft</button>

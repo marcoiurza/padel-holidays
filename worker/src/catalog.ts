@@ -1,21 +1,18 @@
+import { addOns as offerAddOns } from "../../src/data/offer";
+
 export const MIN_GROUP = 8;
 export const MAX_GROUP = 80;
 export const DEPOSIT_PERCENT = 30;
 export const BALANCE_DUE_DAYS = 60;
 
-/** Published from-prices. Not a confirmed quote. Per person, minimum 8, flights not included. */
-export const COSTA_BLANCA_QUICK_SET_FROM_CENTS = 145_000;
-export const COSTA_BLANCA_FULL_MATCH_FROM_CENTS = 195_000;
-export const WATAMU_FULL_MATCH_FROM_CENTS = 255_000;
-
 export const DESTINATIONS = ["watamu", "costa-blanca", "mallorca", "italy", "other"] as const;
 export const FORMATS = ["quick-set", "full-match", "golden-point"] as const;
 export const OCCASIONS = ["friends", "celebration", "stag-hen", "family", "team", "other"] as const;
-export const ADD_ONS = ["private-chef", "party-setup", "photographer", "tournament", "excursion"] as const;
+export const ADD_ONS = offerAddOns.map((item) => item.id);
 
 export type DestinationId = (typeof DESTINATIONS)[number];
 export type FormatId = (typeof FORMATS)[number];
-export type AddOnId = (typeof ADD_ONS)[number];
+export type AddOnId = (typeof offerAddOns)[number]["id"];
 
 export const DESTINATION_LABEL: Record<DestinationId, string> = {
   watamu: "Watamu, Kenya",
@@ -31,15 +28,17 @@ export const FORMAT_LABEL: Record<FormatId, string> = {
   "golden-point": "Golden Point"
 };
 
-export const ADD_ON_LABEL: Record<AddOnId, string> = {
-  "private-chef": "Private chef dinner",
-  "party-setup": "Party setup and decorations",
-  photographer: "Photographer",
-  tournament: "Mini tournament with prizes",
-  excursion: "Excursion (safari, boat, or similar)"
-};
+export const ADD_ON_LABEL: Record<AddOnId, string> = Object.fromEntries(
+  offerAddOns.map((item) => [item.id, item.label])
+) as Record<AddOnId, string>;
 
 export function formatAllowsDestination(format: FormatId, destination: DestinationId) {
   if (format === "quick-set" && destination === "watamu") return false;
   return true;
+}
+
+const staySale = /accommodat|breakfast|airport|\btransfer\b|\bflights?\b|car hire|\bhotel\b|\bvilla\b/i;
+
+export function isStayOrTransportSale(label: string) {
+  return staySale.test(label);
 }

@@ -1,10 +1,10 @@
 # Padel Holidays
 
-Private group padel trips. **The group trip, sorted.**
+Private group padel trips. **We run the padel. You pick where to stay.**
 
-Live places: Watamu, Kenya, and Costa Blanca (Orihuela Costa / Torrevieja, fly into Alicante). Later: Mallorca, other European spots, possibly Italy. Seller: Iurza Consulting Limited. Host: Oscar Marhuenda, near Cox in the Vega Baja, plus local coaches.
+Live places: Watamu, Kenya, and Costa Blanca (Orihuela Costa / Torrevieja, fly into Alicante). Later: Mallorca, other European spots, possibly Italy. Seller: Iurza Consulting Limited, company number 14219143, 205 Burhill House, Greyhound Parade, London, England, SW17 0RD. Host: Oscar Marhuenda, near Cox in the Vega Baja, plus local coaches.
 
-From-prices, per person, minimum 8, flights not included: Costa Blanca Quick Set EUR 1,450 for 4 nights, Costa Blanca Full Match EUR 1,950 for 7 nights, Watamu Full Match EUR 2,550 for 7 nights. Golden Point is quote only. Quick Set is not offered in Kenya.
+From-prices are placeholders until they are set: from €TBC, per person, accommodation not included. Quick Set is 3–4 days of padel. Full Match is 6–7 days. Golden Point is quote only. Quick Set is not offered in Kenya.
 
 **Do not merge this branch, and do not point padel-holidays.com at it, until you say so.**
 
@@ -30,6 +30,8 @@ Quotes (`/q/<token>`) and `/admin` are noindex even after that.
 
 ## Offer, short
 
-Included in a from-price: accommodation, daily coaching, court time, breakfast, airport transfers, a welcome dinner or social. Not included: flights. Add-ons are priced on the quote.
+Included: coaching, court time, hosting, a welcome dinner or social. Not included, book direct: accommodation, flights, airport transfers, breakfast, car hire.
 
-Payment after an approved quote is accepted: 30% deposit, balance 60 days before departure, card via Stripe. Deposit non-refundable. Within 60 days of departure the trip price is charged in full. Booking conditions are a draft pending a lawyer. No financial protection is claimed.
+This is a padel programme only. It is not a package holiday. Your accommodation is booked and paid separately with the venue.
+
+Payment after an approved quote is accepted: 30% deposit on the programme, balance 60 days before departure, card via Stripe. Deposit non-refundable. Within 60 days of departure the programme price is charged in full. Booking conditions are a draft pending a lawyer. Financial protection is not claimed.

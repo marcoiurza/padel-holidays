@@ -1,4 +1,5 @@
 ---
+import { companyNumber, programmeNotice } from "../data/offer";
 import { helloEmail, instagram, seller, sellerAddress, whatsappPlaceholder } from "../data/site";
 ---
 
@@ -10,7 +11,7 @@ import { helloEmail, instagram, seller, sellerAddress, whatsappPlaceholder } fro
       <p>The group trip, sorted.</p>
       <p style="margin-top:10px"><a href={`mailto:${helloEmail}`}>{helloEmail}</a></p>
       <p>WhatsApp {whatsappPlaceholder}</p>
-      <p>{seller}<br /><span class="ph">{sellerAddress}</span></p>
+      <p>{seller}<br />Company no. {companyNumber}<br />{sellerAddress}</p>
       <p style="margin-top:10px">Watamu photos are from guests on those trips. Costa Blanca photos are still a stand-in. <a href="/credits">Credits</a>.</p>
     </div>
     <div>
@@ -26,7 +27,9 @@ import { helloEmail, instagram, seller, sellerAddress, whatsappPlaceholder } fro
       <b>Places</b>
       <ul>
         <li><a href="/destinations/watamu">Watamu, Kenya</a></li>
+        <li><a href="/destinations/watamu/where-to-stay">Where to stay, Watamu</a></li>
         <li><a href="/destinations/costa-blanca">Costa Blanca</a></li>
+        <li><a href="/destinations/costa-blanca/where-to-stay">Where to stay, Costa Blanca</a></li>
         <li><a href="/destinations/coming-soon">More places</a></li>
         <li><a href="/groups">Groups</a></li>
         <li><a href="/teams">Teams</a></li>
@@ -52,6 +55,6 @@ import { helloEmail, instagram, seller, sellerAddress, whatsappPlaceholder } fro
       <a href="/legal/cookies">Cookies</a> ·
       <a href="/legal/booking-conditions">Booking conditions</a>
     </p>
-    <p>Draft legal pages. No financial protection is stated, because none is in place.</p>
+    <p>{programmeNotice}</p>
   </div>
 </footer>

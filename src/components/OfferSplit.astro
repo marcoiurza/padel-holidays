@@ -1,0 +1,25 @@
+---
+import { fromPrice, included, notIncludedBookDirect, priceQualifier, programmeNotice } from "../data/offer";
+
+interface Props {
+  showPrice?: boolean;
+}
+const { showPrice = true } = Astro.props;
+---
+
+<div class="two">
+  <article class="panel">
+    <h2>Included</h2>
+    <ul class="rows">
+      {included.map((item) => <li>In the programme <span>{item}</span></li>)}
+    </ul>
+  </article>
+  <article class="panel">
+    <h2>Not included (book direct)</h2>
+    <ul class="rows">
+      {notIncludedBookDirect.map((item) => <li>Book direct <span>{item}</span></li>)}
+    </ul>
+  </article>
+</div>
+{showPrice && <p class="note">{fromPrice}, {priceQualifier}. Golden Point is quote only.</p>}
+<p class="note sand-note">{programmeNotice}</p>
