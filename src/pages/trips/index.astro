@@ -40,7 +40,7 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
             <div class="card-foot">
               {format.slug === "golden-point" && <span>Quote only</span>}
               {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
-              {format.slug === "full-match" && <span>Costa Blanca {costaBlancaFullMatchPrice} · Watamu {watamuFromPrice}</span>}
+              {format.slug === "full-match" && <span>Costa Blanca {costaBlancaFullMatchPrice}<br />Watamu {watamuFromPrice}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{pictures[index].credit}</p>
@@ -56,7 +56,7 @@ const pictures = [photos.court, photos.dinner, photos.sunset];
       <h2>What the programme covers</h2>
       <p>The same list on every format. Add-ons are extra, and only on the quote.</p>
     </div>
-    <OfferSplit />
+    <OfferSplit showPrice={false} />
     <p style="margin-top:28px"><a class="btn btn-ink" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a></p>
     <p class="note sand-note">How the prices work: <a href="/guides/padel-holiday-cost">how much a padel holiday costs</a>.</p>
   </section>

@@ -87,8 +87,8 @@ export const photos: Record<PhotoKey, Photo> = {
     srcset: "/images/court-800.webp 800w, /images/court-1439.webp 1439w",
     width: 1439,
     height: 1039,
-    alt: "Stand-in photo of an outdoor padel court with a blue surface and glass walls. Not the Costa Blanca club. Spain photos are not in yet.",
-    credit: "Stand-in · OCHAPPS, CC BY-SA 4.0 · Costa Blanca TODO",
+    alt: "Stand-in photo of an outdoor padel court with a blue surface and glass walls. Not the Costa Blanca club.",
+    credit: "Stand-in photo · OCHAPPS, CC BY-SA 4.0",
     position: "center 62%",
     standIn: true
   },

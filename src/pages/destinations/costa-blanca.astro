@@ -20,7 +20,7 @@ const meta = metaFor("/destinations/costa-blanca");
   <section>
     <div class="split">
       <div class="measure stack">
-        <h2>The Spain trip, named.</h2>
+        <h2>The Spain trip</h2>
         <p>
           Quick Set is 3–4 days of padel, {costaBlancaQuickSetPrice} for 4 days. Full Match is 6–7 days, {costaBlancaFullMatchPrice} for 6 days. {priceNote}. Both are private groups, minimum {minGroup}. Golden Point can be quoted here too, with no price on the website. You book the stay. Watamu has no Quick Set.
         </p>
@@ -43,6 +43,6 @@ const meta = metaFor("/destinations/costa-blanca");
       <a class="btn btn-ink" href="/enquire?destination=costa-blanca">Ask about Costa Blanca <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="/destinations/costa-blanca/where-to-stay" style="margin-left:10px">Where to stay</a>
     </p>
-    <div style="margin-top:28px"><OfferSplit /></div>
+    <div style="margin-top:28px"><OfferSplit showPrice={false} /></div>
   </section>
 </Base>

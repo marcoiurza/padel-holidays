@@ -54,13 +54,13 @@ const photo = format.photo ? photos[format.photo] : null;
     <div class="split">
       <div class="stack measure">
         <p class="tag"><i></i>What's in the working plan</p>
-        <h2>One list. Then a real quote.</h2>
+        <h2>What the week usually includes</h2>
         <p>{format.fits}</p>
-        <p>Nothing below is a confirmed inclusion until it is in your written price. Treat this page as the shape.</p>
+        <p>Your written quote is the list that counts. This page is the usual shape.</p>
       </div>
       <div>
         <ul class="rows">
-          {format.included.map((item) => <li>In the plan <span>{item}</span></li>)}
+          {format.included.map((item) => <li>{item}</li>)}
         </ul>
       </div>
     </div>
@@ -69,13 +69,13 @@ const photo = format.photo ? photos[format.photo] : null;
   <section class="band-chalk" style="padding-top:48px">
     <div class="two">
       <article>
-        <h2>Not in it.</h2>
+        <h2>Not included</h2>
         <ul class="rows">
-          {format.excluded.map((item) => <li>Out <span>{item}</span></li>)}
+          {format.excluded.map((item) => <li>{item}</li>)}
         </ul>
       </article>
       <article>
-        <h2>A shape of the days.</h2>
+        <h2>How the days usually run</h2>
         <div class="day">
           {format.shape.map((row) => (
             <div>
@@ -120,7 +120,7 @@ const photo = format.photo ? photos[format.photo] : null;
         <p class="muted">Private premium. Ask, and the quote carries the number. Nothing on this page is a price.</p>
       </article>
     )}
-    <div style="margin-top:28px"><OfferSplit showPrice={format.slug !== "golden-point"} /></div>
+    <div style="margin-top:28px"><OfferSplit showPrice={false} /></div>
     <p style="margin-top:18px"><a class="btn btn-lime" href={`/enquire?format=${format.slug}`}>Ask for {format.name} <span class="arr" aria-hidden="true">→</span></a></p>
   </section>
 

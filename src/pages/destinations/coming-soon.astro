@@ -5,9 +5,9 @@ import { metaFor } from "../../data/site";
 
 const meta = metaFor("/destinations/coming-soon");
 const places = [
-  { href: "/destinations/algarve", enquire: "/enquire?destination=algarve&interest=1", name: "The Algarve" },
-  { href: "/destinations/lake-como", enquire: "/enquire?destination=lake-como&interest=1", name: "Lake Como" },
-  { href: "/destinations/tenerife", enquire: "/enquire?destination=tenerife&interest=1", name: "Tenerife" }
+  { href: "/destinations/algarve", name: "The Algarve" },
+  { href: "/destinations/lake-como", name: "Lake Como" },
+  { href: "/destinations/tenerife", name: "Tenerife" }
 ];
 ---
 
@@ -26,7 +26,7 @@ const places = [
         <article class="place-row">
           <div>
             <h3><a href={place.href}>{place.name}</a></h3>
-            <p class="muted"><a href={place.enquire}>Tell me when it's ready</a></p>
+            <p class="muted">Tell me when it's ready</p>
           </div>
           <span class="chev" aria-hidden="true">→</span>
         </article>
