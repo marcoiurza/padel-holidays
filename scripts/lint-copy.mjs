@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const termsPath = join(root, "src", "pages", "legal", "terms.astro");
+const liveHtmlPath = join(root, "src", "data", "live-html.ts");
 const legalCitation = "the Package Travel and Linked Travel Arrangements Regulations 2018";
 
 const banned = [
@@ -57,9 +58,10 @@ function scan(starts, patterns, label) {
     const list = statSync(start).isDirectory() ? files(start) : [start];
     for (const path of list) {
       let text = readFileSync(path, "utf8");
-      if (path === termsPath) {
+      if (path === termsPath || path === liveHtmlPath) {
         const uses = text.split(legalCitation).length - 1;
-        if (uses > 1) hits.push(`${path}: formal regulations name used ${uses} times`);
+        if (path === termsPath && uses > 1) hits.push(`${path}: formal regulations name used ${uses} times`);
+        if (path === liveHtmlPath && uses > 1) hits.push(`${path}: formal regulations name used ${uses} times`);
         text = text.split(legalCitation).join("");
       }
       for (const pattern of patterns) {

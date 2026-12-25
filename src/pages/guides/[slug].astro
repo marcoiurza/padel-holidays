@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import { guideMains } from "../../data/live-html";
+import { metaFor } from "../../data/site";
+
+export function getStaticPaths() {
+  return Object.keys(guideMains).map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const html = guideMains[slug ?? ""];
+const meta = metaFor(`/guides/${slug}`);
+if (!html) throw new Error(`Missing guide ${slug}`);
+---
+
+<Base title={meta.title} description={meta.description} path={`/guides/${slug}`}>
+  <Fragment set:html={html} />
+</Base>

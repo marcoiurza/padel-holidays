@@ -87,8 +87,8 @@ export const photos: Record<PhotoKey, Photo> = {
     srcset: "/images/court-800.webp 800w, /images/court-1439.webp 1439w",
     width: 1439,
     height: 1039,
-    alt: "Stand-in photo of an outdoor padel court with a blue surface and glass walls. Not the Costa Blanca club. Spain photos are not in yet.",
-    credit: "Stand-in · OCHAPPS, CC BY-SA 4.0 · Costa Blanca TODO",
+    alt: "Stand-in photo of an outdoor padel court with a blue surface and glass walls. Not the Costa Blanca club.",
+    credit: "Stand-in photo · OCHAPPS, CC BY-SA 4.0",
     position: "center 62%",
     standIn: true
   },
@@ -125,7 +125,7 @@ export const formats: Format[] = [
     slug: "quick-set",
     name: "Quick Set",
     days: "3–4 days",
-    card: "Three or four days of padel, and one welcome dinner.",
+    card: "Three or four days of padel, plus a welcome dinner.",
     lede: "A short programme. You book the stay. We run the padel.",
     photo: "court",
     tone: "sand",
@@ -146,7 +146,7 @@ export const formats: Format[] = [
     slug: "full-match",
     name: "Full Match",
     days: "6–7 days",
-    card: "Six or seven days of padel, with a host and a welcome dinner.",
+    card: "A longer week of padel, with a host and a welcome dinner.",
     lede: `Six or seven days of padel. Costa Blanca is ${costaBlancaFullMatch.fromLabel} for ${costaBlancaFullMatch.pricedDays}. Watamu is ${watamuFullMatch.fromLabel} for ${watamuFullMatch.pricedDays}. ${priceQualifier}.`,
     photo: "dinner",
     tone: "ink",
@@ -163,7 +163,7 @@ export const formats: Format[] = [
     slug: "golden-point",
     name: "Golden Point",
     days: "Quote only",
-    card: "The private one. No price on the site. Quote only.",
+    card: "A private trip, quoted for your group.",
     lede: "A private programme for a group that wants more than the published formats. There is no number on this page.",
     photo: "sunset",
     tone: "photo",
@@ -204,21 +204,21 @@ export const tiers = [
 export const routes: { path: string; title: string; description: string }[] = [
   {
     path: "/",
-    title: "Padel Holidays · The group trip, sorted.",
+    title: "Padel Holidays · Group padel trips in Spain and Kenya",
     description:
-      "Private group padel programmes. Costa Blanca Quick Set from €650, Full Match from €950. Watamu Full Match from €1,350. Accommodation not included."
+      "Private padel trips for groups of 8+. Costa Blanca from €650 per person for 4 days of padel, Watamu, Kenya from €1,350 for 6 days. You book the stay."
   },
   {
     path: "/how-it-works",
-    title: "How it works · Padel Holidays",
+    title: "How a group padel trip works · Padel Holidays",
     description:
       "Tell us about the group, get a programme quote, then turn up and play. You book the stay. The host runs the padel."
   },
   {
     path: "/trips",
-    title: "Trip formats · Padel Holidays",
+    title: "Padel trip formats and prices · Padel Holidays",
     description:
-      "Quick Set is 3–4 days of padel, from €650 on the Costa Blanca for 4 days. Full Match is 6–7 days, from €950 or €1,350 for 6 days. Golden Point is quote only. Accommodation is not included."
+      "Quick Set: 3–4 days of padel, from €650 on the Costa Blanca. Full Match: 6–7 days, from €950 or €1,350 in Watamu. Golden Point: quote only. Stay not included."
   },
   {
     path: "/trips/quick-set",
@@ -240,21 +240,21 @@ export const routes: { path: string; title: string; description: string }[] = [
   },
   {
     path: "/destinations",
-    title: "Destinations · Padel Holidays",
+    title: "Padel holiday destinations for groups · Padel Holidays",
     description:
-      "Watamu and the Costa Blanca are live. Mallorca, Marbella and Valencia are open on request. The Algarve, Lake Como and Tenerife are on their way."
+      "Where to go on a group padel trip: Costa Blanca and Watamu are live. Mallorca, Marbella and Valencia on request. The Algarve, Lake Como and Tenerife coming soon."
   },
   {
     path: "/destinations/watamu",
-    title: "Watamu, Kenya · Padel Holidays",
+    title: "Padel in Watamu, Kenya: group padel trips · Padel Holidays",
     description:
-      "Watamu Full Match from €1,350 per person for 6 days of padel. Accommodation not included. Quick Set is not offered. Golden Point is quote only."
+      "Group padel trips in Watamu on the Kenya coast. Full Match from €1,350 per person for 6 days of padel, groups of 8 or more. Coaching, courts, a host. You book the stay."
   },
   {
     path: "/destinations/costa-blanca",
-    title: "Costa Blanca, Spain · Padel Holidays",
+    title: "Costa Blanca padel holidays for groups · Padel Holidays",
     description:
-      "Orihuela Costa and Torrevieja. Quick Set from €650 for 4 days of padel. Full Match from €950 for 6 days. Accommodation is not included."
+      "Group padel trips around Orihuela Costa and Torrevieja, fly into Alicante. Quick Set from €650 per person for 4 days, Full Match from €950 for 6 days. You book the stay."
   },
   {
     path: "/destinations/watamu/where-to-stay",
@@ -276,66 +276,75 @@ export const routes: { path: string; title: string; description: string }[] = [
   },
   {
     path: "/destinations/mallorca",
-    title: "Mallorca · Padel Holidays",
+    title: "Mallorca padel trips for groups · Padel Holidays",
     description:
-      "Padel in Palma for groups of 8 or more. Bookable on request. Price on request. You book the stay."
+      "Group padel trips in Palma, Mallorca, for 8 or more. Coaching, courts and a host, bookable on request. Best April to June and September to October. You book the stay."
   },
   {
     path: "/destinations/mallorca/where-to-stay",
     title: "Where to stay in Mallorca · Padel Holidays",
-    description: "Area notes for Palma. You book the stay. We do not take payment for accommodation."
+    description:
+      "Area notes for Palma. You book the stay. We do not take payment for accommodation."
   },
   {
     path: "/destinations/marbella",
-    title: "Marbella and Málaga · Padel Holidays",
+    title: "Marbella padel trips for groups · Padel Holidays",
     description:
-      "Padel in Nueva Andalucía for groups of 8 or more. Bookable on request. Price on request. You book the stay."
+      "Group padel trips in Marbella and Nueva Andalucía for 8 or more. Coaching, courts and a host, bookable on request. Fly into Málaga. You book the stay."
   },
   {
     path: "/destinations/marbella/where-to-stay",
     title: "Where to stay in Marbella · Padel Holidays",
-    description: "Area notes for Marbella and Málaga. You book the stay. We do not take payment for accommodation."
+    description:
+      "Area notes for Marbella and Málaga. You book the stay. We do not take payment for accommodation."
   },
   {
     path: "/destinations/valencia",
-    title: "Valencia · Padel Holidays",
+    title: "Valencia padel trips for groups · Padel Holidays",
     description:
-      "Padel in Valencia for groups of 8 or more. Bookable on request. Price on request. You book the stay."
+      "Group padel trips in Valencia for 8 or more: coaching, courts and a host, bookable on request. Best March to June and September to November. You book the stay."
   },
   {
     path: "/destinations/valencia/where-to-stay",
     title: "Where to stay in Valencia · Padel Holidays",
-    description: "Area notes for Valencia. You book the stay. We do not take payment for accommodation."
+    description:
+      "Area notes for Valencia. You book the stay. We do not take payment for accommodation."
   },
   {
     path: "/destinations/algarve",
-    title: "The Algarve · Padel Holidays",
-    description: "Padel on the Algarve is coming soon. Register your interest. Price on request."
+    title: "Algarve padel trips for groups (coming soon) · Padel Holidays",
+    description:
+      "Group padel trips on the Algarve, Portugal, are coming soon. Fly into Faro. Register your interest and we will tell you when they open."
   },
   {
     path: "/destinations/algarve/where-to-stay",
     title: "Where to stay on the Algarve · Padel Holidays",
-    description: "Area notes for the Algarve. You book the stay. We do not take payment for accommodation."
+    description:
+      "Area notes for the Algarve. You book the stay. We do not take payment for accommodation."
   },
   {
     path: "/destinations/lake-como",
-    title: "Lake Como · Padel Holidays",
-    description: "Padel at Lake Como is coming soon. Register your interest. Price on request."
+    title: "Lake Como padel trips (coming soon) · Padel Holidays",
+    description:
+      "Group padel at Lake Como, with covered courts in Como, is coming soon. Fly into Milan or Lugano. Register your interest and we will tell you when it opens."
   },
   {
     path: "/destinations/lake-como/where-to-stay",
     title: "Where to stay at Lake Como · Padel Holidays",
-    description: "Area notes for Lake Como. You book the stay. We do not take payment for accommodation."
+    description:
+      "Area notes for Lake Como. You book the stay. We do not take payment for accommodation."
   },
   {
     path: "/destinations/tenerife",
-    title: "Tenerife · Padel Holidays",
-    description: "Winter padel in Tenerife is coming soon. Register your interest. Price on request."
+    title: "Tenerife winter padel trips (coming soon) · Padel Holidays",
+    description:
+      "Winter group padel in the south of Tenerife is coming soon. Warm from October to April. Register your interest and we will tell you when it opens."
   },
   {
     path: "/destinations/tenerife/where-to-stay",
     title: "Where to stay in Tenerife · Padel Holidays",
-    description: "Area notes for the south of Tenerife. You book the stay. We do not take payment for accommodation."
+    description:
+      "Area notes for the south of Tenerife. You book the stay. We do not take payment for accommodation."
   },
   {
     path: "/add-ons",
@@ -345,37 +354,37 @@ export const routes: { path: string; title: string; description: string }[] = [
   },
   {
     path: "/groups",
-    title: "Groups and celebrations · Padel Holidays",
+    title: "Group padel trips: birthdays, stags and hens · Padel Holidays",
     description:
-      "Birthdays, stags, hens, friends. Beginners included. One link for the group chat, then a programme quote. The stay is booked direct."
+      "Padel trips for friends, birthdays, stag and hen dos. Groups of 8 or more, beginners welcome. One quote for the padel; the group books its own stay."
   },
   {
     path: "/teams",
-    title: "Teams and offsites · Padel Holidays",
+    title: "Corporate padel retreats and team offsites · Padel Holidays",
     description:
-      "A company padel offsite with one programme quote and one host. The stay is booked direct. No payment on this preview."
+      "Company padel offsites for teams of 8 or more: coaching, courts, a host and a welcome dinner on one quote. The company books the hotel and flights."
   },
   {
     path: "/about",
-    title: "About and hosts · Padel Holidays",
+    title: "About Padel Holidays and coach Oscar Marhuenda · Padel Holidays",
     description:
       "Sold by Iurza Consulting Limited. Oscar Marhuenda hosts from Cox, Vega Baja, with local coaches."
   },
   {
     path: "/faq",
-    title: "FAQ · Padel Holidays",
+    title: "Padel holiday FAQ: prices, groups, beginners · Padel Holidays",
     description:
-      "Prices, flights, beginners, group size, hosts and booking. This preview takes no payment and states no financial protection."
+      "Straight answers on group padel trips: what it costs, what is included, group size, beginners, booking and deposits, best time to go, and Kenya entry."
   },
   {
     path: "/enquire",
-    title: "Get a group quote · Padel Holidays",
+    title: "Get a group padel trip quote · Padel Holidays",
     description:
-      "Private group quote request. Minimum 8. Destination, format, dates, add-ons and WhatsApp. No payment on this form."
+      "Ask for a quote for a private group padel trip, 8 people or more. Tell us the place, dates, group size and levels. No payment on this form."
   },
   {
     path: "/reviews",
-    title: "Reviews · Padel Holidays",
+    title: "Padel Holidays reviews from Watamu trips · Padel Holidays",
     description:
       "Seven approved reviews from Watamu, Kenya trips. Every one is 5 out of 5. Names, dates and words as the guests wrote them."
   },
@@ -383,31 +392,73 @@ export const routes: { path: string; title: string; description: string }[] = [
     path: "/credits",
     title: "Photo credits · Padel Holidays",
     description:
-      "Credits for the Watamu December 2025 album, guest review photos, Oscar's portrait, and the Costa Blanca stand-in."
+      "Credits for the Watamu December 2025 album, guest review photos and Oscar's portrait."
+  },
+  {
+    path: "/guides",
+    title: "Padel trip guides for groups · Padel Holidays",
+    description:
+      "Guides for organising a group padel trip: planning, costs, stag and hen dos, birthdays, company offsites and the best padel destinations for 2027."
+  },
+  {
+    path: "/guides/plan-a-group-padel-trip",
+    title: "How to plan a group padel trip (2027) · Padel Holidays",
+    description:
+      "A step-by-step plan for organising a padel trip for 8 or more friends: dates, courts, levels, budget, who books what, and how to collect the money."
+  },
+  {
+    path: "/guides/padel-stag-and-hen-do",
+    title: "Padel stag do and hen do ideas abroad · Padel Holidays",
+    description:
+      "How to run a padel stag or hen weekend abroad: formats that work for mixed levels, a tournament for the groom or bride, how many courts, and what to book yourselves."
+  },
+  {
+    path: "/guides/padel-birthday-trip",
+    title: "Padel birthday trip for a 30th, 40th or 50th · Padel Holidays",
+    description:
+      "How to plan a padel trip for a big birthday: picking the place, mixing players and non-players, a celebration on court, and keeping the organiser sane."
+  },
+  {
+    path: "/guides/corporate-padel-retreat",
+    title: "Corporate padel retreat and team offsite · Padel Holidays",
+    description:
+      "How a company padel offsite works: why padel suits mixed teams, a day plan, group sizes, what the company books and what we run, and how quotes and payment work."
+  },
+  {
+    path: "/guides/best-padel-destinations-for-groups-2027",
+    title: "Best padel destinations for groups in 2027 · Padel Holidays",
+    description:
+      "Where to take a group padel trip in 2027: Costa Blanca, Mallorca, Marbella, Valencia, the Algarve, Tenerife, Lake Como and Watamu, with airports, best months and status."
+  },
+  {
+    path: "/guides/padel-holiday-cost",
+    title: "How much does a padel holiday cost? (2027) · Padel Holidays",
+    description:
+      "What a group padel trip costs, what is in the price and what is not, and how to budget for the stay and flights on top. With our published from-prices."
   },
   {
     path: "/legal/terms",
-    title: "Terms of use (draft) · Padel Holidays",
+    title: "Terms of use · Padel Holidays",
     description:
-      "Draft terms for the Padel Holidays website. Not in force. Not legal advice. A lawyer has not signed this."
+      "Terms of use for padel-holidays.com, run by Iurza Consulting Limited."
   },
   {
     path: "/legal/privacy",
-    title: "Privacy notice (draft) · Padel Holidays",
+    title: "Privacy notice · Padel Holidays",
     description:
-      "Draft privacy notice. This preview stores no enquiries. The notice says what a future form would collect."
+      "What Padel Holidays collects when you enquire, chat or book, why, who processes it, and your rights."
   },
   {
     path: "/legal/cookies",
-    title: "Cookie notice (draft) · Padel Holidays",
+    title: "Cookie notice · Padel Holidays",
     description:
-      "Draft cookie notice. This preview sets no analytics cookies and loads no third-party trackers."
+      "Padel Holidays sets no analytics or advertising cookies. What runs on the site and why."
   },
   {
     path: "/legal/booking-conditions",
-    title: "Booking conditions (draft) · Padel Holidays",
+    title: "Booking conditions · Padel Holidays",
     description:
-      "Draft booking conditions. The booking is a padel programme only. The stay is a separate contract with the venue. Deposit 30 percent. Balance 60 days before departure."
+      "Booking conditions. The booking is a padel programme only. The stay is a separate contract with the venue. Deposit 30 percent. Balance 60 days before departure."
   }
 ];
 

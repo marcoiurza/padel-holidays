@@ -23,10 +23,10 @@ const meta = metaFor("/destinations/watamu");
       style={`object-position:${photos.watamu.position}`}
     />
     <Crumbs items={[{ href: "/destinations", label: "Destinations" }, { label: "Watamu" }]} />
-    <p class="tag"><i></i>Live · Kenya</p>
+    <p class="tag"><i></i>Kenya</p>
     <h1>Watamu.</h1>
     <p class="lede">
-      Indian Ocean, padel in the day, the group in one place. This is the Golden Point week. The beach photo is from the December 2025 trip.
+      Indian Ocean, padel in the day, the group in one place. Full Match from €1,350 per person for 6 days of padel.
     </p>
     <p class="pic-credit">{photos.watamu.credit}</p>
   </header>
@@ -35,7 +35,7 @@ const meta = metaFor("/destinations/watamu");
     <div class="split">
       <div class="measure stack">
         <p class="tag"><i></i>The place</p>
-        <h2>A coast, not a catalogue.</h2>
+        <h2>A Kenya coast week, with the group together</h2>
         <p>
           Watamu sits on the Kenya coast. The trip is built so a group can play, eat and stay together without one friend running it from a notes app.
         </p>
@@ -47,15 +47,15 @@ const meta = metaFor("/destinations/watamu");
         </p>
       </div>
       <aside class="verify">
-        <p class="tag"><i></i>Verify before publishing</p>
-        <h2>Kenya entry rules.</h2>
+        <p class="tag"><i></i>Before you book flights</p>
+        <h2>Entry to Kenya.</h2>
         <p>
-          An internal note from November 2026 said guests need an eTA and government travel health insurance, and pointed at GOV.UK. That note has not been re-checked for this preview. Do not copy it into an email.
+          UK travellers must apply online for an electronic travel authorisation (eTA) before they fly. Rules change, so check the official advice for every passport in the group before anyone books a flight.
         </p>
         <p style="margin-top:10px">
-          The page to read before anything is sent:
+          UK passports:
           <a href="https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements">GOV.UK, Kenya entry requirements</a>.
-          Write the line again from that page. Then send it.
+          Other passports: your own government's travel advice.
         </p>
       </aside>
     </div>
@@ -77,7 +77,7 @@ const meta = metaFor("/destinations/watamu");
 
   <section class="band-ink">
     <div class="sh">
-      <h2>What a week is trying to be.</h2>
+      <h2>What a week usually looks like</h2>
       <p>A shape. The real days are in the written quote, with times a host can actually keep.</p>
     </div>
     <div class="tiers">
@@ -160,15 +160,16 @@ const meta = metaFor("/destinations/watamu");
   </section>
 
   <section>
-    <OfferSplit />
+    <OfferSplit showPrice={false} />
   </section>
 
   <section class="band-chalk">
     <div class="sh">
-      <h2>What guests wrote.</h2>
-      <p>All seven approved reviews are from Watamu trips. The words are theirs. Longer cards are cut with an ellipsis.</p>
+      <h2>What guests wrote</h2>
+      <p>A few of the seven Watamu reviews, in the guests' own words.</p>
     </div>
-    <Reviews />
+    <Reviews mode="featured" />
+    <p style="margin-top:22px"><a class="btn btn-ink" href="/reviews">Read all seven reviews <span class="arr" aria-hidden="true">→</span></a></p>
   </section>
 
 </Base>

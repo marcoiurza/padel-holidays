@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Crumbs from "../components/Crumbs.astro";
-import { addOnCatalog, programmeNotice } from "../data/offer";
+import { addOnCatalog } from "../data/offer";
 import { metaFor } from "../data/site";
 
 const meta = metaFor("/add-ons");
@@ -13,14 +13,15 @@ const meta = metaFor("/add-ons");
     <p class="tag"><i></i>Padel-side only</p>
     <h1>Add the extras.</h1>
     <p class="lede">Everything here is padel-side. Add what your group wants. Skip the rest.</p>
-    <p>{programmeNotice}</p>
   </header>
   <section style="padding-top:0">
     <div class="stack">
       {
         addOnCatalog.map((item) => (
           <article class="panel">
-            <p class="tag"><i></i>{item.badge}</p>
+            {(item.badge === "Coming soon" || item.badge === "Quote only") && (
+              <p class="badge-exception">{item.badge}</p>
+            )}
             <h2>{item.label}</h2>
             <p>{item.blurb}</p>
             <p><b>{item.priceLine}</b></p>

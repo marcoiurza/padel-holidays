@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Reviews from "../components/Reviews.astro";
 import { album } from "../data/album";
-import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, oscarPortrait, photos, priceNote, programmeNotice, watamuFromPrice } from "../data/site";
+import { costaBlancaFullMatchPrice, costaBlancaQuickSetPrice, formats, metaFor, oscarPortrait, photos, watamuFromPrice } from "../data/site";
 
 const hero = album("watamu-padel-golden-hour");
 const lounge = album("watamu-dusk-bay-lounge");
@@ -42,10 +42,10 @@ const cards = [
       <span class="hero-credit">{hero.credit}</span>
     </p>
     <div class="hero-inner">
-      <p class="tag"><i></i>Padel Holidays · padel-holidays.com</p>
-      <h1>The group trip,<br /><em>sorted.</em></h1>
+      <p class="tag"><i></i>Padel Holidays</p>
+      <h1>A group<br />padel trip<br /><em>without the admin.</em></h1>
       <div class="hero-row">
-        <p class="lede">Private group padel trips. We run the padel. You pick where to stay.</p>
+        <p class="lede">We run the padel for private groups of 8 or more. You pick where to stay.</p>
         <div class="ctas">
           <a class="btn btn-lime" href="/enquire">Get a group quote <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="/trips">See the trips</a>
@@ -55,54 +55,47 @@ const cards = [
   </header>
 
   <div class="marq">
-    <p class="sr">Watamu, Kenya. Costa Blanca. Mallorca on request. Padel programme. You book the stay. Private groups.</p>
-    <div class="marq-track" aria-hidden="true">
-      {
-        Array.from({ length: 2 }).map(() =>
-          ["Watamu, Kenya", "Costa Blanca", "Mallorca on request", "Padel programme", "You book the stay", "Private groups"].map(
-            (item) => (
-              <>
-                <span>{item}</span>
-                <span class="dot"></span>
-              </>
-            )
-          )
-        )
-      }
-    </div>
+    <ul class="marq-list" aria-label="At a glance">
+      <li>Watamu, Kenya</li>
+      <li>Costa Blanca</li>
+      <li>Mallorca on request</li>
+      <li>Padel programme</li>
+      <li>You book the stay</li>
+      <li>Private groups</li>
+    </ul>
   </div>
 
   <section id="how">
     <div class="sh">
-      <h2>Three steps.<br />Zero admin.</h2>
-      <p>You're probably the one who always ends up organising. This time you just forward a link.</p>
+      <h2>How a trip comes together</h2>
+      <p>If you are the one who always ends up organising, this time you just forward a link.</p>
     </div>
     <div class="steps">
       <article class="step">
         <div class="num">01</div>
         <h3>Tell us about the group</h3>
-        <p>Who's coming, roughly when, and how good everyone is. Two minutes. No account.</p>
+        <p>Who is coming, roughly when, and how much everyone plays. It takes a couple of minutes, and you do not need an account.</p>
       </article>
       <article class="step">
         <div class="num">02</div>
         <h3>Get a programme quote</h3>
-        <p>One number per person for the padel. The stay is not in it. Share it with the group in a single link.</p>
+        <p>You get one price per person for the padel. The stay is separate. Share the quote with the group in a single link.</p>
       </article>
       <article class="step">
         <div class="num">03</div>
         <h3>Turn up and play</h3>
-        <p>Your host meets you. Courts, coaching, dinners and the rooming list: done.</p>
+        <p>Your host meets you. Courts, coaching, the welcome dinner and the rooming list are already sorted.</p>
       </article>
     </div>
     <p class="note sand-note" style="margin-top:22px">
-      <a href="/how-it-works">How it works, in full</a>. An assistant can take the enquiry. A person checks every price before you see a number.
+      <a href="/how-it-works">How it works, in full</a>
     </p>
   </section>
 
   <section class="band-ink" id="formats">
     <div class="sh">
-      <h2>Pick a format.</h2>
-      <p>Three ways to go. We recommend one for your group, so nobody has to compare forty tabs.</p>
+      <h2>Choose how long you want to play</h2>
+      <p>We will recommend one for your group.</p>
     </div>
     <div class="cards">
       {
@@ -119,14 +112,13 @@ const cards = [
               style={`object-position:${format.photo.position}`}
             />
             <div class="shade" aria-hidden="true"></div>
-            <span class="pill">{format.name}</span>
             <span class="len">{format.days}</span>
             <h3><a href={`/trips/${format.slug}`}>{format.name}</a></h3>
             <p class="blurb">{format.card}</p>
             <div class="card-foot">
               {format.slug === "golden-point" && <span>Quote only</span>}
               {format.slug === "quick-set" && <span>{costaBlancaQuickSetPrice}</span>}
-              {format.slug === "full-match" && <span>CB {costaBlancaFullMatchPrice} · Watamu {watamuFromPrice}</span>}
+              {format.slug === "full-match" && <span>Costa Blanca {costaBlancaFullMatchPrice}<br />Watamu {watamuFromPrice}</span>}
               <span aria-hidden="true">→</span>
             </div>
             <p class="pic-credit">{format.photo.credit}</p>
@@ -134,15 +126,13 @@ const cards = [
         ))
       }
     </div>
-    <p class="note">
-      Costa Blanca Quick Set {costaBlancaQuickSetPrice} for 4 days of padel. The format is 3–4 days, and it is not offered in Watamu. Costa Blanca Full Match {costaBlancaFullMatchPrice} for 6 days. Watamu Full Match {watamuFromPrice} for 6 days. Full Match is 6–7 days. {priceNote}. Golden Point is quote only. Private groups, minimum 8. {programmeNotice}
-    </p>
+    <p class="note">Prices are per person for groups of 8 or more. You book the stay. Quick Set is Costa Blanca only.</p>
   </section>
 
   <section id="dest">
     <div class="sh">
-      <h2>Few places.<br />Chosen properly.</h2>
-      <p>We don't list four hundred resorts. We pick a handful, put a host on every trip, and get them right.</p>
+      <h2>Where we run trips</h2>
+      <p>Watamu and the Costa Blanca are open now. Mallorca is available on request.</p>
     </div>
     <div class="dest">
       <article class="dcard">
@@ -157,36 +147,35 @@ const cards = [
           style={`object-position:${photos.watamu.position}`}
         />
         <div class="shade" aria-hidden="true"></div>
-        <span class="live"><i></i>Live</span>
         <h3>
           <a href="/destinations/watamu">Watamu</a>
-          <small>Kenya. Indian Ocean, the group together, padel in the day. A safari day is in the working plan, not confirmed here.</small>
+          <small>Kenya. Indian Ocean, the group together, padel in the day. A safari day can be added on the quote.</small>
         </h3>
         <p class="pic-credit">{photos.watamu.credit}</p>
       </article>
       <div class="dside">
         <article class="dcard compact spain-card">
-          <span class="live"><i></i>Live</span>
           <h3>
             <a href="/destinations/costa-blanca">Costa Blanca</a>
             <small>Orihuela Costa and Torrevieja. You book the stay. Quick Set 3–4 days. Full Match 6–7 days.</small>
           </h3>
         </article>
         <article class="soon">
-          <p class="tag"><i></i>Next up</p>
+          <p class="tag"><i></i>On request</p>
           <div>
-            <h3><a class="stretch" href="/destinations/coming-soon">More places coming soon.</a></h3>
-            <p>Tell us where your group wants to go.</p>
+            <h3><a class="stretch" href="/destinations/mallorca">Mallorca</a></h3>
+            <p>Palma. Bookable on request. Price on request.</p>
           </div>
         </article>
       </div>
     </div>
+    <p class="note sand-note" style="margin-top:18px"><a href="/destinations">All destinations</a></p>
   </section>
 
   <section class="band-chalk">
     <div class="sh">
-      <h2>One host.<br />The padel programme.</h2>
-      <p>The two things that make a group trip easy to say yes to. Everything else follows.</p>
+      <h2>Oscar hosts, and we run the padel</h2>
+      <p>Those are the two things that make a group trip easy to say yes to.</p>
     </div>
     <div class="pgrid pair-grid">
       <article class="pc host">
@@ -199,15 +188,15 @@ const cards = [
           style="object-position:center 18%"
         />
         <div>
-          <h3>Oscar Marhuenda, with you all week.</h3>
-          <p style="margin-top:12px">Host and coach. Based near Cox, Vega Baja, for the Spain weeks, and on the Watamu trips he is leading. Local coaches sit beside him. This is his official portrait.</p>
+          <h3>Oscar Marhuenda, with you all week</h3>
+          <p style="margin-top:12px">Host and coach. Based near Cox, Vega Baja, for the Spain weeks, and on the Watamu trips he is leading. Local coaches work beside him.</p>
         </div>
       </article>
       <article class="pc price">
-        <p class="tag"><i></i>Programme price</p>
+        <p class="tag"><i></i>The programme</p>
         <div>
-          <h3>{costaBlancaQuickSetPrice}. {costaBlancaFullMatchPrice}. {watamuFromPrice}.</h3>
-          <p style="margin-top:12px">{priceNote}. Quick Set, Full Match on the Costa Blanca, and Full Match in Watamu. Coaching, courts, hosting, and the welcome dinner or social. The stay is a separate booking.</p>
+          <h3>Coaching, courts, a host, and a welcome dinner</h3>
+          <p style="margin-top:12px">That is what you pay us for. You book the stay separately.</p>
         </div>
       </article>
     </div>
@@ -215,24 +204,24 @@ const cards = [
 
   <section id="reviews">
     <div class="sh">
-      <h2>Seven reviews.<br />All from Watamu.</h2>
-      <p>Every approved review on the live site, in the guest's own words. Five stars on each. Longer ones are cut with an ellipsis. The full text, and the photos they sent, are on the reviews page.</p>
+      <h2>What guests said after Watamu</h2>
+      <p>A few of the seven reviews, in the guests' own words.</p>
     </div>
-    <Reviews />
-    <p style="margin-top:22px"><a class="btn btn-ink" href="/reviews">All seven reviews <span class="arr" aria-hidden="true">→</span></a></p>
+    <Reviews mode="featured" />
+    <p style="margin-top:22px"><a class="btn btn-ink" href="/reviews">Read all seven reviews <span class="arr" aria-hidden="true">→</span></a></p>
   </section>
 
   <section>
     <div class="split">
       <div>
         <p class="tag"><i></i>Groups and celebrations</p>
-        <h2>Birthdays. Stags. Hens. Offsites.</h2>
-        <p class="lede" style="margin:22px 0">Two of your lot have never played? Good. They will by Wednesday.</p>
+        <h2>Birthdays, stags, hens and offsites</h2>
+        <p class="lede" style="margin:22px 0">If two of the group have never played, that is fine. They will by Wednesday.</p>
         <ul class="rows">
           <li>Private groups only <span>minimum 8</span></li>
-          <li>Beginners and non-players <span>first-class guests</span></li>
-          <li>Rooming list, deposits, dietary bits <span>we do it</span></li>
-          <li>A share card for the group chat <span>one link</span></li>
+          <li>Beginners and non-players <span>welcome</span></li>
+          <li>Rooming list and dietary notes <span>we handle them</span></li>
+          <li>One link for the group chat</li>
         </ul>
         <p style="margin-top:22px"><a class="btn btn-ink" href="/groups">Groups and celebrations <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
@@ -246,7 +235,7 @@ const cards = [
             height={photos.group.height}
             alt={photos.group.alt}
             loading="lazy"
-            style="height:420px;object-fit:cover;object-position:center 40%"
+            style="object-fit:cover;object-position:center 40%"
           />
           <figcaption>{photos.group.credit}</figcaption>
         </figure>
@@ -259,7 +248,7 @@ const cards = [
             height={lounge.height}
             alt={lounge.alt}
             loading="lazy"
-            style="height:340px;object-fit:cover;object-position:center 50%"
+            style="object-fit:cover;object-position:center 50%"
           />
           <figcaption>{lounge.credit}</figcaption>
         </figure>
@@ -270,10 +259,23 @@ const cards = [
   <section class="cta">
     <div class="ball" aria-hidden="true"></div>
     <p class="tag"><i></i>Get a group quote</p>
-    <h2>Bring the group.<br />We'll sort the rest.</h2>
+    <h2>Bring the group.<br />We'll sort the padel.</h2>
     <div class="hero-row">
-      <p>Tell us who, when and roughly where. One price per person comes back in writing within <b class="ph">[2]</b> working days. That timing is a working assumption, still to confirm.</p>
+      <p>Tell us who, when and roughly where. A person checks the price before it comes back in writing.</p>
       <a class="btn btn-ink" href="/enquire">Start your quote <span class="arr" aria-hidden="true">→</span></a>
     </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>Planning it? Start here.</h2>
+      <p>Straight answers for whoever is organising.</p>
+    </div>
+    <p>
+      <a class="btn btn-ghost" href="/guides/plan-a-group-padel-trip">How to plan a group padel trip</a>
+      <a class="btn btn-ghost" href="/guides/padel-holiday-cost">What a padel holiday costs</a>
+      <a class="btn btn-ghost" href="/guides/best-padel-destinations-for-groups-2027">Best padel destinations for groups</a>
+      <a class="btn btn-ghost" href="/faq">FAQ</a>
+    </p>
   </section>
 </Base>

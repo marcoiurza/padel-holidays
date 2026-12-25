@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/lint-copy.mjs && astro build",
+    "typecheck": "astro check",
     "preview": "astro preview --host 0.0.0.0",
     "dev:api": "npm run dev --prefix worker",
     "test": "npm test --prefix worker && node scripts/lint-copy.mjs"

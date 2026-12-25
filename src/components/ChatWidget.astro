@@ -6,7 +6,7 @@ import { addOns, apiBase } from "../data/site";
   <button class="chat-launcher btn btn-lime" type="button" aria-expanded="false" aria-controls="chat-panel">Ask</button>
   <div class="chat-panel" id="chat-panel" hidden>
     <div class="chat-head">
-      <p><b>Ask Padel Holidays</b><br /><span>Prices beyond the published from-price wait for a quote.</span></p>
+      <p><b>Ask Padel Holidays</b><br /><span>A person confirms any price that is not already published.</span></p>
       <button type="button" class="chat-close" aria-label="Close chat">Close</button>
     </div>
     <div class="chat-log" role="log" aria-live="polite"></div>
@@ -22,10 +22,15 @@ import { addOns, apiBase } from "../data/site";
       <label>WhatsApp<input name="whatsapp" required /></label>
       <label>Destination
         <select name="destination" required>
-          <option value="watamu">Watamu</option>
-          <option value="costa-blanca">Costa Blanca</option>
-          <option value="mallorca">Mallorca, later</option>
-          <option value="other">Other</option>
+          <option value="watamu">Watamu, Kenya</option>
+          <option value="costa-blanca">Costa Blanca, Spain</option>
+          <option value="mallorca">Mallorca (on request)</option>
+          <option value="marbella">Marbella and Málaga (on request)</option>
+          <option value="valencia">Valencia (on request)</option>
+          <option value="algarve">The Algarve (coming soon)</option>
+          <option value="lake-como">Lake Como (coming soon)</option>
+          <option value="tenerife">Tenerife (coming soon)</option>
+          <option value="other">Somewhere else</option>
         </select>
       </label>
       <label>Format

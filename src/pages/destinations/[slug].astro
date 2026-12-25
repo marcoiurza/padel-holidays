@@ -33,7 +33,6 @@ const cta =
     <p class="tag"><i></i>{badge}</p>
     <h1>{copy.headline}</h1>
     <p class="lede">{copy.intro}</p>
-    <p>{programmeNotice}</p>
   </header>
   <section style="padding-top:0">
     <div class="split">
@@ -47,10 +46,9 @@ const cta =
         <p>
           <a class="btn btn-lime" href={cta.href}>{cta.label} <span class="arr" aria-hidden="true">→</span></a>
         </p>
-        <p><a href={`/destinations/${place.slug}/where-to-stay`}>Where to stay in {place.name}</a></p>
+        <p><a class="btn btn-ghost" href={`/destinations/${place.slug}/where-to-stay`}>Where to stay in {place.name}</a></p>
       </div>
       <article class="panel">
-        <p class="tag"><i></i>{badge}</p>
         <h2>Not included, book direct.</h2>
         <OfferSplit showPrice={false} />
       </article>
