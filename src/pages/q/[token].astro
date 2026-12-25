@@ -12,7 +12,7 @@ const { token } = Astro.params;
 
 <Base
   title="Your quote · Padel Holidays"
-  description="A private quote. No payment until you accept a quote the owner has approved."
+  description="A private quote. No payment until you accept a quote we have approved."
   path={`/q/${token}`}
   noindex={true}
   sticky={false}
@@ -21,14 +21,24 @@ const { token } = Astro.params;
   <section>
     <p class="tag"><i></i>Quote</p>
     <div id="quote-root" data-api={apiBase} data-token={token} data-notice={programmeNotice}>
-      <p>Loading the quote…</p>
+      <div class="quote-skel" aria-busy="true" aria-live="polite">
+        <p class="sr">Loading the quote</p>
+        <div class="skel skel-title"></div>
+        <div class="skel skel-line"></div>
+        <div class="skel skel-row"></div>
+        <div class="skel skel-row"></div>
+        <div class="two">
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+        </div>
+        <div class="skel skel-line"></div>
+      </div>
     </div>
   </section>
 </Base>
 <script>
   const root = document.querySelector("#quote-root");
   if (root instanceof HTMLElement) {
-    const token = new URLSearchParams(location.pathname.split("/q/")[1] ? "" : "").get("x");
     const fromPath = location.pathname.replace(/\/$/, "").split("/").pop() || "";
     const api = root.dataset.api || "";
     const box = root;
@@ -53,7 +63,10 @@ const { token } = Astro.params;
         <label>Venue booking reference<input id="venue-ref" name="venueBookingReference" autocomplete="off" /></label>
         <label class="check"><input id="book-direct" type="checkbox" /> I confirm in writing that I will book accommodation direct with the venue. Padel Holidays will not book it.</label>
         <p id="quote-error" role="alert" hidden></p>
-        <p style="margin-top:18px"><button class="btn btn-lime" type="button" id="accept">Accept and pay the programme <span class="arr" aria-hidden="true">→</span></button></p>`;
+        <div class="form-actions sticky-actions">
+          <button class="btn btn-lime" type="button" id="accept">Accept and pay the programme <span class="arr" aria-hidden="true">→</span></button>
+        </div>`;
+      document.body.classList.add("form-sticky");
       box.querySelector("#accept")?.addEventListener("click", async () => {
         const venue = box.querySelector("#venue-ref");
         const direct = box.querySelector("#book-direct");
@@ -93,9 +106,8 @@ const { token } = Astro.params;
           paint(body);
         })
         .catch(() => {
-          box.innerHTML = "<p>The booking service is not reachable from this page. Check PUBLIC_API_BASE.</p>";
+          box.innerHTML = "<p>The booking service is not reachable from this page.</p>";
         });
     }
-    void token;
   }
 </script>

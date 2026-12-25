@@ -49,6 +49,9 @@ const robots = isPreview || noindex ? "noindex, nofollow" : "index, follow";
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" title="Padel Holidays summary for AI assistants" href="/llms.txt" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter.woff2" crossorigin />
     {
       preloadImage && (
         <link
@@ -95,12 +98,29 @@ const robots = isPreview || noindex ? "noindex, nofollow" : "index, follow";
     {path !== "/admin" && <ChatWidget />}
     {
       sticky && (
-        <div class="sticky-cta">
+        <div class="sticky-cta" data-sticky-cta>
           <a class="btn btn-lime" href="/enquire">
             Get a group quote <span class="arr" aria-hidden="true">→</span>
           </a>
         </div>
       )
     }
+    <script>
+      const c = document.querySelector("[data-sticky-cta]");
+      const watched = document.querySelectorAll(".hero .ctas, section.cta, form#enquiry, .form-actions");
+      if (c && watched.length && "IntersectionObserver" in window) {
+        const visible = new Set<Element>();
+        const sync = () => {
+          const away = visible.size > 0;
+          c.classList.toggle("is-away", away);
+          document.body.classList.toggle("sticky-away", away);
+        };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+          sync();
+        });
+        watched.forEach((node) => observer.observe(node));
+      }
+    </script>
   </body>
 </html>

@@ -3,21 +3,14 @@ const items = [
   "Watamu, Kenya",
   "Costa Blanca",
   "Mallorca on request",
-  "One host",
-  "Beginners welcome",
-  "More places soon"
+  "Padel programme",
+  "You book the stay",
+  "Private groups"
 ];
-const loop = [...items, ...items];
 ---
 
 <div class="marq">
-  <p class="sr">{items.join(". ")}.</p>
-  <div class="marq-track" aria-hidden="true">
-    {loop.map((item) => (
-      <>
-        <span>{item}</span>
-        <span class="dot"></span>
-      </>
-    ))}
-  </div>
+  <ul class="marq-list" aria-label="At a glance">
+    {items.map((item) => <li>{item}</li>)}
+  </ul>
 </div>

@@ -91,7 +91,7 @@ const photo = format.photo ? photos[format.photo] : null;
   <section>
     <div class="sh">
       <h2>{format.slug === "golden-point" ? "No price on this page." : "From-prices."}</h2>
-      <p>Private groups only. Minimum {minGroup}. {priceNote}. The owner approves the quote before any card payment.</p>
+      <p>Private groups only. Minimum {minGroup}. {priceNote}. A person approves the quote before any card payment.</p>
     </div>
     {format.slug === "full-match" && (
       <div class="two">
@@ -121,7 +121,7 @@ const photo = format.photo ? photos[format.photo] : null;
       </article>
     )}
     <div style="margin-top:28px"><OfferSplit showPrice={format.slug !== "golden-point"} /></div>
-    <p class="note sand-note" style="margin-top:18px"><a href={`/enquire?format=${format.slug}`}>Ask for {format.name}</a>.</p>
+    <p style="margin-top:18px"><a class="btn btn-lime" href={`/enquire?format=${format.slug}`}>Ask for {format.name} <span class="arr" aria-hidden="true">→</span></a></p>
   </section>
 
   {

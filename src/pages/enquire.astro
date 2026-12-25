@@ -12,7 +12,7 @@ const meta = metaFor("/enquire");
     <Crumbs items={[{ label: "Enquire" }]} />
     <p class="tag"><i></i>Private groups · minimum {minGroup}</p>
     <h1>Tell us about the group.</h1>
-    <p class="lede">Five short steps. No payment here. A person approves the quote before any card link exists. Coming soon places register interest only. We will not quote them yet.</p>
+    <p class="lede">Five short steps. No payment here. A person approves the quote before any card link exists.</p>
   </header>
   <section style="padding-top:0">
     <form id="enquiry" novalidate data-api={apiBase} data-turnstile={turnstileSiteKey}>
@@ -49,9 +49,9 @@ const meta = metaFor("/enquire");
           <input name="datesOrMonth" required placeholder="12–19 June, or just June" />
         </label>
         <label>Group size
-          <input name="groupSize" type="number" min={minGroup} max="80" required placeholder={`Minimum ${minGroup}`} />
+          <input name="groupSize" type="number" min={minGroup} max="80" required />
         </label>
-        <label>Where are you staying / have you booked accommodation?
+        <label>Where are you staying?
           <select name="accommodationStatus">
             <option value="">Choose if you know</option>
             {accommodationChoices.map((item) => <option value={item.id}>{item.label}</option>)}
@@ -81,25 +81,25 @@ const meta = metaFor("/enquire");
       <section data-step="4" class="stack" hidden>
         <h2>Budget and notes.</h2>
         <label>Budget, if you have one
-          <input name="budget" placeholder="Optional. A ceiling is fine." />
+          <input name="budget" />
         </label>
         <label>Notes
-          <textarea name="notes" placeholder="Who has never played. What would make it a success."></textarea>
+          <textarea name="notes"></textarea>
         </label>
       </section>
       <section data-step="5" class="stack" hidden>
         <h2>How we reply.</h2>
         <label>Name<input name="name" autocomplete="name" required /></label>
         <label>Email<input name="email" type="email" autocomplete="email" required /></label>
-        <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" required placeholder="+34…" /></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" required /></label>
         <label class="check">
           <input type="checkbox" name="consent" required />
-          I agree you can store these details to reply about this trip. The privacy notice is still a draft.
+          I agree you can store these details to reply about this trip. See the <a href="/legal/privacy">privacy notice</a>.
         </label>
         {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
       </section>
       <p id="form-error" role="alert" hidden></p>
-      <div class="ctas" style="margin-top:18px">
+      <div class="form-actions sticky-actions">
         <button class="btn btn-ghost" type="button" id="back" hidden>Back</button>
         <button class="btn btn-lime" type="button" id="next">Continue</button>
         <button class="btn btn-lime" type="submit" id="send" hidden>Send the enquiry <span class="arr" aria-hidden="true">→</span></button>
@@ -108,12 +108,13 @@ const meta = metaFor("/enquire");
     <div class="success" id="enquiry-success" tabindex="-1" hidden>
       <p class="tag"><i></i>Reference</p>
       <h2 id="enquiry-ref">PH-…</h2>
-      <p>Nothing was charged. A confirmation is queued to your email. The owner approves a quote before any payment link.</p>
+      <p>Nothing was charged. A confirmation is on its way to your email. A person checks and approves your quote before any payment link.</p>
     </div>
   </section>
 </Base>
 {turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
+  document.body.classList.add("form-sticky");
   const form = document.querySelector("#enquiry");
   if (form instanceof HTMLFormElement) {
     const steps = [...form.querySelectorAll<HTMLElement>("[data-step]")];
@@ -190,6 +191,7 @@ const meta = metaFor("/enquire");
         return;
       }
       form.hidden = true;
+      document.body.classList.remove("form-sticky");
       if (success instanceof HTMLElement) {
         success.hidden = false;
         const ref = document.querySelector("#enquiry-ref");

@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro";
+import { guidesIndexMain } from "../../data/live-html";
+import { metaFor } from "../../data/site";
+
+const meta = metaFor("/guides");
+---
+
+<Base title={meta.title} description={meta.description} path="/guides">
+  <Fragment set:html={guidesIndexMain} />
+</Base>

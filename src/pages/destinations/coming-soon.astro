@@ -1,7 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Crumbs from "../../components/Crumbs.astro";
-import { programmeNotice } from "../../data/offer";
 import { metaFor } from "../../data/site";
 
 const meta = metaFor("/destinations/coming-soon");
@@ -20,19 +19,19 @@ const places = [
     <p class="lede">
       The Algarve, Lake Como and Tenerife are on the way. Leave your email, group size and dates. That registers interest. It is not a quote.
     </p>
-    <p>{programmeNotice}</p>
   </header>
   <section>
-    <ul class="rows">
-      {
-        places.map((place) => (
-          <li>
-            <a href={place.href}>{place.name}</a>
-            <span><a href={place.enquire}>Tell me when it's ready</a></span>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      places.map((place) => (
+        <article class="place-row">
+          <div>
+            <h3><a href={place.href}>{place.name}</a></h3>
+            <p class="muted"><a href={place.enquire}>Tell me when it's ready</a></p>
+          </div>
+          <span class="chev" aria-hidden="true">→</span>
+        </article>
+      ))
+    }
     <p class="note">Price on request. We do not quote these places yet.</p>
   </section>
 </Base>
