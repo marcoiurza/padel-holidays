@@ -1,14 +1,14 @@
-.next
 node_modules
-.vercel
+dist
+.astro
 .env
-.env.local
+.env.*
+!.env.example
+.vercel
+.DS_Store
 coverage
 playwright-report
 test-results
-/Photos/
-/Oscar Marhuenda (1).png
-/*.pdf
-/*.docx
-/*.xlsx
-/*.pptx
+.wrangler
+.dev.vars
+worker/.dev.vars

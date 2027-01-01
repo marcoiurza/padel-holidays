@@ -1,0 +1,20 @@
+# Serves the Astro build. Does not attach a domain and does not change DNS.
+# From the repo root, after `npm run build`:
+#   npx wrangler deploy --config site/wrangler.toml
+name = "padel-holidays-site"
+main = "src/index.ts"
+compatibility_date = "2026-03-10"
+
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+# The Worker 301s every path except / and the landing-page assets, including trailing-slash variants.
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"
+# Every request hits the Worker so old paths, quote links and trailing-slash variants 301 to /.
+run_worker_first = true
+
+# Same-origin /api on any hostname (the zone route padel-holidays.com/api/* also points at the API).
+[[services]]
+binding = "API"
+service = "padel-holidays-api"
