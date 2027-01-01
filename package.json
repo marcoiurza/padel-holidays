@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Padel Holidays public site. Static preview of the Direction B rebrand.",
+  "description": "Padel Holidays closure landing page. Domains for sale.",
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/lint-copy.mjs && astro build",

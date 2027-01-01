@@ -1,39 +1,8 @@
 ---
 import "../styles/global.css";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import Ticker from "../components/Ticker.astro";
-import ChatWidget from "../components/ChatWidget.astro";
-import {
-  canonical,
-  isPreview,
-  siteName,
-  travelAgencyJsonLd
-} from "../data/site";
+import { canonical, organisationJsonLd, pageDescription, pageTitle, siteName } from "../data/site";
 
-interface Props {
-  title: string;
-  description: string;
-  path: string;
-  ticker?: boolean;
-  sticky?: boolean;
-  preloadImage?: string;
-  preloadSrcset?: string;
-  noindex?: boolean;
-}
-
-const {
-  title,
-  description,
-  path,
-  ticker = true,
-  sticky = true,
-  preloadImage,
-  preloadSrcset,
-  noindex = false
-} = Astro.props;
-const url = canonical(path);
-const robots = isPreview || noindex ? "noindex, nofollow" : "index, follow";
+const url = canonical();
 ---
 
 <!doctype html>
@@ -41,66 +10,34 @@ const robots = isPreview || noindex ? "noindex, nofollow" : "index, follow";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="robots" content={robots} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0F1B2D" />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {
-      preloadImage && (
-        <link
-          rel="preload"
-          as="image"
-          href={preloadImage}
-          imagesrcset={preloadSrcset}
-          imagesizes="100vw"
-          fetchpriority="high"
-        />
-      )
-    }
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content="https://padel-holidays.com/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Guests playing padel at golden hour in Watamu. Padel Holidays. Costa Blanca Quick Set from €650, Full Match from €950. Watamu Full Match from €1,350. Accommodation not included." />
+    <meta property="og:image:alt" content="Padel Holidays is closing. Thank you for playing with us. Domains for sale." />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content="https://padel-holidays.com/og.jpg" />
-    <script type="application/ld+json" set:html={travelAgencyJsonLd()} />
+    <script type="application/ld+json" set:html={organisationJsonLd()} />
   </head>
-  <body class:list={{ "has-sticky": sticky }}>
+  <body>
     <a class="skip" href="#main">Skip to content</a>
-    {
-      isPreview && (
-        <div class="banner" role="note">
-          <strong>Preview, not live.</strong> Draft for review. Nothing here is the public website.
-        </div>
-      )
-    }
-    <Header />
-    <main id="main">
-      <slot />
-    </main>
-    {ticker && <Ticker />}
-    <Footer />
-    {path !== "/admin" && <ChatWidget />}
-    {
-      sticky && (
-        <div class="sticky-cta">
-          <a class="btn btn-lime" href="/enquire">
-            Get a group quote <span class="arr" aria-hidden="true">→</span>
-          </a>
-        </div>
-      )
-    }
+    <slot />
   </body>
 </html>

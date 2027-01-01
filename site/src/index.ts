@@ -1,33 +1,54 @@
 /**
  * Static site for Cloudflare Workers assets.
- * Asset hosting does not apply public/_redirects, so quote links are rewritten here.
+ * Every old path 301s to /. The landing page is the only HTML document.
  * Deploy only when asked. This config does not change DNS.
  */
 interface Env {
   ASSETS: Fetcher;
+  /** Service binding to padel-holidays-api, so same-origin /api still works if a caller hits this Worker. */
+  API?: Fetcher;
 }
 
-/** `/q/<token>` reads the token in the browser. The HTML is the static shell at `/q/_/`. */
-export function quoteShellRequest(request: Request): Request | null {
-  const url = new URL(request.url);
-  const path = url.pathname.replace(/\/$/, "") || "/";
-  const match = path.match(/^\/q\/([^/]+)$/);
-  if (!match || match[1] === "_") return null;
-  url.pathname = "/q/_/";
-  return new Request(url.toString(), request);
+const keptExact = new Set([
+  "/",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/favicon.ico",
+  "/favicon.svg",
+  "/favicon-16.png",
+  "/favicon-32.png",
+  "/apple-touch-icon.png",
+  "/icon-512.png",
+  "/og.jpg",
+  "/logos/ph-primary-reverse.svg",
+  "/fonts/bricolage-grotesque.woff2",
+  "/fonts/inter.woff2",
+  "/fonts/OFL-BricolageGrotesque.txt",
+  "/fonts/OFL-Inter.txt"
+]);
+
+export function isKeptAsset(pathname: string): boolean {
+  return keptExact.has(pathname);
+}
+
+export function shouldRedirectToHome(pathname: string): boolean {
+  if (pathname === "/" || pathname === "") return false;
+  if (isKeptAsset(pathname)) return false;
+  return true;
 }
 
 export async function handleSiteRequest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  const path = url.pathname.replace(/\/$/, "") || "/";
 
-  if (path === "/destinations/spain") {
-    url.pathname = "/destinations/costa-blanca";
-    return Response.redirect(url.toString(), 301);
+  if (url.pathname.startsWith("/api/") && env.API) return env.API.fetch(request);
+
+  if (url.pathname === "/index.html" || url.pathname === "/index.html/") {
+    return Response.redirect(new URL("/", url.origin).toString(), 301);
   }
 
-  const shell = quoteShellRequest(request);
-  if (shell) return env.ASSETS.fetch(shell);
+  if (shouldRedirectToHome(url.pathname)) {
+    return Response.redirect(new URL("/", url.origin).toString(), 301);
+  }
 
   return env.ASSETS.fetch(request);
 }

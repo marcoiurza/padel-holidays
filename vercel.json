@@ -1,11 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "rewrites": [
-    { "source": "/q/:token", "destination": "/q/_/index.html" }
-  ],
   "redirects": [
-    { "source": "/destinations/spain", "destination": "/destinations/costa-blanca", "permanent": true }
+    { "source": "/((?!robots.txt|sitemap.xml|favicon.ico|favicon.svg|favicon-16.png|favicon-32.png|apple-touch-icon.png|icon-512.png|og.jpg|logos/.*|fonts/.*).*)", "destination": "/", "permanent": true }
   ],
   "headers": [
     {
